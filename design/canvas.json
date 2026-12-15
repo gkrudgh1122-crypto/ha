@@ -1,0 +1,54 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-15T14:33:11Z"
+ },
+ "title": "결혼·가전·여행 정보 블로그 시안",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2780,
+   "title": "메인 페이지",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Article.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 3000,
+   "title": "글 상세 페이지",
+   "expand": "fill"
+  },
+  "Appliance.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 2070,
+   "title": "가전 리뷰 글 템플릿",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Article.dc.html",
+  "Appliance.dc.html"
+ ],
+ "notes": {
+  "coupang": {
+   "x": 2720,
+   "y": -420,
+   "w": 420,
+   "text": "쿠팡 버튼 넣는 법: 글마다 쿠팡 파트너스에서 해당 상품 링크를 만들어 파란 버튼 3곳(상단 박스, 비교표, 결론)에 붙여 넣기. 비교표의 다른 제품도 각각 링크를 넣으면 수익 기회가 늘어나요.",
+   "fill": "blue"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>가전 리뷰 글 템플릿</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F5F2}
+a{color:#1B1F24;text-decoration:none}a:hover{color:#0E6461}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #1B1F24; background: #F6F5F2; min-height: 100%;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E2DC;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px;">
+<a href="Main.dc.html" style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px;">라이프<span style="color: #0E6461;">노트</span></a>
+<nav aria-label="카테고리" style="display: flex; flex-wrap: wrap; gap: 4px;">
+<a href="Main.dc.html" style="padding: 12px 16px; font-size: 16px; font-weight: 500;">결혼 준비</a>
+<a href="Main.dc.html" style="padding: 12px 16px; font-size: 16px; font-weight: 700; color: #1F5A8A;">혼수 가전·가구</a>
+<a href="Main.dc.html" style="padding: 12px 16px; font-size: 16px; font-weight: 500;">신혼여행</a>
+</nav>
+</div>
+</header>
+
+<div style="max-width: 860px; margin: 0 auto; padding: 40px 24px 0;">
+<article style="background: #FFFFFF; border: 1px solid #E4E2DC; border-radius: 16px; padding: 40px clamp(20px, 5vw, 56px) 48px;">
+<p style="margin: 0 0 12px; font-size: 14px;"><a href="Main.dc.html" style="color: #6B6F76;">홈</a> <span style="color: #9A9DA3;">›</span> <a href="Main.dc.html" style="color: #1F5A8A; font-weight: 700;">혼수 가전·가구</a></p>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.4; font-weight: 900; letter-spacing: -0.5px;">[제품명] 리뷰: 신혼집에 들이기 전 알아야 할 점</h1>
+<p style="margin: 14px 0 0; font-size: 14px; color: #6B6F76;">[작성자] · [작성일]</p>
+<p style="margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: #F6F5F2; font-size: 13px; line-height: 1.6; color: #4A4F57;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+<div style="margin: 28px 0 36px; border: 2px solid #1F5A8A; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+<div data-picture-slot="contain" style="width: 200px; height: 200px; border-radius: 12px; background: #EEF2F6; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6F76; flex-shrink: 0;">제품 사진</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 13px; font-weight: 700; color: #1F5A8A;">이 글에서 소개하는 제품</span>
+<strong style="font-size: 22px; line-height: 1.4;">[제품명 · 모델명]</strong>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.8; color: #33373D;">
+<li>[핵심 장점 1]</li>
+<li>[핵심 장점 2]</li>
+<li>[이런 분께 추천]</li>
+</ul>
+<a href="#coupang-link" style="height: 52px; border-radius: 10px; background: #1F5A8A; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 4px;">쿠팡에서 가격 확인하기</a>
+<span style="font-size: 12px; color: #6B6F76;">가격과 할인은 시점에 따라 달라질 수 있어요.</span>
+</div>
+</div>
+
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700;">1. 이 제품을 고른 이유</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.85; color: #33373D;">본문이 들어갈 자리입니다. 신혼집 크기, 생활 패턴처럼 결혼 준비하는 분들이 실제로 고민하는 기준으로 설명해 주세요.</p>
+
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700;">2. 장점과 아쉬운 점</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 32px;">
+<div style="background: #F3F6F9; border-radius: 12px; padding: 18px 20px;">
+<p style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #1F5A8A;">좋은 점</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.8;"><li>[장점]</li><li>[장점]</li></ul>
+</div>
+<div style="background: #F6F5F2; border-radius: 12px; padding: 18px 20px;">
+<p style="margin: 0 0 8px; font-size: 15px; font-weight: 700; color: #8A5A44;">아쉬운 점</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.8;"><li>[단점]</li><li>[단점]</li></ul>
+</div>
+</div>
+
+<div style="margin: 0 0 32px; height: 110px; border: 1px dashed #C9C5BB; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #6B6F76;">광고 영역 (본문 중간)</div>
+
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700;">3. 비슷한 제품과 비교</h2>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.85; color: #33373D;">비교한 제품마다 각자의 쿠팡 링크를 넣으면, 다른 제품을 골라도 수익이 생겨요.</p>
+<div style="overflow-x: auto; margin-bottom: 36px;">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px;">
+<thead>
+<tr style="background: #F6F5F2;">
+<th style="text-align: left; padding: 12px 14px; border-bottom: 2px solid #1B1F24;">제품</th>
+<th style="text-align: left; padding: 12px 14px; border-bottom: 2px solid #1B1F24;">[비교 기준 1]</th>
+<th style="text-align: left; padding: 12px 14px; border-bottom: 2px solid #1B1F24;">[비교 기준 2]</th>
+<th style="text-align: left; padding: 12px 14px; border-bottom: 2px solid #1B1F24;">구매</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<tr>
+<td style="padding: 12px 14px; border-bottom: 1px solid #E4E2DC; font-weight: 700;">{{r.name}}</td>
+<td style="padding: 12px 14px; border-bottom: 1px solid #E4E2DC;">[내용]</td>
+<td style="padding: 12px 14px; border-bottom: 1px solid #E4E2DC;">[내용]</td>
+<td style="padding: 8px 14px; border-bottom: 1px solid #E4E2DC;"><a href="#coupang-link" style="height: 40px; padding: 0 14px; border-radius: 8px; background: #1F5A8A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap;">쿠팡 보기</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<h2 style="margin: 0 0 12px; font-size: 24px; font-weight: 700;">4. 정리</h2>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.85; color: #33373D;">본문이 들어갈 자리입니다. 결론 바로 아래에 구매 버튼을 한 번 더 두면 끝까지 읽은 분이 바로 이동할 수 있어요.</p>
+<a href="#coupang-link" style="height: 56px; border-radius: 10px; background: #1F5A8A; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center;">[제품명] 쿠팡에서 가격 보기</a>
+
+<div style="margin-top: 36px; background: #FBF6F2; border: 1px solid #E7DCD3; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px;">
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #8A5A44;">결혼 준비 함께 보기</p>
+<a href="Article.dc.html" style="font-size: 16px; font-weight: 500; padding: 4px 0;">혼수 가전 리스트와 구매 우선순위 →</a>
+<a href="Article.dc.html" style="font-size: 16px; font-weight: 500; padding: 4px 0;">결혼 준비 순서 총정리 →</a>
+</div>
+</article>
+</div>
+
+<footer style="margin-top: 64px; background: #FFFFFF; border-top: 1px solid #E4E2DC;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 40px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center;">
+<span style="font-size: 18px; font-weight: 900;">라이프<span style="color: #0E6461;">노트</span></span>
+<nav aria-label="사이트 정보" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px;">
+<a href="Main.dc.html" style="padding: 12px 0;">소개</a>
+<a href="Main.dc.html" style="padding: 12px 0;">개인정보처리방침</a>
+<a href="Main.dc.html" style="padding: 12px 0;">문의하기</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { rows: [{ name: '[이 글의 제품]' }, { name: '[비교 제품 A]' }, { name: '[비교 제품 B]' }] };
+  }
+}
+</script>
+</body>
+</html>
