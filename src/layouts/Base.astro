@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { site, categories, url } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  current?: string;
+}
+const { title, description = site.description, image, current } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - 결혼 준비 가이드`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    {site.adsenseClient && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={url()}>라이프<span>노트</span></a>
+        <nav class="nav" aria-label="카테고리">
+          {Object.entries(categories).map(([key, c]) => (
+            <a href={url(c.path)} aria-current={current === key ? 'page' : undefined}>{c.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a class="logo" href={url()} style="font-size:18px">라이프<span>노트</span></a>
+        <nav aria-label="사이트 정보">
+          <a href={url('about/')}>소개</a>
+          <a href={url('privacy/')}>개인정보처리방침</a>
+          <a href={url('contact/')}>문의하기</a>
+        </nav>
+        <p class="disclosure">이 사이트는 쿠팡 파트너스, 오늘의집, 아고다, 트립닷컴 제휴 링크를 포함하며 구매·예약 시 일정 수수료를 받을 수 있습니다.</p>
+      </div>
+    </footer>
+  </body>
+</html>

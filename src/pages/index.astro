@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import FlightBanner from '../components/FlightBanner.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { categories, weddingSubs, url } from '../data/site';
+import { publishedPosts } from '../data/posts';
+
+const posts = await publishedPosts();
+const by = (c: string) => posts.filter((p) => p.data.category === c).slice(0, 4);
+const icons = {
+  wedding: { bg: 'var(--wedding-tint)', fg: 'var(--wedding)', d: '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 3h-3z"/>' },
+  home: { bg: '#d7e3ee', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },
+  honeymoon: { bg: 'var(--trip-tint)', fg: 'var(--trip)', d: '<path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-4 5"/>' },
+};
+const sections = [
+  { key: 'wedding', title: '결혼 준비', note: '' },
+  { key: 'home', title: '혼수 가전·가구', note: '신혼집에 필요한 것부터 골라 담으세요.' },
+  { key: 'honeymoon', title: '신혼여행', note: '숙소와 항공권을 비교하고 바로 예약하세요.' },
+] as const;
+---
+<Base>
+  <section class="hero">
+    <img src={url('images/hero.jpg')} alt="" />
+    <div class="wrap">
+      <div class="hero-card">
+        <p class="eyebrow" style="color:var(--trip)">결혼 준비 가이드</p>
+        <h1>결혼 준비, 순서대로 하나씩</h1>
+        <p>결혼식장과 스드메부터 혼수 가전·가구, 신혼여행까지. 결혼 준비에 필요한 정보와 바로 살 수 있는 링크를 한곳에 모았어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cat-row">
+      {Object.entries(categories).map(([key, c]) => {
+        const i = icons[key as keyof typeof icons];
+        return (
+          <a class="cat-card" href={url(c.path)}>
+            <span class="cat-icon" style={`background:${i.bg};color:${i.fg}`}>
+              <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={i.d} />
+            </span>
+            <span><strong>{c.label}</strong><small>{c.desc}</small></span>
+          </a>
+        );
+      })}
+    </div>
+    <AdSlot />
+
+    {sections.map((s) => {
+      const c = categories[s.key];
+      const list = by(s.key);
+      return (
+        <section class="section" id={s.key}>
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style={`color:${icons[s.key].fg}`}>{c.en}</span>
+              <h2>{s.title}</h2>
+              {s.note && <p>{s.note}</p>}
+            </div>
+            <a class="more" href={url(c.path)}>전체 보기 →</a>
+          </div>
+          {s.key === 'wedding' && (
+            <nav class="tabs" aria-label="결혼 세부 카테고리">
+              {Object.entries(weddingSubs).map(([k, label]) => <a class="tab" href={url(`wedding/${k}/`)}>{label}</a>)}
+            </nav>
+          )}
+          {s.key === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
+          {list.length ? (
+            <div class="grid">{list.map((p) => <PostCard post={p} />)}</div>
+          ) : (
+            <p class="empty">곧 글이 올라와요.</p>
+          )}
+        </section>
+      );
+    })}
+  </div>
+</Base>

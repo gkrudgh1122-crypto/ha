@@ -1,0 +1,10 @@
+---
+// 애드센스 광고 자리. site.ts 의 adsenseClient 가 비어 있으면 아무것도 그리지 않아요.
+import { site } from '../data/site';
+---
+{site.adsenseClient && (
+  <div class="ad">
+    <ins class="adsbygoogle" style="display:block" data-ad-client={site.adsenseClient} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}

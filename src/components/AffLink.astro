@@ -1,0 +1,14 @@
+---
+// 제휴 링크 버튼. 링크가 비어 있으면 누를 수 없는 "링크 준비 중" 표시가 돼요.
+interface Props {
+  href?: string;
+  label: string;
+  variant: string;
+}
+const { href, label, variant } = Astro.props;
+---
+{href ? (
+  <a class={`btn ${variant}`} href={href} target="_blank" rel="sponsored nofollow noopener">{label}</a>
+) : (
+  <span class="btn btn-off" title="제휴 링크를 아직 넣지 않았어요">{label} (링크 준비 중)</span>
+)}

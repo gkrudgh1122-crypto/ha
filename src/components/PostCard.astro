@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { categories, weddingSubs, url } from '../data/site';
+
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const d = post.data;
+const tint = { wedding: 'var(--wedding-tint)', home: 'var(--home-tint)', honeymoon: 'var(--trip-tint)' }[d.category];
+const ink = { wedding: 'var(--wedding)', home: 'var(--home)', honeymoon: 'var(--trip)' }[d.category];
+const tag = d.sub ? weddingSubs[d.sub] : categories[d.category].label;
+---
+<a class="post-card" href={url(`posts/${post.id}/`)}>
+  <div class="thumb" style={`background:${tint}`}>
+    {d.image && <img src={url(d.image)} alt="" loading="lazy" />}
+    <span class="tag" style={`color:${ink}`}>{tag}</span>
+  </div>
+  <div class="body">
+    <h3>{d.title}</h3>
+    <p>{d.description}</p>
+  </div>
+</a>

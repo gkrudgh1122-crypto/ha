@@ -1,0 +1,10 @@
+---
+import CategoryPage from '../../components/CategoryPage.astro';
+import { weddingSubs, type WeddingSubKey } from '../../data/site';
+
+export function getStaticPaths() {
+  return Object.keys(weddingSubs).map((sub) => ({ params: { sub } }));
+}
+const sub = Astro.params.sub as WeddingSubKey;
+---
+<CategoryPage category="wedding" sub={sub} />

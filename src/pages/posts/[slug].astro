@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AffLink from '../../components/AffLink.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import FlightBanner from '../../components/FlightBanner.astro';
+import { categories, weddingSubs, url } from '../../data/site';
+import { publishedPosts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const cat = categories[d.category];
+const hasCoupang = d.products.length > 0;
+const related = posts.filter((p) => p.id !== post.id).slice(0, 3);
+const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title={d.title} description={d.description} image={d.image} current={d.category}>
+  <div class="wrap article-layout">
+    <article class="article">
+      <p class="crumb">
+        <a href={url()}>홈</a> › <a href={url(cat.path)}>{cat.label}</a>
+        {d.sub && <> › <a href={url(`wedding/${d.sub}/`)}>{weddingSubs[d.sub]}</a></>}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="meta"><time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time></p>
+      {hasCoupang && <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>}
+      {d.image && <img class="cover" src={url(d.image)} alt="" />}
+
+      <div class="prose"><Content /></div>
+
+      {d.products.length > 0 && (
+        <section>
+          <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품 가격 보기</h2>
+          <div class="boxes">
+            {d.products.map((p) => (
+              <div class="item">
+                <div class="info">
+                  {p.kind && <span class="kind" style="color:var(--home)">{p.kind}</span>}
+                  <strong>{p.name}</strong>
+                  {p.point && <span class="point">{p.point}</span>}
+                </div>
+                <div class="actions">
+                  <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
+                  {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p style="font-size:13px;color:var(--faint)">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
+        </section>
+      )}
+
+      {d.stays.length > 0 && (
+        <section>
+          <h2 style="font-size:22px;margin:40px 0 0">숙소 가격 비교</h2>
+          <div class="boxes">
+            {d.stays.map((s) => (
+              <div class="item">
+                <div class="info">
+                  {s.area && <span class="kind" style="color:var(--trip)">{s.area}</span>}
+                  <strong>{s.name}</strong>
+                  {s.point && <span class="point">{s.point}</span>}
+                </div>
+                <div class="actions">
+                  <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" />
+                  <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {d.category === 'honeymoon' && <FlightBanner />}
+      <AdSlot />
+    </article>
+
+    <aside class="aside">
+      <div class="panel">
+        <h2>카테고리</h2>
+        {Object.values(categories).map((c) => <a href={url(c.path)}>{c.label} →</a>)}
+      </div>
+      {related.length > 0 && (
+        <div class="panel">
+          <h2>다른 글</h2>
+          {related.map((p) => <a href={url(`posts/${p.id}/`)}>{p.data.title}</a>)}
+        </div>
+      )}
+    </aside>
+  </div>
+</Base>

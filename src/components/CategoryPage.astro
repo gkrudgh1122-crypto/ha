@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import FlightBanner from './FlightBanner.astro';
+import AdSlot from './AdSlot.astro';
+import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
+import { publishedPosts } from '../data/posts';
+
+interface Props { category: CategoryKey; sub?: WeddingSubKey }
+const { category, sub } = Astro.props;
+const c = categories[category];
+const posts = (await publishedPosts()).filter((p) => p.data.category === category && (!sub || p.data.sub === sub));
+const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
+---
+<Base title={title} description={`${c.label}: ${c.desc}`} current={category}>
+  <div class="wrap">
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">{c.en}</span>
+          <h1 style="margin:4px 0 0;font-size:32px">{sub ? weddingSubs[sub] : c.label}</h1>
+          <p>{c.desc}</p>
+        </div>
+      </div>
+      {category === 'wedding' && (
+        <nav class="tabs" aria-label="결혼 세부 카테고리">
+          <a class="tab" href={url('wedding/')} aria-current={!sub ? 'page' : undefined}>전체</a>
+          {Object.entries(weddingSubs).map(([k, label]) => (
+            <a class="tab" href={url(`wedding/${k}/`)} aria-current={sub === k ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      )}
+      {category === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
+      {posts.length ? (
+        <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+      ) : (
+        <p class="empty">곧 글이 올라와요.</p>
+      )}
+      <AdSlot />
+    </section>
+  </div>
+</Base>
