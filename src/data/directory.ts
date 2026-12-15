@@ -1,0 +1,202 @@
+// 결혼 준비 업체 목록. 업체를 추가하거나 고칠 때 이 파일만 바꾸면 돼요.
+// 가격은 적지 않아요. 대관료·식대·견적은 업체 상담으로 안내해요.
+// desc 는 출처(아이웨딩, 다나와, 지역 언론, 업체 공식 소개 등)에서 확인한 특징만 적어요.
+
+export interface Place {
+  name: string;
+  area?: string;
+  type?: string;
+  desc?: string;
+  // 홀 분위기: 출처나 직접 방문으로 확인한 경우에만 적어요
+  light?: '밝은 홀' | '어두운 홀' | '밝은 홀·어두운 홀';
+  // 식사 평점(5.0 만점, 소수점 한 자리). 실제 시식·후기 집계 등 근거가 있을 때만 적고 source 에 근거를 적어요
+  meal?: { score: number; source: string };
+  // 상세 정보: 공식 안내·직접 투어로 확인한 값만 적어요. 비워 두면 "상담 시 확인"으로 보여요
+  facts?: Partial<Record<FactKey, string>>;
+  factSource?: string;
+}
+
+// 결혼식장 상세 페이지에 보여 줄 항목 (순서대로 표시)
+export const factLabels = {
+  exclusive: '단독홀 여부',
+  seats: '식사 공간 좌석',
+  pyebaek: '폐백실',
+  dressing: '신부대기실·탈의실',
+  settlement: '정산실',
+  parking: '주차',
+} as const;
+export type FactKey = keyof typeof factLabels;
+
+export interface Group {
+  id: string;
+  title: string;
+  note?: string;
+  // true 면 카드에 홀 분위기·식사 평점 칸을 보여 줘요
+  rated?: boolean;
+  items: Place[];
+}
+
+export const hallGroups: Group[] = [
+  {
+    id: 'seoul-gangnam',
+    rated: true,
+    title: '서울 강남·서초·송파',
+    items: [
+      { name: '상록아트홀', area: '강남', type: '컨벤션', desc: '아이웨딩 강남/서초 지역 인기 웨딩홀 1위로 소개된 곳' },
+      { name: '엘타워', area: '서초 양재', type: '대규모 컨벤션', desc: '대규모 호텔식 예식장으로 자주 소개되는 곳' },
+      { name: '하우스 오브 더 라움', area: '강남', type: '하우스 웨딩', desc: '하이엔드 하우스 웨딩으로 알려진 곳' },
+      { name: '빌라드지디 수서', area: '강남 수서', type: '하우스 웨딩', desc: '하우스 웨딩 대표 브랜드로 소개되는 빌라드지디의 지점' },
+      { name: '더채플앳대치', area: '강남 대치', type: '채플 웨딩', desc: '아이웨딩 웨딩홀 랭킹에 오른 채플형 웨딩홀' },
+      { name: '더채플앳논현', area: '강남 논현', type: '채플 웨딩', desc: '아이웨딩 강남/서초 인기 웨딩홀 목록에 오른 곳' },
+      { name: '그랜드힐컨벤션', area: '강남', type: '컨벤션', desc: '강남 지역 컨벤션 웨딩홀로 자주 언급되는 곳' },
+      { name: '더컨벤션', area: '반포·신사·잠실', type: '컨벤션', desc: '강남권에 여러 지점을 둔 컨벤션 웨딩홀' },
+      { name: 'JW 메리어트 호텔 서울', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔' },
+    ],
+  },
+  {
+    id: 'seoul-central',
+    rated: true,
+    title: '서울 도심·강북',
+    items: [
+      { name: '아펠가모 공덕', area: '마포 공덕', type: '채플 웨딩', desc: '채플 웨딩을 원할 때 많이 찾는 아펠가모의 지점' },
+      { name: 'JW 메리어트 동대문 스퀘어 서울', area: '종로 동대문', type: '호텔 웨딩', desc: '도심 접근성이 좋은 호텔 웨딩 연회장' },
+    ],
+  },
+  {
+    id: 'seoul-public',
+    title: '서울시 공공예식장',
+    note: '서울시 "더 아름다운 결혼식" 예식장이에요. 서울시는 이런 예식 장소를 61곳 운영한다고 밝혔고, 예약은 공식 누리집에서 상담 신청 후 협력업체를 통해 확정해요.',
+    items: [
+      { name: '피움서울', area: '동작 대방역', type: '실내 공공예식장', desc: '하객 200명 수용, 대방역 도보 3분. 서울시 거주자·생활권자는 대관료 없이 신청 가능' },
+      { name: '남산 한남 웨딩가든', area: '남산', type: '야외 공공예식장', desc: '남산 자락의 야외 웨딩가든' },
+      { name: '남산 호현 웨딩가든', area: '중구 남산', type: '야외 공공예식장', desc: '남산의 야외 웨딩가든' },
+      { name: '세종문화회관 예인마당', area: '종로 광화문', type: '야외 공공예식장', desc: '하객 100명 규모' },
+      { name: '여의도 루프탑 웨딩홀', area: '영등포 여의도', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식' },
+      { name: '잠실 루프탑 웨딩홀', area: '송파 잠실', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식' },
+      { name: '압구정 루프탑 웨딩홀', area: '강남 압구정', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식' },
+      { name: 'SETEC 컨벤션홀', area: '강남', type: '실내 공공예식장', desc: '하객 200명 규모' },
+    ],
+  },
+  {
+    id: 'gyeonggi-suwon',
+    rated: true,
+    title: '경기 수원',
+    items: [
+      { name: '라마다플라자 수원호텔', area: '수원', type: '호텔 웨딩', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳' },
+      { name: '노보텔 앰배서더 수원', area: '수원', type: '호텔 웨딩', desc: '수원역 인근 호텔 웨딩' },
+      { name: '더아리엘 수원', area: '수원', type: '웨딩홀', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳' },
+      { name: '호텔리츠컨벤션웨딩', area: '수원', type: '컨벤션', desc: '화려한 꽃장식으로 언급되는 곳', light: '어두운 홀' },
+      { name: '호텔라뷔포레', area: '수원', type: '호텔 웨딩', desc: '수원 지역 호텔 웨딩홀' },
+      { name: '에뜨왈드포레', area: '수원', type: '웨딩홀', desc: '수원 지역 인기 웨딩홀 목록에 오른 곳' },
+    ],
+  },
+  {
+    id: 'gyeonggi-seongnam',
+    rated: true,
+    title: '경기 성남(분당·판교)',
+    items: [
+      { name: '라온제나 분당', area: '성남 야탑', type: '웨딩홀', desc: '교통이 좋고 홀이 예쁘다는 평가를 받는 곳' },
+      { name: '판교 W스퀘어', area: '성남 판교', type: '웨딩홀', desc: '판교역 인근으로 접근성이 좋은 곳', light: '밝은 홀' },
+      { name: '앤디쉬 그래비티 서울 판교', area: '성남 판교', type: '호텔 웨딩', desc: '판교의 호텔 웨딩' },
+      { name: '아연당', area: '성남 판교 백현동', type: '한옥 웨딩', desc: '숲길 안에 자리한 퓨전 한옥 웨딩 베뉴' },
+    ],
+  },
+  {
+    id: 'gyeonggi-outdoor',
+    title: '경기 야외·가든 웨딩',
+    note: '경기관광공사가 소개한 도내 결혼식 명소예요.',
+    items: [
+      { name: '퍼스트가든', area: '파주', type: '가든 웨딩', desc: '테마정원이 있는 복합문화공간. 소규모부터 최대 500명까지, 실내홀(가우디움홀)도 있음' },
+      { name: '라비돌호텔&리조트', area: '화성', type: '가든 웨딩', desc: '호텔과 연회장을 갖춘 가든 웨딩, 대규모 무료 주차' },
+      { name: '프라움웨딩', area: '남양주', type: '하우스 웨딩', desc: '남한강 전망, 최대 400명. 야외 유리온실이 있어 우천 시에도 진행 가능' },
+      { name: '아델라한옥', area: '양평', type: '한옥 웨딩', desc: '전통혼례부터 퓨전 웨딩까지 가능한 한옥' },
+    ],
+  },
+  {
+    id: 'gyeonggi-public',
+    title: '수원시 공공예식장 "수원새빛뜰"',
+    note: '수원시가 실속형 결혼식을 위해 운영하는 공공예식장이에요. 봄·가을에 하루 한 팀씩 운영한다고 안내돼 있어요.',
+    items: [
+      { name: '광교역사공원', area: '수원', type: '야외 공공예식장' },
+      { name: '수원박물관 야외무대', area: '수원', type: '야외 공공예식장' },
+      { name: '일월수목원 방문자센터', area: '수원', type: '공공예식장' },
+      { name: '수원전통문화관 안마당', area: '수원', type: '야외 공공예식장' },
+    ],
+  },
+];
+
+export const sdmGroups: Group[] = [
+  {
+    id: 'studio',
+    title: '스튜디오',
+    note: '다이렉트결혼준비가 2026년 6~7월 실제 계약 데이터를 기준으로 발표한 BEST 목록에 오른 곳이에요.',
+    items: [
+      { name: '루미에스튜디오' }, { name: '메리드하우스' }, { name: '어바웃제인' }, { name: '에밀리스튜디오' },
+      { name: '피아 스튜디오' }, { name: '더청담 스튜디오' }, { name: '더브라이드' }, { name: '가을스튜디오' }, { name: '어반스튜디오' },
+    ].map((p) => ({ ...p, type: '웨딩 스튜디오' })),
+  },
+  {
+    id: 'dress',
+    title: '드레스',
+    note: '같은 BEST 목록의 드레스 부문에서 확인된 곳이에요.',
+    items: [{ name: '메라키웨딩' }, { name: '모니카블랑쉬' }].map((p) => ({ ...p, type: '웨딩드레스' })),
+  },
+  {
+    id: 'makeup',
+    title: '메이크업',
+    note: '같은 BEST 목록의 메이크업 부문(BEST 8)이에요.',
+    items: [
+      { name: '겐그레아' }, { name: '로나' }, { name: '메이븐' }, { name: '앤드뮤' },
+      { name: '제이와이' }, { name: '치치라보' }, { name: '헤움' }, { name: '히엘' },
+    ].map((p) => ({ ...p, type: '웨딩 메이크업' })),
+  },
+];
+
+export const hanbokGroups: Group[] = [
+  {
+    id: 'hanbok',
+    title: '혼주한복 대여·맞춤',
+    items: [
+      { name: '베틀한복', type: '대여·맞춤', desc: '지점이 여러 곳(강남, 영등포, 분당 판교, 수원, 안양평촌 등)이라 지점 간 대여·반납이 가능하다는 후기가 있음' },
+      { name: '테힐라한복', type: '대여·맞춤', desc: '전국 16개 지점, 자체 제작 본견 원단으로 혼주·신부 한복을 맞춤·대여' },
+      { name: '새미한복', area: '대구 본점, 서울 송파 직영점', type: '맞춤', desc: '20년 넘게 운영, 천연염색과 손누비 전문' },
+    ],
+  },
+];
+
+export interface HallEntry { slug: string; group: Group; place: Place }
+
+// 결혼식장 상세 페이지 주소용 목록 (예: seoul-gangnam-1)
+export function allHalls(): HallEntry[] {
+  return hallGroups.flatMap((group) =>
+    group.items.map((place, i) => ({ slug: `${group.id}-${i + 1}`, group, place })),
+  );
+}
+
+export function mapLink(name: string) {
+  return 'https://map.naver.com/p/search/' + encodeURIComponent(name);
+}
+
+// 예상 비용 (한국소비자원 참가격 결혼서비스 집계를 인용한 2026년 언론 보도 기준)
+// 조사 시점과 표본에 따라 수치가 조금씩 달라요. 새 발표가 나오면 여기만 고치면 돼요.
+export const costSource = '한국소비자원 참가격 결혼서비스 집계(2026년 언론 보도 기준)';
+
+export const hallCost = {
+  rows: [
+    { label: '서울 강남 결혼서비스 평균 계약금액', value: '약 3,419만 원', sub: '2026년 8월 기준, 이 중 식비 약 2,048만 원' },
+    { label: '서울 강남 외 지역', value: '약 2,892만 원', sub: '식장 + 스드메 합계' },
+    { label: '경기', value: '약 1,909만 원', sub: '식장 + 스드메 합계' },
+    { label: '서울 1인당 식대 (중간값)', value: '약 8만 원', sub: '2026년 8월 기준' },
+    { label: '서울 대관료 (중간값)', value: '약 630만 원', sub: '' },
+    { label: '서울 최소 보증인원 (중간값)', value: '200명', sub: '' },
+  ],
+  example: '예상 계산 예시 (서울): 식대 8만 원 × 보증인원 200명 = 약 1,600만 원 + 대관료 약 630만 원 → 식장 비용만 약 2,200만 원대',
+};
+
+export const sdmCost = {
+  rows: [
+    { label: '스드메 패키지 (전국 중간값)', value: '약 292만 원', sub: '지역에 따라 약 222만~346만 원' },
+    { label: '웨딩 사진 촬영', value: '약 129만 원', sub: '원본 파일을 더하면 약 163만 원 (2026년 11월 보도)' },
+  ],
+  example: '패키지 기본가 외에 원본 파일, 드레스 추가금, 헬퍼비 등이 붙을 수 있어요. 계약 전에 추가 비용 항목을 꼭 확인하세요.',
+};

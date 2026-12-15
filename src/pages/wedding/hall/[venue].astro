@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { allHalls, factLabels, mapLink, type FactKey } from '../../../data/directory';
+import { url } from '../../../data/site';
+
+export function getStaticPaths() {
+  return allHalls().map((h) => ({ params: { venue: h.slug }, props: h }));
+}
+const { group, place: p } = Astro.props;
+const keys = Object.keys(factLabels) as FactKey[];
+const TBD = '상담 시 확인';
+const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 분위기, 식사, 단독홀 여부, 폐백실, 주차 등.`;
+---
+<Base title={`${p.name} 결혼식장 정보`} description={desc} current="wedding">
+  <div class="wrap">
+    <div class="page venue">
+      <p class="crumb">
+        <a href={url()}>홈</a> › <a href={url('wedding/')}>결혼 준비</a> › <a href={url('wedding/hall/')}>결혼식장</a> › <a href={url(`wedding/hall/#${group.id}`)}>{group.title}</a>
+      </p>
+      <p class="v-top">{p.type && <span>{p.type}</span>}{p.area && <span class="v-area">{p.area}</span>}</p>
+      <h1>{p.name}</h1>
+      {p.desc && <p class="v-desc">{p.desc}</p>}
+
+      <table class="v-table">
+        <tbody>
+          <tr><th>대관료·식대</th><td>식장 상담을 통해 알 수 있습니다.</td></tr>
+          <tr><th>홀 분위기</th><td>{p.light ?? <span class="tbd">{TBD}</span>}</td></tr>
+          <tr>
+            <th>식사 평점</th>
+            <td>{p.meal
+              ? <><span class="stars">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0 <small>근거: {p.meal.source}</small></>
+              : <span class="tbd">평점 준비 중</span>}</td>
+          </tr>
+          {keys.map((k) => (
+            <tr><th>{factLabels[k]}</th><td>{p.facts?.[k] ?? <span class="tbd">{TBD}</span>}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="v-note">
+        {p.factSource ? `출처: ${p.factSource}. ` : ''}
+        "상담 시 확인"은 아직 공식 자료로 확인하지 못한 항목이에요. 확인되는 대로 채워 넣어요.
+      </p>
+
+      <h2>투어 때 꼭 물어볼 것</h2>
+      <ul class="v-check">
+        <li>단독홀인가요? 앞뒤 예식과의 간격(보통 1시간 30분~2시간)은요?</li>
+        <li>식사 공간은 몇 석이고, 뷔페·코스 중 무엇인가요? 시식은 언제 할 수 있나요?</li>
+        <li>폐백실이 따로 있나요? 폐백 음식·수모 비용은 포함인가요?</li>
+        <li>신부대기실·탈의실(혼주·하객용)은 어디에 있나요?</li>
+        <li>정산실이 따로 있나요? 축의금 정산은 어떻게 하나요?</li>
+        <li>주차는 몇 대, 하객 무료 주차는 몇 시간인가요?</li>
+        <li>최소 보증인원과 보증인원 변경 마감일은요?</li>
+      </ul>
+
+      <p class="v-links">
+        <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 위치·후기 보기 →</a>
+        <a href={url('wedding/hall/')}>← 결혼식장 목록으로</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .venue { max-width: 760px; }
+  .v-top { margin: 0; display: flex; gap: 8px; font-size: 13px; font-weight: 700; color: var(--wedding); }
+  .v-area { color: var(--faint); }
+  .venue h1 { margin: 6px 0 8px; }
+  .v-desc { color: var(--muted); margin: 0 0 24px; }
+  .v-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .v-table th, .v-table td { border-top: 1px solid var(--line); padding: 13px 10px; text-align: left; vertical-align: top; }
+  .v-table tr:last-child th, .v-table tr:last-child td { border-bottom: 1px solid var(--line); }
+  .v-table th { width: 150px; color: var(--muted); font-weight: 500; background: #faf8f6; }
+  .v-table small { color: var(--faint); margin-left: 6px; }
+  .stars { color: #d49a2a; letter-spacing: 1px; }
+  .tbd { color: var(--faint); }
+  .v-note { font-size: 13px; color: var(--faint); margin: 10px 0 32px; }
+  .venue h2 { font-size: 20px; }
+  .v-check { padding-left: 20px; line-height: 1.9; }
+  .v-links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  @media (max-width: 560px) { .v-table th { width: 108px; } }
+</style>

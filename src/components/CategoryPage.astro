@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
+import Directory from './Directory.astro';
+import { hallGroups, sdmGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
+import CostBox from './CostBox.astro';
 import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
@@ -10,6 +13,13 @@ interface Props { category: CategoryKey; sub?: WeddingSubKey }
 const { category, sub } = Astro.props;
 const c = categories[category];
 const posts = (await publishedPosts()).filter((p) => p.data.category === category && (!sub || p.data.sub === sub));
+const dir = sub === 'hall'
+  ? { groups: hallGroups, note: '대관료 및 식대는 식장 상담을 통해 알 수 있습니다.' }
+  : sub === 'sdm'
+  ? { groups: sdmGroups, note: '스튜디오·드레스·메이크업 비용은 업체 상담을 통해 알 수 있습니다.' }
+  : sub === 'hanbok'
+  ? { groups: hanbokGroups, note: '대여료와 맞춤 비용은 매장 상담을 통해 알 수 있습니다.' }
+  : null;
 const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
 ---
 <Base title={title} description={`${c.label}: ${c.desc}`} current={category}>
@@ -31,10 +41,14 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
         </nav>
       )}
       {category === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
+      {sub === 'hall' && <CostBox title="결혼식장 예상 비용" rows={hallCost.rows} example={hallCost.example} />}
+      {sub === 'sdm' && <CostBox title="스드메 예상 비용" rows={sdmCost.rows} example={sdmCost.example} />}
+      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} />}
+      {dir && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {posts.length ? (
         <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
       ) : (
-        <p class="empty">곧 글이 올라와요.</p>
+        !dir && <p class="empty">곧 글이 올라와요.</p>
       )}
       <AdSlot />
     </section>

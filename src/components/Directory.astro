@@ -1,0 +1,84 @@
+---
+import { mapLink, type Group } from '../data/directory';
+import { url } from '../data/site';
+
+interface Props {
+  groups: Group[];
+  priceNote: string;
+  // 있으면 카드에서 상세 페이지로 이동해요 (예: 'wedding/hall/')
+  detailBase?: string;
+}
+const { groups, priceNote, detailBase } = Astro.props;
+---
+<div class="directory">
+  {groups.length > 1 && (
+    <nav class="region-nav" aria-label="지역 바로가기">
+      {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  )}
+  <p class="price-note">{priceNote}</p>
+  {groups.map((g) => (
+    <section class="dir-group" id={g.id}>
+      <h2>{g.title}</h2>
+      {g.note && <p class="dir-note">{g.note}</p>}
+      <div class="dir-grid">
+        {g.items.map((p, i) => (
+          <div class="dir-card">
+            <div class="dir-top">
+              {p.type && <span class="dir-type">{p.type}</span>}
+              {p.area && <span class="dir-area">{p.area}</span>}
+            </div>
+            {detailBase
+              ? <strong><a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a></strong>
+              : <strong>{p.name}</strong>}
+            {p.desc && <p>{p.desc}</p>}
+            {g.rated && (
+              <dl class="dir-facts">
+                <div><dt>홀</dt><dd>{p.light ?? <span class="tbd">확인 중</span>}</dd></div>
+                <div>
+                  <dt>식사</dt>
+                  <dd>
+                    {p.meal ? (
+                      <span title={`근거: ${p.meal.source}`}><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</span>
+                    ) : <span class="tbd">평점 준비 중</span>}
+                  </dd>
+                </div>
+              </dl>
+            )}
+            <div class="dir-links">
+              {detailBase && <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>}
+              <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도 →</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .region-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .region-nav a { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+  .price-note { margin: 0 0 8px; padding: 14px 18px; border-radius: 10px; background: #fbf6f2; border: 1px solid var(--wedding-tint); color: var(--wedding); font-weight: 700; font-size: 15px; }
+  .dir-group { padding-top: 32px; scroll-margin-top: 16px; }
+  .dir-group h2 { margin: 0 0 6px; font-size: 22px; }
+  .dir-note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+  .dir-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .dir-top { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; }
+  .dir-type { color: var(--wedding); }
+  .dir-area { color: var(--faint); }
+  .dir-card strong { font-size: 17px; }
+  .dir-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .dir-facts { margin: 4px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .dir-facts div { display: flex; gap: 10px; }
+  .dir-facts dt { width: 32px; color: var(--faint); }
+  .dir-facts dd { margin: 0; font-weight: 500; }
+  .stars { color: #d49a2a; letter-spacing: 1px; }
+  .tbd { color: var(--faint); font-weight: 400; }
+  .dir-name { color: inherit; text-decoration: none; }
+  .dir-name:hover { color: var(--wedding); }
+  .dir-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 700; }
+  .dir-detail { color: var(--wedding); }
+  .dir-map { color: var(--trip); }
+</style>
