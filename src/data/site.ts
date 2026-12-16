@@ -40,3 +40,6 @@ export function url(path = ''): string {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   return base + path.replace(/^\//, '');
 }
+
+// 첫 화면 사진. 링크 공유 미리보기(og:image) 기본 사진으로도 같은 상수를 써요(같은 사진, 한 곳에서 관리)
+export const heroImage = 'images/hero-kr.jpg';

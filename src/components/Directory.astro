@@ -13,11 +13,13 @@ interface Props {
   cart?: string;
   // true 면 그룹 제목 없이 카드만 한 줄로 모아 보여요 (첫 화면 미리보기용)
   flat?: boolean;
+  // flat 일 때 그룹마다 보여 줄 업체 번호(0부터). 비우면 그룹의 모든 업체. 담기·상세 주소 번호가 원래 순서와 맞아요
+  picks?: Record<string, number>;
 }
-const { groups, priceNote, detailBase, hideNav, cart, flat } = Astro.props;
+const { groups, priceNote, detailBase, hideNav, cart, flat, picks } = Astro.props;
 type Entry = { g: Group; p: Group['items'][number]; i: number };
 const sections: { id: string; title: string; note?: string; empty: boolean; entries: Entry[] }[] = flat
-  ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => g.items.map((p, i) => ({ g, p, i }))) }]
+  ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => (picks && g.id in picks ? [{ g, p: g.items[picks[g.id]], i: picks[g.id] }] : g.items.map((p, i) => ({ g, p, i })))) }]
   : groups.map((g) => ({ id: g.id, title: g.title, note: g.note, empty: g.items.length === 0, entries: g.items.map((p, i) => ({ g, p, i })) }));
 const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
 ---
@@ -60,19 +62,24 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
               ? <strong><a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a></strong>
               : <strong>{p.name}</strong>}
             {p.desc && <p>{p.desc}</p>}
-            {g.rated && (
-              <dl class="dir-facts">
-                <div><dt>홀</dt><dd>{p.light ?? <span class="tbd">확인 중</span>}</dd></div>
-                <div>
-                  <dt>식사</dt>
-                  <dd>
-                    {p.meal ? (
-                      <span title={`근거: ${p.meal.source}`}><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</span>
-                    ) : <span class="tbd">평점 준비 중</span>}
-                  </dd>
-                </div>
-              </dl>
-            )}
+            {g.rated && (() => {
+              // 확인된 정보만 보여 줘요. 없는 칸은 "확인 중" 대신 아예 숨겨요
+              const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
+              const hp = p.hallPrice;
+              const rows: [string, string, string?][] = [];
+              if (p.light) rows.push(['홀', p.light]);
+              if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`, `${hp.source} · ${hp.at}`]);
+              if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`, `${hp.source} · ${hp.at}`]);
+              if (p.reviews?.length) rows.push(['후기', `${p.reviews.length}건 정리`, '하객·계약 후기 (공식 금액 아님)']);
+              return (p.meal || rows.length > 0) && (
+                <dl class="dir-facts">
+                  {p.meal && (
+                    <div><dt>식사</dt><dd><span title={`근거: ${p.meal.source}`}><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</span></dd></div>
+                  )}
+                  {rows.map(([dt, dd, t]) => <div><dt>{dt}</dt><dd title={t}>{dd}</dd></div>)}
+                </dl>
+              );
+            })()}
             {cart && (
               <button type="button" class="cart-btn" data-cart-key={cartKey(g.id, i)} data-cart-name={p.name}>
                 <span class="cart-off">＋ 예상 비용에 담기</span><span class="cart-on">✓ 담겼어요 · 빼기</span>

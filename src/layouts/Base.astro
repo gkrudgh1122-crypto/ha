@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, categories, url } from '../data/site';
+import { site, categories, url, heroImage } from '../data/site';
 
 interface Props {
   title?: string;
@@ -11,7 +11,7 @@ interface Props {
 const { title, description = site.description, image, current } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - 결혼 준비 가이드`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
+const ogImage = new URL(url(image ?? heroImage), Astro.site);
 ---
 <!doctype html>
 <html lang="ko">
