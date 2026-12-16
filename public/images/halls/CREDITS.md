@@ -1,6 +1,6 @@
 # 웨딩홀 대표 사진 출처 (public/images/halls)
 
-라이프노트 웨딩홀 목록·상세 페이지의 홀 카드에 쓰는 분위기 예시 사진 37장의 출처 목록이에요.
+라이프노트 웨딩홀 목록·상세 페이지의 홀 카드에 쓰는 분위기 예시 사진 49장(기존 37곳 + 경기권 12곳)의 출처 목록이에요.
 모두 [Pexels License](https://www.pexels.com/license/) 로 배포되는 사진이라 상업적 이용·수정이 가능하고 출처 표기는 의무가 아니에요. 그래도 나중에 확인할 수 있게 남겨 둡니다.
 
 식장 공식 사진은 쓰지 않았어요. 홀 유형(호텔 볼룸·채플·하우스·가든·한옥·루프탑·공공예식장)에 맞는 분위기 사진을 골랐고, 실제 홀 사진이 아니라는 안내가 카드에 자동으로 표시됩니다(`imageOfficial` 비움).
@@ -44,9 +44,21 @@
 | `gyeonggi-public-2.jpg` | 수원박물관 야외무대 | 야외 공공예식장 | Tolga Aslantürk | https://www.pexels.com/photo/10997901/ |
 | `gyeonggi-public-3.jpg` | 일월수목원 방문자센터 | 공공예식장 | Emre Topdaş | https://www.pexels.com/photo/38621964/ |
 | `gyeonggi-public-4.jpg` | 수원전통문화관 안마당 | 야외 공공예식장 | MH Jeong | https://www.pexels.com/photo/41293819/ |
+| `gyeonggi-goyang-1.jpg` | 웨스턴빌리프 | 채플·가든 하우스 | Alexander Mass | https://www.pexels.com/photo/41557421/ |
+| `gyeonggi-goyang-2.jpg` | 더테라스 웨딩&파티 | 루프탑·야외 웨딩 | Samet Tecimen | https://www.pexels.com/photo/31596444/ |
+| `gyeonggi-goyang-3.jpg` | 엠시티웨딩컨벤션 | 컨벤션 | Steven Van Elk | https://www.pexels.com/photo/32368423/ |
+| `gyeonggi-yongin-1.jpg` | 아이티컨벤션 | 컨벤션 | Jonathan Borba | https://www.pexels.com/photo/37900955/ |
+| `gyeonggi-yongin-2.jpg` | 페이지웨딩&파티 | 가든·하우스 웨딩 | Qodak. stx | https://www.pexels.com/photo/35629351/ |
+| `gyeonggi-yongin-3.jpg` | ICT밸리컨벤션 | 컨벤션 | Matheus Bertelli | https://www.pexels.com/photo/17206068/ |
+| `gyeonggi-yongin-4.jpg` | 누에바파밀리아 | 하우스 가든 웨딩 | Brian Phetmeuangmay | https://www.pexels.com/photo/23355742/ |
+| `gyeonggi-anyang-1.jpg` | 더파티움 안양 | 하이엔드 웨딩홀 | Brian Phetmeuangmay | https://www.pexels.com/photo/23356255/ |
+| `gyeonggi-anyang-2.jpg` | 빌라드지디 안양 | 하우스 웨딩 | Josh Withers | https://www.pexels.com/photo/16082425/ |
+| `gyeonggi-bucheon-1.jpg` | MJ컨벤션 | 컨벤션 | Masood Aslami | https://www.pexels.com/photo/29624008/ |
+| `gyeonggi-bucheon-2.jpg` | 라비에벨 컨벤션 | 컨벤션 (어두운 홀) | Matheus Bertelli | https://www.pexels.com/photo/17315408/ |
+| `gyeonggi-bucheon-3.jpg` | 소풍컨벤션 | 대형 컨벤션 | Connor Scott McManus | https://www.pexels.com/photo/17244244/ |
 
 ## 파일 규격
 
-- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 58~448KB로 맞췄어(37장 합계 약 6.6MB).
+- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 58~448KB로 맞췄어(49장 합계 약 8.9MB).
 - 카드 썸네일은 CSS에서 잘라 보여 주기 때문에 세로 사진도 함께 써도 돼.
 - 식장 허락을 받아 공식 사진을 받으면 같은 파일명으로 덮어쓰고 `src/data/directory.ts` 에 `imageOfficial: true` 만 붙이면 돼.
