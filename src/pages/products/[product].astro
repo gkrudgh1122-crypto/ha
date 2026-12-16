@@ -6,6 +6,7 @@ import ProductPrice from '../../components/ProductPrice.astro';
 import HomeCartBtn from '../../components/HomeCartBtn.astro';
 import { productDetails, productSlug } from '../../data/productDetails';
 import { categories, url } from '../../data/site';
+import { productImage } from '../../data/productImage';
 import { publishedPosts } from '../../data/posts';
 
 export async function getStaticPaths() {
@@ -20,6 +21,7 @@ export async function getStaticPaths() {
 const { post, p, i } = Astro.props;
 const info = productDetails[p.name];
 const cat = categories[post.data.category];
+const img = productImage(p);
 const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j !== i).slice(0, 4);
 ---
 <Base title={p.name} description={info?.summary ?? p.point ?? p.name} image={p.image} current={post.data.category}>
@@ -32,7 +34,7 @@ const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j 
 
       <div class="prod-top">
         <div class="prod-img">
-          {p.image ? <img src={url(p.image)} alt={p.name} /> : <span>{p.kind}</span>}
+          {img.src ? <img src={img.src} alt={p.name} referrerpolicy="no-referrer" /> : <span>{p.kind}</span>}
         </div>
         <div class="prod-buy">
           {p.kind && <span class="prod-kind">{p.kind}</span>}
@@ -68,7 +70,7 @@ const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j 
           <div class="others">
             {others.map(({ o, j }) => (
               <a class="other" href={url(`products/${productSlug(post.id, j)}/`)}>
-                {o.image && <img src={url(o.image)} alt="" loading="lazy" />}
+                {productImage(o).src && <img src={productImage(o).src} alt="" loading="lazy" referrerpolicy="no-referrer" />}
                 <span>{o.name}</span>
               </a>
             ))}

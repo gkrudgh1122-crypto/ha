@@ -42,7 +42,9 @@ for (const name of names) {
     const res = await fetch(`${HOST}${PATH}?${query}`, { headers: { Authorization: auth('GET', PATH, query) } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const top = (await res.json())?.data?.productData?.[0];
-    if (top?.productPrice) items[name] = { price: top.productPrice, matched: top.productName, at: now };
+    // productImage: 쿠팡이 파트너스에게 쓰라고 주는 공식 상품 대표 이미지 (https 주소만 저장)
+    const image = typeof top?.productImage === 'string' && top.productImage.startsWith('https://') ? top.productImage : undefined;
+    if (top?.productPrice) items[name] = { price: top.productPrice, matched: top.productName, at: now, ...(image ? { image } : {}) };
     else console.log(`[prices] 결과 없음: ${name}`);
   } catch (e) {
     console.log(`[prices] 실패(이전 값 유지): ${name} — ${e.message}`);

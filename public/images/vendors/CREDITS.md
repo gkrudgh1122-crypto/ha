@@ -46,3 +46,28 @@
 | `posts/seoul-public-wedding.jpg` | https://www.pexels.com/photo/33815176/ |
 | `posts/wedding-invitation-guide.jpg` | https://www.pexels.com/photo/20074176/ |
 | `hero-kr.jpg` (첫 화면) | https://www.pexels.com/photo/5544662/ |
+
+## 2026-12-16 한국·동양 웨딩 사진으로 교체 (Pexels License)
+
+| 파일 | 원본 |
+|---|---|
+| `sdm-studio-1.jpg` | https://www.pexels.com/photo/2835315/ |
+| `sdm-studio-2.jpg` | https://www.pexels.com/photo/5729053/ |
+| `sdm-studio-3.jpg` | https://www.pexels.com/photo/15970688/ |
+| `sdm-studio-4.jpg` | https://www.pexels.com/photo/2340872/ |
+| `sdm-dress-1.jpg` | https://www.pexels.com/photo/20370001/ |
+| `sdm-dress-2.jpg` | https://www.pexels.com/photo/27910023/ |
+| `sdm-dress-3.jpg` | https://www.pexels.com/photo/5729222/ |
+| `sdm-makeup-1.jpg` | https://www.pexels.com/photo/5729222/ |
+| `sdm-makeup-2.jpg` | https://www.pexels.com/photo/27910023/ |
+| `sdm-snap-1.jpg` | https://www.pexels.com/photo/15984476/ |
+| `sdm-snap-2.jpg` | https://www.pexels.com/photo/15970688/ |
+| `sdm-snap-3.jpg` | https://www.pexels.com/photo/2340872/ |
+| `hanbok-1.jpg` | https://www.pexels.com/photo/14938770/ |
+| `hanbok-2.jpg` | https://www.pexels.com/photo/19751380/ |
+| `hanbok-3.jpg` | https://www.pexels.com/photo/15053734/ |
+| `posts/wedding-prep-order.jpg` | https://www.pexels.com/photo/2340872/ |
+| `posts/wedding-cost-2026.jpg` | https://www.pexels.com/photo/15984476/ |
+| `posts/sdm-guide.jpg` | https://www.pexels.com/photo/5729053/ |
+| `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/14938770/ |
+| `posts/seoul-public-wedding.jpg` | https://www.pexels.com/photo/12176008/ |

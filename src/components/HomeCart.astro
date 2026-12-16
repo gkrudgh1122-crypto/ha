@@ -3,6 +3,7 @@
 import { publishedPosts } from '../data/posts';
 import { productSlug } from '../data/productDetails';
 import prices from '../data/prices.json';
+import { productImage } from '../data/productImage';
 import { url } from '../data/site';
 const live = prices.items as Record<string, { price: number; at: string }>;
 const posts = (await publishedPosts()).filter((p) => p.data.category === 'home');
@@ -11,7 +12,7 @@ const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.ma
   const price = (p.coupang && live[p.name]?.price) || (typeof p.price === 'number' ? p.price : 0);
   return [slug, {
     name: p.name, kind: p.kind ?? '', price,
-    image: p.image ? url(p.image) : '', detail: url(`products/${slug}/`),
+    image: productImage(p).src, detail: url(`products/${slug}/`),
     coupang: p.coupang ?? '', ohou: p.ohou ?? '',
   }];
 })));

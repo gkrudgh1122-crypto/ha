@@ -342,7 +342,7 @@ export const sdmGroups: Group[] = [
   },
 ];
 // 사진이 없는 스드메 업체 카드에 분위기 예시 사진(Pexels)을 순서대로 붙여요. 업체 실제 사진이 아니라는 배지가 자동으로 나와요
-const sdmPhotoCount: Record<string, number> = { studio: 9, dress: 7, makeup: 8, snap: 9 };
+const sdmPhotoCount: Record<string, number> = { studio: 4, dress: 3, makeup: 2, snap: 3 };
 for (const g of sdmGroups) {
   const n = sdmPhotoCount[g.id];
   if (n) g.items.forEach((p, i) => { if (!p.image) p.image = `images/vendors/sdm-${g.id}-${(i % n) + 1}.jpg`; });
@@ -651,6 +651,8 @@ export const hanbokGroups: Group[] = [
     ],
   },
 ];
+// 혼주한복 업체: 한복 분위기 사진 3장을 돌려 써요
+for (const g of hanbokGroups) g.items.forEach((p, i) => { if (!p.image) p.image = `images/vendors/hanbok-${(i % 3) + 1}.jpg`; });
 
 export interface HallEntry { slug: string; group: Group; place: Place }
 

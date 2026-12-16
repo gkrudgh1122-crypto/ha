@@ -3,6 +3,7 @@ import AffLink from './AffLink.astro';
 import ProductPrice from './ProductPrice.astro';
 import HomeCartBtn from './HomeCartBtn.astro';
 import { productSlug } from '../data/productDetails';
+import { productImage } from '../data/productImage';
 import { url } from '../data/site';
 
 interface Item { postId: string; i: number; p: any }
@@ -12,10 +13,11 @@ const { items, homeCart } = Astro.props;
 <ul class="plist">
   {items.map(({ postId, i, p }) => {
     const detail = url(`products/${productSlug(postId, i)}/`);
+    const img = productImage(p);
     return (
       <li class="pcard">
         <a class="pcard-img" href={detail} aria-label={`${p.name} 상세 보기`}>
-          {p.image ? <img src={url(p.image)} alt={p.name} loading="lazy" /> : <span>{p.kind}</span>}
+          {img.src ? <img src={img.src} alt={p.name} loading="lazy" referrerpolicy="no-referrer" /> : <span>{p.kind}</span>}
         </a>
         <div class="pcard-body">
           {p.kind && <span class="pcard-kind">{p.kind}</span>}

@@ -216,3 +216,5 @@ img { max-width: 100%; display: block; }
 /* 카드 제목도 명조로 */
 .post-card h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -0.2px; }
 .section-head .eyebrow { font-family: var(--script); font-weight: 400; font-size: 26px; letter-spacing: 0; text-transform: none; color: var(--gold) !important; }
+.section-head .eyebrow { text-transform: lowercase; }
+.section-head .eyebrow::first-letter { text-transform: uppercase; }
