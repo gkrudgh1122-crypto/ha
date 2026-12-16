@@ -3,72 +3,72 @@ title: "신혼집 가성비 혼수 가전·가구 추천: 세탁·건조, 냉장
 description: "신혼부부가 가장 먼저 장만하는 네 가지 품목을 가성비 기준으로 정리했어요."
 category: home
 date: 2026-12-15
-image: images/catalog/washer-combo.jpg
+image: images/products/washer-combo.jpg
 # coupang 에 쿠팡 파트너스 링크를 넣으면 버튼이 켜져요. (오늘의집 링크는 ohou)
 products:
   - name: "LG 트롬 워시콤보 FC2521UX6CX"
-    image: "images/catalog/washer-combo.jpg"
+    image: "images/products/washer-combo.jpg"
     kind: "세탁·건조"
     point: "세탁 25kg / 건조 21kg 일체형"
     price: 5597000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqFSLoW6u"
   - name: "삼성 비스포크 AI 콤보 WD90H25AHS"
-    image: "images/catalog/ai-combo-washer-dryer.jpg"
+    image: "images/products/ai-combo-washer-dryer.jpg"
     kind: "세탁·건조"
     point: "세탁 25kg / 건조 20kg 일체형"
     price: 4299000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqIHRD5qu"
   - name: "삼성 비스포크 양문형 852L RS84DB5002"
-    image: "images/catalog/fridge-side-by-side.jpg"
+    image: "images/products/fridge-side-by-side.jpg"
     kind: "냉장고"
     point: "양문형 가성비 모델로 자주 언급, 냉동실 넉넉"
     price: 1230000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqO8aACdM"
   - name: "LG 디오스 4도어 T875 시리즈"
-    image: "images/catalog/fridge-french-door.jpg"
+    image: "images/products/fridge-french-door.jpg"
     kind: "냉장고"
     point: "870L대, 기본 기능 위주"
     price: 2102210
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqRAX8IOy"
   - name: "드리미 L40S Ultra"
-    image: "images/catalog/robot-vacuum-white.jpg"
+    image: "images/products/robot-vacuum-white.jpg"
     kind: "로봇청소기"
     point: "가성비 올인원 모델로 많이 언급"
     price: 679000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqSZfqwjk"
   - name: "샤오미 X20 Max"
-    image: "images/catalog/robot-vacuum-black.jpg"
+    image: "images/products/robot-vacuum-black.jpg"
     kind: "로봇청소기"
     point: "70만 원 이하 가성비 모델로 소개"
     price: 765940
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqUJcokiy"
   - name: "모바 V50 울트라"
-    image: "images/catalog/robot-vacuum-living.jpg"
+    image: "images/products/robot-vacuum-living.jpg"
     kind: "로봇청소기"
     point: "반려동물 가정, 문턱 높은 집"
     price: 699000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqWCn5Bu0"
   - name: "에이스침대 CA2"
-    image: "images/catalog/mattress-bedroom.jpg"
+    image: "images/products/mattress-bedroom.jpg"
     kind: "매트리스"
     point: "다나와 2026년 슈퍼싱글 판매 1위"
     coupang: ""
   - name: "지누스 얼티마 에어 하이브리드"
-    image: "images/catalog/mattress-attic.jpg"
+    image: "images/products/mattress-attic.jpg"
     kind: "매트리스"
     point: "처음 매트리스를 장만할 때"
     price: 324860
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvqY6oSZAO"
   - name: "지누스 베이직 메모리폼"
-    image: "images/catalog/mattress-memory-foam.jpg"
+    image: "images/products/mattress-memory-foam.jpg"
     kind: "매트리스"
     point: "10만 원대, 옆으로 자는 분께"
     price: 159440

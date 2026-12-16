@@ -7,23 +7,6 @@
 
 | 파일 | 쓰는 곳 | 대상 | Pexels 작성자 | 원본 |
 |---|---|---|---|---|
-| `washer-combo.jpg` | 혼수 가전 | LG 트롬 워시콤보 FC2521UX6CX | Max Vakhtbovych | https://www.pexels.com/photo/8146199/ |
-| `ai-combo-washer-dryer.jpg` | 혼수 가전 | 삼성 비스포크 AI 콤보 WD90H25AHS | Pușcaș Adryan | https://www.pexels.com/photo/28479466/ |
-| `fridge-side-by-side.jpg` | 혼수 가전 | 삼성 비스포크 양문형 852L RS84DB5002 | Curtis Adams | https://www.pexels.com/photo/8583864/ |
-| `fridge-french-door.jpg` | 혼수 가전 | LG 디오스 4도어 T875 시리즈 | Curtis Adams | https://www.pexels.com/photo/4933252/ |
-| `robot-vacuum-white.jpg` | 혼수 가전 | 드리미 L40S Ultra | MART PRODUCTION | https://www.pexels.com/photo/7641488/ |
-| `robot-vacuum-black.jpg` | 혼수 가전 | 샤오미 X20 Max | Kindel Media | https://www.pexels.com/photo/8566435/ |
-| `robot-vacuum-living.jpg` | 혼수 가전 | 모바 V50 울트라 | Kindel Media | https://www.pexels.com/photo/8566418/ |
-| `mattress-bedroom.jpg` | 혼수 가전 | 에이스침대 CA2 | dada _design | https://www.pexels.com/photo/12277295/ |
-| `mattress-attic.jpg` | 혼수 가전 | 지누스 얼티마 에어 하이브리드 | Max Vakhtbovych | https://www.pexels.com/photo/7746573/ |
-| `mattress-memory-foam.jpg` | 혼수 가전 | 지누스 베이직 메모리폼 | Mustafa Yıldız | https://www.pexels.com/photo/36943276/ |
-| `bed-frame-low.jpg` | 혼수 가구 | 저상형 원목 침대 프레임 (퀸) | Peter Vang | https://www.pexels.com/photo/35430089/ |
-| `sofa-fabric.jpg` | 혼수 가구 | 3인용 패브릭 소파 (생활방수 원단) | Viaceslav Kat | https://www.pexels.com/photo/1571468/ |
-| `dining-table-ceramic.jpg` | 혼수 가구 | 4인용 세라믹 식탁 세트 (1200~1400) | Keegan Checks | https://www.pexels.com/photo/12715504/ |
-| `wardrobe-sliding.jpg` | 혼수 가구 | 슬라이딩 도어 수납장·옷장 | Max Vakhtbovych | https://www.pexels.com/photo/7534286/ |
-| `clothes-rack.jpg` | 혼수 가구 | 철제 드레스룸 시스템 행거 | Huu Huynh | https://www.pexels.com/photo/27795466/ |
-| `tv-stand.jpg` | 혼수 가구 | 거실 TV 거실장 (1800 내외) | Get Lost Mike | https://www.pexels.com/photo/10551147/ |
-| `nightstand.jpg` | 혼수 가구 | 원목 협탁·사이드테이블 (2개 세트) | Nadtochiy Photography | https://www.pexels.com/photo/34422202/ |
 | `gift-drip-coffee.jpg` | 답례품 | 드립백 커피 답례품 세트 | Brunxs | https://www.pexels.com/photo/20513594/ |
 | `gift-towels.jpg` | 답례품 | 호텔 수건 답례품 세트 | Lum3n | https://www.pexels.com/photo/282892/ |
 | `gift-honey.jpg` | 답례품 | 꿀스틱 답례품 세트 | Natalia Olivera | https://www.pexels.com/photo/30666803/ |
