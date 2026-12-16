@@ -109,3 +109,36 @@
 | `vendors/ring-6.jpg` | https://www.pexels.com/photo/15950900/ |
 | `vendors/ring-7.jpg` | https://www.pexels.com/photo/36069125/ |
 | `vendors/ring-8.jpg` | https://www.pexels.com/photo/3094345/ |
+
+## 2026-12-17 스드메 카드 사진 26장 (Pexels License)
+
+사진이 비어 있던 스드메 26곳(스튜디오 7 · 드레스 5 · 메이크업 6 · 스냅 8)에 넣은 분위기 예시 사진이에요. 업체 공식 사진은 쓰지 않았고(`imageOfficial` 비움 → "분위기 예시 · 실제 업체 사진 아님" 배지 자동 표시), 결혼 탭 톤에 맞춰 한국·동양 웨딩 사진만 골랐어요(서양 커플 사진 제외). 가로 900px, 장당 300KB 이하, 사이트 전체에서 한 번씩만 쓰는 사진입니다.
+
+| 파일 | 업체 | 작성자 | 원본 |
+|---|---|---|---|
+| `vendors/sdm-studio-3.jpg` | 어바웃제인 | Jin Wedding | https://www.pexels.com/photo/5729190/ |
+| `vendors/sdm-studio-4.jpg` | 에밀리스튜디오 | Jin Wedding | https://www.pexels.com/photo/5729189/ |
+| `vendors/sdm-studio-5.jpg` | 피아 스튜디오 | Jin Wedding | https://www.pexels.com/photo/5729200/ |
+| `vendors/sdm-studio-6.jpg` | 더청담 스튜디오 | Jin Wedding | https://www.pexels.com/photo/5729198/ |
+| `vendors/sdm-studio-7.jpg` | 더브라이드 | Jin Wedding | https://www.pexels.com/photo/5729154/ |
+| `vendors/sdm-studio-8.jpg` | 가을스튜디오 | Kokyo K | https://www.pexels.com/photo/12845901/ |
+| `vendors/sdm-studio-9.jpg` | 어반스튜디오 | Ngoc Anh Nguyen | https://www.pexels.com/photo/38415426/ |
+| `vendors/sdm-dress-3.jpg` | 제이스포사 | Lisa Dumaria | https://www.pexels.com/photo/36019025/ |
+| `vendors/sdm-dress-4.jpg` | 위드브라이드 | Trần Long | https://www.pexels.com/photo/14358523/ |
+| `vendors/sdm-dress-5.jpg` | 브라이드벨라 | Toàn Văn | https://www.pexels.com/photo/35211715/ |
+| `vendors/sdm-dress-6.jpg` | 케이트린 | YI REN | https://www.pexels.com/photo/19059149/ |
+| `vendors/sdm-dress-7.jpg` | 셀레네웨딩 | Huynh Van | https://www.pexels.com/photo/9335112/ |
+| `vendors/sdm-makeup-3.jpg` | 메이븐 | Hoàng Luân | https://www.pexels.com/photo/39334930/ |
+| `vendors/sdm-makeup-4.jpg` | 앤드뮤 | Chuot Anhls | https://www.pexels.com/photo/39974650/ |
+| `vendors/sdm-makeup-5.jpg` | 제이와이 | BYB BYB | https://www.pexels.com/photo/32731571/ |
+| `vendors/sdm-makeup-6.jpg` | 치치라보 | Anthony Dalesandro | https://www.pexels.com/photo/37114778/ |
+| `vendors/sdm-makeup-7.jpg` | 헤움 | Caleb Oquendo | https://www.pexels.com/photo/34602190/ |
+| `vendors/sdm-makeup-8.jpg` | 히엘 | Burak Evlivan | https://www.pexels.com/photo/29858712/ |
+| `vendors/sdm-snap-2.jpg` | 리엘로 스냅 | Mohammed Mehdaoui | https://www.pexels.com/photo/32900314/ |
+| `vendors/sdm-snap-3.jpg` | 사계절스튜디오 | Cheng Shi Song | https://www.pexels.com/photo/30072164/ |
+| `vendors/sdm-snap-4.jpg` | 까미유스냅 | Theodore Nguyen | https://www.pexels.com/photo/32042555/ |
+| `vendors/sdm-snap-5.jpg` | 소호스튜디오 | Andrea De Santis | https://www.pexels.com/photo/19777344/ |
+| `vendors/sdm-snap-6.jpg` | 언아더데이 | Vishnu Murali | https://www.pexels.com/photo/27564314/ |
+| `vendors/sdm-snap-7.jpg` | 라뮤즈스튜디오 | Tue Simon | https://www.pexels.com/photo/41122128/ |
+| `vendors/sdm-snap-8.jpg` | 프롬딜라이트 | Nguyễn Văn Minh Vương | https://www.pexels.com/photo/8486011/ |
+| `vendors/sdm-snap-9.jpg` | 사뭇 | Studio Dreamview | https://www.pexels.com/photo/34186061/ |

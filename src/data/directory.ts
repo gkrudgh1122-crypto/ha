@@ -438,10 +438,47 @@ export const sdmGroups: Group[] = [
 // 스드메 업체 카드 분위기 예시 사진(Pexels). 사진 한 장은 사이트 전체에서 한 곳에만 써요(중복 금지, scripts/check-images.mjs가 빌드 때 검사).
 // 사진이 모자란 업체는 사진 없이 글 카드로 보여요. 업체 실제 사진이 아니라는 배지가 자동으로 나와요
 const sdmPhotos: Record<string, string[]> = {
-  studio: ['images/vendors/sdm-studio-1.jpg', 'images/vendors/sdm-studio-2.jpg'],
-  dress: ['images/vendors/sdm-dress-1.jpg', 'images/vendors/sdm-dress-2.jpg'],
-  makeup: ['images/vendors/sdm-makeup-1.jpg', 'images/vendors/sdm-makeup-2.jpg'],
-  snap: ['images/vendors/sdm-snap-1.jpg'],
+  studio: [
+    'images/vendors/sdm-studio-1.jpg',
+    'images/vendors/sdm-studio-2.jpg',
+    'images/vendors/sdm-studio-3.jpg',
+    'images/vendors/sdm-studio-4.jpg',
+    'images/vendors/sdm-studio-5.jpg',
+    'images/vendors/sdm-studio-6.jpg',
+    'images/vendors/sdm-studio-7.jpg',
+    'images/vendors/sdm-studio-8.jpg',
+    'images/vendors/sdm-studio-9.jpg',
+  ],
+  dress: [
+    'images/vendors/sdm-dress-1.jpg',
+    'images/vendors/sdm-dress-2.jpg',
+    'images/vendors/sdm-dress-3.jpg',
+    'images/vendors/sdm-dress-4.jpg',
+    'images/vendors/sdm-dress-5.jpg',
+    'images/vendors/sdm-dress-6.jpg',
+    'images/vendors/sdm-dress-7.jpg',
+  ],
+  makeup: [
+    'images/vendors/sdm-makeup-1.jpg',
+    'images/vendors/sdm-makeup-2.jpg',
+    'images/vendors/sdm-makeup-3.jpg',
+    'images/vendors/sdm-makeup-4.jpg',
+    'images/vendors/sdm-makeup-5.jpg',
+    'images/vendors/sdm-makeup-6.jpg',
+    'images/vendors/sdm-makeup-7.jpg',
+    'images/vendors/sdm-makeup-8.jpg',
+  ],
+  snap: [
+    'images/vendors/sdm-snap-1.jpg',
+    'images/vendors/sdm-snap-2.jpg',
+    'images/vendors/sdm-snap-3.jpg',
+    'images/vendors/sdm-snap-4.jpg',
+    'images/vendors/sdm-snap-5.jpg',
+    'images/vendors/sdm-snap-6.jpg',
+    'images/vendors/sdm-snap-7.jpg',
+    'images/vendors/sdm-snap-8.jpg',
+    'images/vendors/sdm-snap-9.jpg',
+  ],
 };
 for (const g of sdmGroups) {
   const list = sdmPhotos[g.id] ?? [];
