@@ -20,9 +20,13 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       <p class="v-top">{p.type && <span>{p.type}</span>}{p.area && <span class="v-area">{p.area}</span>}</p>
       <h1>{p.name}</h1>
       {p.desc && <p class="v-desc">{p.desc}</p>}
+      {p.halls?.length ? <p class="v-halls">세부 홀: <b>{p.halls.join(' · ')}</b></p> : null}
       {p.image && (
         <figure class="v-photo">
-          <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} />
+          <div class="v-photo-box">
+            <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} />
+            {!p.imageOfficial && <span class="v-badge">분위기 예시 · 실제 {p.name} 사진 아님</span>}
+          </div>
           <figcaption>
             {p.imageOfficial
               ? `사진: ${p.imageCredit ?? p.name}`
@@ -78,6 +82,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .venue h1 { margin: 6px 0 8px; }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
+  .v-photo-box { position: relative; }
+  .v-badge { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.93); color: #6b4a3a; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }
   .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
   .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }
   .v-table { width: 100%; border-collapse: collapse; font-size: 15px; }

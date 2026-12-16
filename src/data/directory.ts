@@ -19,6 +19,8 @@ export interface Place {
   // true 면 식장 공식 사진(사용 허락 받음). 비워 두면 "분위기 예시 사진"이라고 표시해요
   imageOfficial?: boolean;
   imageCredit?: string;
+  // 식장 안의 세부 홀 이름 (공식 안내로 확인한 것만, 예: ['그랜드 볼룸'])
+  halls?: string[];
 }
 
 // 결혼식장 상세 페이지에 보여 줄 항목 (순서대로 표시)
@@ -55,7 +57,7 @@ export const hallGroups: Group[] = [
       { name: '더채플앳논현', area: '강남 논현', type: '채플 웨딩', desc: '아이웨딩 강남/서초 인기 웨딩홀 목록에 오른 곳', image: 'images/halls/seoul-gangnam-6.jpg', imageCredit: 'Pexels · Yukio Kanno' },
       { name: '그랜드힐컨벤션', area: '강남', type: '컨벤션', desc: '강남 지역 컨벤션 웨딩홀로 자주 언급되는 곳', image: 'images/halls/seoul-gangnam-7.jpg', imageCredit: 'Pexels · Raj' },
       { name: '더컨벤션', area: '반포·신사·잠실', type: '컨벤션', desc: '강남권에 여러 지점을 둔 컨벤션 웨딩홀', image: 'images/halls/seoul-gangnam-8.jpg', imageCredit: 'Pexels · Huy Nguyễn' },
-      { name: 'JW 메리어트 호텔 서울', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔', image: 'images/halls/seoul-gangnam-9.jpg', imageCredit: 'Pexels · Mehmed Lukavackic' },
+      { name: 'JW 메리어트 호텔 서울', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔', halls: ['그랜드 볼룸'], image: 'images/halls/seoul-gangnam-9.jpg', imageCredit: 'Pexels · Mehmed Lukavackic' },
     ],
   },
   {
