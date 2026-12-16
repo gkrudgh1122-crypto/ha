@@ -1,6 +1,6 @@
 ---
-title: "신혼집 가구 가성비 비교: 침대·매트리스·소파·식탁·드레스룸 15개"
-description: "신혼집에 들어가는 침대·매트리스, 소파, 식탁, 드레스룸 가구를 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
+title: "신혼집 가구 가성비 비교: 침대·소파·식탁·거실장·화장대 43개"
+description: "신혼집에 들어가는 침대·매트리스, 소파, 식탁, 거실장, 협탁, 화장대, 책상·의자, 침구·커튼, 드레스룸 가구를 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
 image: images/posts/budget-living-furniture.jpg
@@ -111,11 +111,207 @@ products:
     price: 428000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxaBOeHuSq"
+  - name: "홈앤픽 퍼리든 센디 거실장 (그레이화이트)"
+    image: "images/products/console-2400-graywhite.jpg"
+    kind: "거실장"
+    point: "1615~2400mm 길이조절 · 3서랍"
+    price: 119000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaMXiTvjg"
+  - name: "이안가구 솔피 1600 확장형 거실장 (오크화이트)"
+    image: "images/products/console-1600-oakwhite.jpg"
+    kind: "거실장"
+    point: "1600 확장형 · 높은 거실장"
+    price: 94800
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaOg0OzIG"
+  - name: "도모디자인 플로네 거실장 1800 (블랙)"
+    image: "images/products/console-1800-black.jpg"
+    kind: "거실장"
+    point: "1800 · 전문 기사 방문 설치 · LPM"
+    price: 113900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaPNYRqBo"
+  - name: "이안가구 윈스턴 1800 수납 높은거실장 (DECS006)"
+    image: "images/products/console-tall-1800-oak.jpg"
+    kind: "거실장"
+    point: "1800 · 높은 수납 거실장 · 티비다이"
+    price: 224050
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaQ2WiLK0"
+  - name: "웰퍼니쳐 시트린 템바보드 2000 거실장"
+    image: "images/products/console-temba-2000.jpg"
+    kind: "거실장"
+    point: "2000 · 템바보드 · 4서랍 · 방문설치"
+    price: 185000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaSpVywMK"
+  - name: "이케아 KNARREVIK 크나레비크 침대협탁"
+    image: "images/products/nightstand-light-steel.jpg"
+    kind: "협탁"
+    point: "초저가 · 가벼운 침대협탁"
+    price: 26900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaTOJo8XY"
+  - name: "바로방가구 포포 400 미니 침대협탁 2단 서랍"
+    image: "images/products/nightstand-400-2drawer.jpg"
+    kind: "협탁"
+    point: "400mm · 2단 서랍 · 5컬러"
+    price: 30400
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaVbopug0"
+  - name: "올쏘퍼니처 데이 E0등급 템바보드 수납 미니 협탁"
+    image: "images/products/nightstand-temba-melbau.jpg"
+    kind: "협탁"
+    point: "E0 등급 · 템바보드 · 수납형"
+    price: 47990
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxaZh1Vgjc"
+  - name: "비햅핀 완제품 모듈협탁 2단 (강화유리)"
+    image: "images/products/nightstand-module-glass-2tier.jpg"
+    kind: "협탁"
+    point: "완제품 모듈 · 강화유리 2단"
+    price: 35950
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxa7vZZ1ZA"
+  - name: "프리메이드 미니 화장대 좌식화장대"
+    image: "images/products/vanity-mini-floor.jpg"
+    kind: "화장대"
+    point: "좌식 미니 · 협탁 겸용 · 2만원대"
+    price: 29900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxa98o84EC"
+  - name: "데코라인 산타나 입식화장대"
+    image: "images/products/vanity-folding-natural-oak.jpg"
+    kind: "화장대"
+    point: "입식 · 800mm · 3서랍 실속형"
+    price: 83900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbbjI6EFw"
+  - name: "동서가구 위너 제이 확장형 화장대 거울세트"
+    image: "images/products/vanity-extend-mirror-oak.jpg"
+    kind: "화장대"
+    point: "폭 조절 확장형 · 거울 포함 · 6서랍"
+    price: 92260
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbcKxjnHM"
+  - name: "퍼니아트 니엘 화장대 일반화장대"
+    image: "images/products/vanity-console-white-6drawer.jpg"
+    kind: "화장대"
+    point: "폭 조절 가능 · 6서랍 · ㄱ자 설치"
+    price: 189000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbfnCoZ88"
+  - name: "파로마 코니2 라운드 거울 틈새화장대 스툴세트"
+    image: "images/products/vanity-round-mirror-stool.jpg"
+    kind: "화장대"
+    point: "틈새 수납 · 라운드 거울 · 스툴 포함"
+    price: 181000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbidulSEe"
+  - name: "보루네오 마르체 헤이 밀리 콘솔 수납 화장대 거울세트 800"
+    image: "images/products/vanity-console-mirror-800.jpg"
+    kind: "화장대"
+    point: "800mm 콘솔형 · 수납+거울세트"
+    price: 129000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbjwl2K7M"
+  - name: "원마인드 비비 화장대 와이드체스트 서랍장 + 입식 ㄱ자 받침대"
+    image: "images/products/vanity-wide-chest-set.jpg"
+    kind: "화장대"
+    point: "와이드 서랍장 · 입식 ㄱ자 · 프리미엄 수납"
+    price: 159000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbmiI6imO"
+  - name: "코멧 공간을 활용하는 철제 접이식 스틸 테이블 책상 800 (화이트)"
+    image: "images/products/desk-folding-steel-800.jpg"
+    kind: "책상"
+    point: "800 접이식 · 2만원대 가성비"
+    price: 25570
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbslElkpo"
+  - name: "시디즈 T20 2세대 컴퓨터 책상 의자"
+    image: "images/products/chair-t20-mesh-black.jpg"
+    kind: "의자"
+    point: "시디즈 스테디셀러 · 메쉬 의자"
+    price: 242880
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbAmM0pJk"
+  - name: "듀오백 Q1 Airo 메쉬 사무용 컴퓨터 책상 의자"
+    image: "images/products/chair-q1-airo-mesh.jpg"
+    kind: "의자"
+    point: "이중 등받이 · 풀메쉬 · 허리 지지"
+    price: 264000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbBCog2Sq"
+  - name: "시디즈 T50 2세대 컴퓨터 책상 의자 (HLDA)"
+    image: "images/products/chair-t50-hlda-gray.jpg"
+    kind: "의자"
+    point: "인체공학 조절 · 국민 사무용 의자"
+    price: 409000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbCZh4Mxg"
+  - name: "파르페by알레르망 오프닝 알러지케어 다운필 차렵이불 패드 세트 (Q)"
+    image: "images/products/bedding-quilt-set-sage.jpg"
+    kind: "침구"
+    point: "이불+패드 세트 · 알러지케어 · Q"
+    price: 84900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbFCFVJrE"
+  - name: "파르페by알레르망 80수 고밀도 순면 플레인 호텔 무봉제 차렵이불세트 (Q)"
+    image: "images/products/bedding-quilt-hotel-white.jpg"
+    kind: "침구"
+    point: "80수 고밀도 순면 · 호텔식 무봉제"
+    price: 117960
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbNas7rjg"
+  - name: "파르페by알레르망 알러지케어 페이드 다운필 차렵이불 세트 (Q)"
+    image: "images/products/bedding-quilt-beige.jpg"
+    kind: "이불"
+    point: "가성비 다운필 차렵이불 · 베개커버 포함"
+    price: 88330
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbPUPBj2q"
+  - name: "파르페by알레르망 알러지케어 빈스 차렵이불 침구세트 (Q)"
+    image: "images/products/bedding-quilt-navy.jpg"
+    kind: "이불"
+    point: "먼지·진드기 케어 · 사계절 차렵이불"
+    price: 65900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbRbDkKKy"
+  - name: "파르페by알레르망 플러피 모달 무봉제 간절기 차렵이불세트 (Q)"
+    image: "images/products/bedding-quilt-modal-ivory.jpg"
+    kind: "이불"
+    point: "모달 무봉제 · 부드러운 간절기용"
+    price: 106450
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbSCbNQgm"
+  - name: "코멧 홈 단열 아일렛 암막 커튼 2개입"
+    image: "images/products/curtain-blackout-2panel.jpg"
+    kind: "커튼"
+    point: "단열 아일렛 암막커튼 · 2개입 가성비"
+    price: 26990
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbT4FUcBU"
+  - name: "사라하우스 99.99% 빛차단 암막커튼 (핀형/레일형)"
+    image: "images/products/curtain-blackout-pin.jpg"
+    kind: "커튼"
+    point: "99.99% 빛차단 · 핀형/레일형"
+    price: 49460
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbVDlJZee"
+  - name: "지나송 트윌 형상기억 아일렛형 암막커튼 2p + 볼로프 2p 세트"
+    image: "images/products/curtain-blackout-twirl.jpg"
+    kind: "커튼"
+    point: "형상기억 아일렛 · 2p 세트 · 프리미엄"
+    price: 93470
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxbW5DYoi4"
 ---
 
-가구는 한 번 사면 이사할 때까지 쓰는 경우가 많아요. 그래서 **비싼 브랜드보다 사이즈와 소재**를 먼저 정하는 게 가성비의 핵심이에요. 침대와 소파는 하루에 오래 닿는 물건이라 쿠션감과 관리 방법을, 식탁은 상판 소재를 먼저 보면 실패가 적어요.
+가구는 한 번 사면 이사할 때까지 쓰는 경우가 많아요. 그래서 **비싼 브랜드보다 사이즈와 소재**를 먼저 정하는 게 가성비의 핵심이에요. 침대와 소파는 하루에 오래 닿는 물건이라 쿠션감과 관리 방법을, 식탁은 상판 소재를, 거실장·화장대는 벽 길이와 수납량을 먼저 보면 실패가 적어요. 침구와 커튼은 재질과 차단율이 가격 차이를 가장 크게 만들어요.
 
-이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 15개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
+이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 43개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
 
 > 가격은 확인한 날짜(2026년 12월 17일) 기준이고, 판매처와 시점에 따라 자주 바뀌어요. 배송·설치 조건과 색상·사이즈 옵션은 상품 페이지에서 한 번 더 확인하세요.
 
@@ -155,7 +351,67 @@ products:
 
 4인 가성비는 잉글랜더 아시시 고무나무 원목 통세라믹(17만 원대)과 라로퍼니처 에버 1800 6인 세트(20만 원대)가 가장 낮아요. 세라믹 상판으로 4인을 맞추려면 보니애가구 나탈리 1400(23만 원대)·퍼리든 도프트 타원 1400(37만 원대)을 비교해 보세요.
 
-## 4. 드레스룸·수납
+## 4. 거실장
+
+### 고르는 기준
+
+- **길이:** 1600·1800은 3인용 소파와, 2400은 4인 이상 거실과 맞아요. TV 화면 크기의 1.2~1.5배 길이가 안정적이에요.
+- **수납 방식:** 서랍형은 리모컨·소품을 숨기기 좋고, 오픈 선반은 셋톱박스·공유기 열이 잘 빠져요. 문이 있는 모델은 먼지가 덜 쌓여요.
+- **높이:** 낮은 거실장(40~50cm)은 거실이 넓어 보이고, 높은 거실장(60cm 이상)은 수납이 많아요. 벽걸이 TV면 낮은 쪽이 어울려요.
+
+### 이 목록에서
+
+가장 저렴한 건 이안가구 솔피 1600(9만 원대)이고, 길이조절이 필요하면 퍼리든 센디(11만 원대)가 1615~2400mm까지 맞춰져요. 수납이 많아야 하면 웰퍼니쳐 시트린 템바보드 2000(18만 원대)과 이안가구 윈스턴 1800(22만 원대)을 보세요. 도모디자인 플로네 1800(11만 원대)은 방문설치가 포함돼 있어요.
+
+## 5. 협탁
+
+### 고르는 기준
+
+- **폭:** 침대와 벽 사이가 좁으면 400mm 이하 슬림형이 맞아요. 여유가 있으면 500~600mm로 서랍 수납을 챙기세요.
+- **높이:** 매트리스 상단과 비슷한 45~55cm가 손이 편해요.
+- **형태:** 서랍형은 소품을 숨기고, 오픈형은 책·충전기를 바로 꺼내기 좋아요. 이동식은 청소할 때 밀어낼 수 있어요.
+
+### 이 목록에서
+
+최저가는 이케아 크나레비크(2만 원대)이고, 2단 서랍이 필요하면 바로방가구 포포 400(3만 원대)이에요. 원목 감성은 올쏘퍼니처 데이 템바보드(4만 원대), 강화유리 모듈은 비햅핀 2단(3만 원대)이 실용적이에요.
+
+## 6. 화장대
+
+### 고르는 기준
+
+- **좌식·입식:** 좌식은 공간을 적게 쓰고, 입식은 서서 쓰기 편해요. 좁은 방이면 폭 600~800mm 틈새형을 보세요.
+- **거울:** 전신거울이 붙은 모델은 옷맵시까지 확인할 수 있고, ㄱ자·확장형은 벽 모서리를 활용해요.
+- **수납:** 서랍 3단이면 화장품·헤어도구가 대부분 들어가요. 스툴 포함 여부도 가격 차이를 만드니 꼭 확인하세요.
+
+### 이 목록에서
+
+가성비는 프리메이드 미니 좌식(2만 원대)과 데코라인 산타나 입식(8만 원대)이 좋아요. 거울·수납을 같이 챙기려면 동서가구 위너 제이 확장형(9만 원대), 파로마 코니2 스툴세트(18만 원대), 퍼니아트 니엘(18만 원대)을 비교해 보세요. 서랍이 넓어야 하면 원마인드 비비(15만 원대)가 좋아요.
+
+## 7. 책상·의자
+
+### 고르는 기준
+
+- **상판 깊이:** 600mm면 노트북, 800mm면 모니터·키보드를 놓고도 여유가 있어요.
+- **의자:** 메쉬 등판은 여름에 덜 덥고, 높이·팔걸이 조절이 되면 오래 앉아도 덜 피곤해요. 바퀴는 바닥 재질(장판·카펫)에 맞춰 고르세요.
+- **조립·배송:** 대부분 직접 조립이고, 일부는 방문설치 옵션이 있어요.
+
+### 이 목록에서
+
+책상 하나만 저렴하게 들이려면 코멧 접이식 스틸 800(2만 원대)이 부담이 없어요. 의자는 시디즈 T20(24만 원대)·듀오백 Q1 에어로(26만 원대)가 중간 가격대, 시디즈 T50 HLDA(40만 원대)가 가장 편한 축이에요.
+
+## 8. 침구·커튼
+
+### 고르는 기준
+
+- **재질:** 60수·80수는 실이 가늘어 부드럽고, 다운필은 가볍게 따뜻해요. 모달은 매끈하고, 무봉제는 피부에 자국이 덜 남아요.
+- **구성:** 차렵이불+패드+베개커버 세트인지, 이불만인지 확인하세요. 이 목록은 Q(퀸) 사이즈 기준이에요.
+- **암막 커튼:** 차단율과 함께 형상기억·아일렛(링형) 여부를 보세요. 창 폭의 1.5~2배 길이를 사야 주름이 예뻐요.
+
+### 이 목록에서
+
+겨울용 다운필은 파르페 오프닝(8만 원대), 호텔식 80수는 플레인(11만 원대), 무봉제 모달은 플러피(10만 원대)가 좋아요. 가장 저렴한 이불은 빈스(6만 원대)·페이드(8만 원대)예요. 커튼은 코멧 암막 2개입(2만 원대)로 시작하고, 차단율 99.99%가 필요하면 사라하우스(4만 원대), 형상기억은 지나송 트윌(9만 원대)을 보세요.
+
+## 9. 드레스룸·수납
 
 ### 고르는 기준
 
@@ -174,6 +430,11 @@ products:
 | 침대·매트리스 | 퍼리든 엔클라 무헤드 프레임 | 삼익가구 레이즈 LED 수납 침대 |
 | 소파 | 퍼리든 뮤즈 2인용 | 웰퍼니쳐 타이보 4인용·레이디가구 반달 |
 | 식탁 | 잉글랜더 아시시 원목 식탁 | 퍼리든 도프트 타원 세라믹 |
+| 거실장 | 이안가구 솔피 1600 | 이안가구 윈스턴 1800·웰퍼니쳐 시트린 2000 |
+| 협탁 | 이케아 크나레비크 | 올쏘퍼니처 데이 템바보드 |
+| 화장대 | 프리메이드 미니 좌식 | 파로마 코니2 스툴세트·퍼니아트 니엘 |
+| 책상·의자 | 코멧 접이식 스틸 800 | 시디즈 T50 HLDA |
+| 침구·커튼 | 코멧 암막커튼 2개입·빈스 이불 | 파르페 80수 플레인·지나송 트윌 |
 | 드레스룸·수납 | 한샘 스테이 166cm 서랍형 | 한샘 스테이 240+118cm 행거형 |
 
 가구는 같은 모델이라도 옵션(사이즈·색상·의자 개수)에 따라 가격이 달라져요. 카드의 가격은 본체·기본 구성 기준으로 확인한 값이니, 주문 전에 옵션과 배송·설치 조건을 한 번 더 확인해 두세요.

@@ -140,3 +140,36 @@
 | `table-wood-rubber-ceramic.jpg` | 식탁 | 잉글랜더 아시시 고무나무 원목 통세라믹 4인 식탁 |
 | `dressroom-hanger-set-240.jpg` | 드레스룸 | 한샘 스테이 드레스룸 세트 240+118cm 행거형 |
 | `dressroom-drawer-set-166.jpg` | 수납 | 한샘 스테이 드레스룸 세트 166cm 서랍형 |
+
+2026-12-17 추가(28): `budget-living-furniture`에 이어 붙인 가구·침구 카드 28개(거실장 5·협탁 4·화장대 7·책상 1·의자 3·침구/이불 5·커튼 3)의 카드 사진을 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음)으로 만들었어요. 900×900 정사각으로 저장했고(정사각이 아닌 원본은 잘라내지 않고 흐린 배경으로 채웠어요), 실제 판매 상품 사진이 아니라 품목만 보여 주는 예시 이미지예요.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `console-2400-graywhite.jpg` | 거실장 | 홈앤픽 퍼리든 센디 거실장 (그레이화이트) |
+| `console-1600-oakwhite.jpg` | 거실장 | 이안가구 솔피 1600 확장형 거실장 (오크화이트) |
+| `console-1800-black.jpg` | 거실장 | 도모디자인 플로네 거실장 1800 (블랙) |
+| `console-tall-1800-oak.jpg` | 거실장 | 이안가구 윈스턴 1800 수납 높은거실장 (DECS006) |
+| `console-temba-2000.jpg` | 거실장 | 웰퍼니쳐 시트린 템바보드 2000 거실장 |
+| `nightstand-light-steel.jpg` | 협탁 | 이케아 KNARREVIK 크나레비크 침대협탁 |
+| `nightstand-400-2drawer.jpg` | 협탁 | 바로방가구 포포 400 미니 침대협탁 2단 서랍 |
+| `nightstand-temba-melbau.jpg` | 협탁 | 올쏘퍼니처 데이 E0등급 템바보드 수납 미니 협탁 |
+| `nightstand-module-glass-2tier.jpg` | 협탁 | 비햅핀 완제품 모듈협탁 2단 (강화유리) |
+| `vanity-mini-floor.jpg` | 화장대 | 프리메이드 미니 화장대 좌식화장대 |
+| `vanity-folding-natural-oak.jpg` | 화장대 | 데코라인 산타나 입식화장대 |
+| `vanity-extend-mirror-oak.jpg` | 화장대 | 동서가구 위너 제이 확장형 화장대 거울세트 |
+| `vanity-console-white-6drawer.jpg` | 화장대 | 퍼니아트 니엘 화장대 일반화장대 |
+| `vanity-round-mirror-stool.jpg` | 화장대 | 파로마 코니2 라운드 거울 틈새화장대 스툴세트 |
+| `vanity-console-mirror-800.jpg` | 화장대 | 보루네오 마르체 헤이 밀리 콘솔 수납 화장대 거울세트 800 |
+| `vanity-wide-chest-set.jpg` | 화장대 | 원마인드 비비 화장대 와이드체스트 서랍장 + 입식 ㄱ자 받침대 |
+| `desk-folding-steel-800.jpg` | 책상 | 코멧 공간을 활용하는 철제 접이식 스틸 테이블 책상 800 (화이트) |
+| `chair-t20-mesh-black.jpg` | 의자 | 시디즈 T20 2세대 컴퓨터 책상 의자 |
+| `chair-q1-airo-mesh.jpg` | 의자 | 듀오백 Q1 Airo 메쉬 사무용 컴퓨터 책상 의자 |
+| `chair-t50-hlda-gray.jpg` | 의자 | 시디즈 T50 2세대 컴퓨터 책상 의자 (HLDA) |
+| `bedding-quilt-set-sage.jpg` | 침구 | 파르페by알레르망 오프닝 알러지케어 다운필 차렵이불 패드 세트 (Q) |
+| `bedding-quilt-hotel-white.jpg` | 침구 | 파르페by알레르망 80수 고밀도 순면 플레인 호텔 무봉제 차렵이불세트 (Q) |
+| `bedding-quilt-beige.jpg` | 이불 | 파르페by알레르망 알러지케어 페이드 다운필 차렵이불 세트 (Q) |
+| `bedding-quilt-navy.jpg` | 이불 | 파르페by알레르망 알러지케어 빈스 차렵이불 침구세트 (Q) |
+| `bedding-quilt-modal-ivory.jpg` | 이불 | 파르페by알레르망 플러피 모달 무봉제 간절기 차렵이불세트 (Q) |
+| `curtain-blackout-2panel.jpg` | 커튼 | 코멧 홈 단열 아일렛 암막 커튼 2개입 |
+| `curtain-blackout-pin.jpg` | 커튼 | 사라하우스 99.99% 빛차단 암막커튼 (핀형/레일형) |
+| `curtain-blackout-twirl.jpg` | 커튼 | 지나송 트윌 형상기억 아일렛형 암막커튼 2p + 볼로프 2p 세트 |
