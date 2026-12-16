@@ -40,25 +40,37 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품 가격 보기</h2>
           <div class="boxes">
-            {d.products.map((p) => (
-              <div class="item">
-                <div class="info">
-                  {p.kind && <span class="kind" style="color:var(--home)">{p.kind}</span>}
-                  <strong>{p.name}</strong>
-                  {p.point && <span class="point">{p.point}</span>}
-                  {p.coupang && priceOf(p.name) && (
-                    <span class="point" style="color:var(--ink);font-weight:700">
-                      쿠팡 {priceOf(p.name).price.toLocaleString('ko-KR')}원
-                      <small style="font-weight:400;color:var(--faint)"> · {hourFmt.format(new Date(priceOf(p.name).at))} 기준</small>
+            {d.products.map((p) => {
+              const primaryHref = p.coupang || p.ohou;
+              return (
+                <div class="item">
+                  {p.image && (primaryHref ? (
+                    <a class="thumb-link" href={primaryHref} target="_blank" rel="sponsored nofollow noopener" aria-label={`${p.name} 상품 페이지로 이동`}>
+                      <img class="thumb" src={url(p.image)} alt={p.name} loading="lazy" />
+                    </a>
+                  ) : (
+                    <span class="thumb-link thumb-off">
+                      <img class="thumb" src={url(p.image)} alt={p.name} loading="lazy" />
                     </span>
-                  )}
+                  ))}
+                  <div class="info">
+                    {p.kind && <span class="kind" style="color:var(--home)">{p.kind}</span>}
+                    <strong>{p.name}</strong>
+                    {p.point && <span class="point">{p.point}</span>}
+                    {p.coupang && priceOf(p.name) && (
+                      <span class="point" style="color:var(--ink);font-weight:700">
+                        쿠팡 {priceOf(p.name).price.toLocaleString('ko-KR')}원
+                        <small style="font-weight:400;color:var(--faint)"> · {hourFmt.format(new Date(priceOf(p.name).at))} 기준</small>
+                      </span>
+                    )}
+                  </div>
+                  <div class="actions">
+                    <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
+                    {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
+                  </div>
                 </div>
-                <div class="actions">
-                  <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
-                  {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <p style="font-size:13px;color:var(--faint)">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
         </section>
@@ -68,19 +80,31 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">숙소 가격 비교</h2>
           <div class="boxes">
-            {d.stays.map((s) => (
-              <div class="item">
-                <div class="info">
-                  {s.area && <span class="kind" style="color:var(--trip)">{s.area}</span>}
-                  <strong>{s.name}</strong>
-                  {s.point && <span class="point">{s.point}</span>}
+            {d.stays.map((s) => {
+              const primaryHref = s.agoda || s.tripcom;
+              return (
+                <div class="item">
+                  {s.image && (primaryHref ? (
+                    <a class="thumb-link" href={primaryHref} target="_blank" rel="sponsored nofollow noopener" aria-label={`${s.name} 예약 페이지로 이동`}>
+                      <img class="thumb" src={url(s.image)} alt={s.name} loading="lazy" />
+                    </a>
+                  ) : (
+                    <span class="thumb-link thumb-off">
+                      <img class="thumb" src={url(s.image)} alt={s.name} loading="lazy" />
+                    </span>
+                  ))}
+                  <div class="info">
+                    {s.area && <span class="kind" style="color:var(--trip)">{s.area}</span>}
+                    <strong>{s.name}</strong>
+                    {s.point && <span class="point">{s.point}</span>}
+                  </div>
+                  <div class="actions">
+                    <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" />
+                    <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" />
+                  </div>
                 </div>
-                <div class="actions">
-                  <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" />
-                  <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
