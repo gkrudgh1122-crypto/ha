@@ -16,7 +16,7 @@ export const flightLinks = {
 };
 
 export const categories = {
-  wedding: { label: '결혼 준비', en: 'WEDDING', path: 'wedding/', desc: '결혼식장 · 스드메 · 혼주한복 · 답례품' },
+  wedding: { label: '결혼 준비', en: 'WEDDING', path: 'wedding/hall/', desc: '결혼식장 · 스드메 · 혼주한복 · 답례품' },
   home: { label: '혼수 가전·가구', en: 'HOME', path: 'home/', desc: '신혼집 가전 · 가구 · 구매 링크' },
   honeymoon: { label: '신혼여행', en: 'HONEYMOON', path: 'honeymoon/', desc: '숙소 · 항공권 예약' },
 } as const;

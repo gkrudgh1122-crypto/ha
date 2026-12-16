@@ -1,4 +1,16 @@
 ---
-import CategoryPage from '../../components/CategoryPage.astro';
+// 결혼 메뉴에는 "전체" 탭이 없어요. 예전 주소로 들어오면 결혼식장 탭으로 보내요
+import { url } from '../../data/site';
+const to = url('wedding/hall/');
 ---
-<CategoryPage category="wedding" />
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>결혼식장으로 이동</title>
+  <meta http-equiv="refresh" content={`0; url=${to}`} />
+  <link rel="canonical" href={to} />
+  <meta name="robots" content="noindex" />
+</head>
+<body><a href={to}>결혼식장 페이지로 이동</a></body>
+</html>

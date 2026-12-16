@@ -15,7 +15,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   <div class="wrap">
     <div class="page venue">
       <p class="crumb">
-        <a href={url()}>홈</a> › <a href={url('wedding/')}>결혼 준비</a> › <a href={url('wedding/hall/')}>결혼식장</a> › <a href={url(`wedding/hall/#${group.id}`)}>{group.title}</a>
+        <a href={url()}>홈</a> › <a href={url('wedding/hall/')}>결혼 준비</a> › <a href={url('wedding/hall/')}>결혼식장</a> › <a href={url(`wedding/hall/#${group.id}`)}>{group.title}</a>
       </p>
       <p class="v-top">{p.type && <span>{p.type}</span>}{p.area && <span class="v-area">{p.area}</span>}</p>
       <h1>{p.name}</h1>
@@ -59,6 +59,26 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
         "상담 시 확인"은 아직 공식 자료로 확인하지 못한 항목이에요. 확인되는 대로 채워 넣어요.
       </p>
 
+      {p.reviews && p.reviews.length > 0 && (
+        <section class="v-reviews">
+          <h2>후기에서 본 정보 <span class="v-rev-tag">참고용 · 공식 금액 아님</span></h2>
+          <table class="v-table">
+            <tbody>
+              {p.reviews.map((r) => (
+                <tr>
+                  <th>{r.label}</th>
+                  <td>
+                    <b>{r.value}</b>
+                    <small class="v-rev-src">{r.at} · {r.url ? <a href={r.url} target="_blank" rel="nofollow noopener">{r.source}</a> : r.source}</small>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="v-note">하객·계약 후기에 적힌 내용을 옮긴 거예요. 후기를 쓴 시기와 조건(날짜·시간대·보증인원)에 따라 다르고 지금은 바뀌었을 수 있으니, 정확한 금액은 꼭 상담으로 확인하세요.</p>
+        </section>
+      )}
+
       <h2>투어 때 꼭 물어볼 것</h2>
       <ul class="v-check">
         <li>단독홀인가요? 앞뒤 예식과의 간격(보통 1시간 30분~2시간)은요?</li>
@@ -85,6 +105,8 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .venue h1 { margin: 6px 0 8px; }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
+  .v-rev-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 6px; background: #fff3e0; color: #9a5b13; font-size: 12px; font-weight: 700; vertical-align: middle; }
+  .v-rev-src { display: block; margin-top: 2px; color: var(--faint); }
   .v-tel { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; }
   .v-photo-box { position: relative; }
   .v-badge { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.93); color: #6b4a3a; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.18); }

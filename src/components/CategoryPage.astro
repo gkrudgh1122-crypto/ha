@@ -36,7 +36,6 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
       </div>}
       {category === 'wedding' && (
         <nav class="tabs" aria-label="결혼 세부 카테고리">
-          <a class="tab" href={url('wedding/')} aria-current={!sub ? 'page' : undefined}>전체</a>
           {Object.entries(weddingSubs).map(([k, label]) => (
             <a class="tab" href={url(`wedding/${k}/`)} aria-current={sub === k ? 'page' : undefined}>{label}</a>
           ))}

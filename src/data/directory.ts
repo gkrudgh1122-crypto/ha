@@ -24,6 +24,17 @@ export interface Place {
   // 상담 예약 전화번호 (식장 공식 홈페이지 등에서 확인한 대표번호만)
   phone?: string;
   phoneSource?: string;
+  // 하객·계약 후기에서 찾은 정보 (공식 금액 아님). 출처 주소와 후기 시기를 꼭 함께 적어요
+  // 예: { label: '식대', value: '1인 7만 원대', source: '네이버 블로그 계약 후기', url: 'https://...', at: '2026년 5월' }
+  reviews?: ReviewNote[];
+}
+
+export interface ReviewNote {
+  label: string;
+  value: string;
+  source: string;
+  url?: string;
+  at: string;
 }
 
 // 결혼식장 상세 페이지에 보여 줄 항목 (순서대로 표시)
