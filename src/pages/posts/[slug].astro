@@ -7,6 +7,7 @@ import FlightBanner from '../../components/FlightBanner.astro';
 import { categories, weddingSubs, url } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
 import ProductList from '../../components/ProductList.astro';
+import TripCartBtn from '../../components/TripCartBtn.astro';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -29,6 +30,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
       </p>
       <h1>{d.title}</h1>
       <p class="meta"><time datetime={d.date.toISOString()}>{fmt.format(d.date)}</time></p>
+      {d.category === 'honeymoon' && <TripCartBtn kind="dest" id={post.id} name={d.country ?? d.title} />}
       {hasCoupang && <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>}
       {d.image && <img class="cover" src={url(d.image)} alt="" />}
 
@@ -69,7 +71,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">숙소 가격 비교</h2>
           <div class="boxes">
-            {d.stays.map((s) => {
+            {d.stays.map((s, si) => {
               const primaryHref = s.agoda || s.tripcom;
               return (
                 <div class="item">
@@ -93,6 +95,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
                   <div class="actions">
                     <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" />
                     <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" />
+                    <TripCartBtn kind="stay" id={`${post.id}:${si}`} name={s.name} />
                   </div>
                 </div>
               );

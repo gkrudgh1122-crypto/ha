@@ -1,0 +1,91 @@
+---
+// 신혼여행: 담은 여행지(하나)와 숙소(여러 개)를 모아 예약 링크와 함께 보여줘요
+import { publishedPosts } from '../data/posts';
+import { url, flightLinks } from '../data/site';
+const posts = (await publishedPosts()).filter((p) => p.data.category === 'honeymoon');
+const dests = Object.fromEntries(posts.map((p) => [p.id, {
+  name: p.data.country ?? p.data.title, title: p.data.title, places: p.data.places ?? '', flight: p.data.flight ?? '',
+  image: p.data.image ? url(p.data.image) : '', page: url(`posts/${p.id}/`),
+}]));
+const stays = Object.fromEntries(posts.flatMap((p) => p.data.stays.map((s, i) => [`${p.id}:${i}`, {
+  name: s.name, area: s.area ?? '', rating: s.rating ?? '', image: s.image ? url(s.image) : '',
+  agoda: s.agoda ?? '', tripcom: s.tripcom ?? '', dest: p.data.country ?? p.data.title, page: url(`posts/${p.id}/`),
+}])));
+const data = { dests, stays, flight: flightLinks, honeymoon: url('honeymoon/') };
+---
+<section class="tcart" aria-labelledby="tc-h">
+  <h2 id="tc-h">내 신혼여행</h2>
+  <p class="tc-lead">신혼여행 글에서 <b>＋ 신혼여행지로 담기</b>(하나만)와 <b>＋ 숙소 담기</b>(여러 개)를 누르면 여기에 모여요.</p>
+  <div data-tc-dest></div>
+  <h3 class="tc-sub">담은 숙소</h3>
+  <ul class="tc-list" data-tc-list></ul>
+  <p class="tc-note">숙소·항공권 가격은 날짜와 인원에 따라 달라서 합계에 넣지 않았어요. 각 버튼에서 날짜를 넣고 가격을 비교해 보세요. 이 페이지의 예약 링크는 제휴 링크로, 예약 시 사이트가 수수료를 받을 수 있어요.</p>
+  <button type="button" class="tc-clear" data-tc-clear>신혼여행 비우기</button>
+</section>
+
+<script type="application/json" id="tc-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import { readTrip, writeTrip } from '../scripts/cartStore';
+  type D = { name: string; title: string; places: string; flight: string; image: string; page: string };
+  type S = { name: string; area: string; rating: string; image: string; agoda: string; tripcom: string; dest: string; page: string };
+  const data = JSON.parse(document.getElementById('tc-data')!.textContent!) as { dests: Record<string, D>; stays: Record<string, S>; flight: { tripcom: string; agoda: string }; honeymoon: string };
+  const destEl = document.querySelector<HTMLElement>('[data-tc-dest]')!;
+  const list = document.querySelector<HTMLUListElement>('[data-tc-list]')!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const safe = (u: string) => (/^https:\/\//.test(u) || u.startsWith('/') || u.startsWith('.') ? esc(u) : '');
+  const aff = (href: string, label: string, cls: string) => safe(href) ? `<a class="btn ${cls}" href="${safe(href)}" target="_blank" rel="sponsored nofollow noopener">${label}</a>` : '';
+  function render() {
+    const t = readTrip();
+    const d = t.dest ? data.dests[t.dest] : undefined;
+    destEl.innerHTML = d
+      ? `<div class="tc-dest-card">${d.image ? `<img src="${safe(d.image)}" alt="" loading="lazy">` : ''}
+          <div><small>신혼여행지</small><strong>${esc(d.name)}</strong><span>${esc([d.places, d.flight].filter(Boolean).join(' · '))}</span>
+          <span class="tc-acts"><a class="btn btn-trip-line" href="${safe(d.page)}">코스·숙소 보기</a>${aff(data.flight.tripcom, '항공권 비교', 'btn-trip')}</span></div>
+          <button type="button" class="cc-del" data-tc-del-dest aria-label="신혼여행지 빼기">✕</button></div>`
+      : `<p class="empty">아직 신혼여행지를 담지 않았어요. <a href="${safe(data.honeymoon)}">신혼여행지 보러 가기 →</a></p>`;
+    const ss = t.stays.filter((k) => data.stays[k]);
+    list.innerHTML = ss.length ? ss.map((k) => {
+      const s = data.stays[k];
+      return `<li class="tc-row"><a class="tc-img" href="${safe(s.page)}">${s.image ? `<img src="${safe(s.image)}" alt="" loading="lazy">` : ''}</a>
+        <span class="tc-info"><small>${esc(s.dest)}${s.area ? ' · ' + esc(s.area) : ''}</small><b>${esc(s.name)}</b>${s.rating ? `<em>${esc(s.rating)}</em>` : ''}</span>
+        <span class="tc-acts">${aff(s.agoda, '아고다 가격', 'btn-trip')}${aff(s.tripcom, '트립닷컴 가격', 'btn-trip-line')}</span>
+        <button type="button" class="cc-del" data-tc-del="${esc(k)}" aria-label="${esc(s.name)} 빼기">✕</button></li>`;
+    }).join('') : '<li class="tc-none">아직 담은 숙소가 없어요.</li>';
+  }
+  document.querySelector('.tcart')!.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    const t = readTrip();
+    if (el.closest('[data-tc-del-dest]')) { t.dest = undefined; writeTrip(t); render(); }
+    const b = el.closest<HTMLButtonElement>('[data-tc-del]');
+    if (b) { t.stays = t.stays.filter((x) => x !== b.dataset.tcDel); writeTrip(t); render(); }
+  });
+  document.querySelector('[data-tc-clear]')!.addEventListener('click', () => { writeTrip({ stays: [] }); render(); });
+  window.addEventListener('lifenote-cart', render);
+  render();
+</script>
+
+<style>
+  .tcart { margin: 8px 0 32px; padding: 22px; background: #fff; border: 2px solid var(--trip); border-radius: 16px; }
+  .tcart h2 { margin: 0 0 6px; font-size: 22px; }
+  .tc-lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .tc-sub { margin: 20px 0 4px; font-size: 17px; }
+  .tc-list { list-style: none; margin: 0; padding: 0; }
+  .tcart :global(.tc-dest-card) { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; background: var(--trip-tint); }
+  .tcart :global(.tc-dest-card img) { width: 120px; height: 90px; object-fit: cover; border-radius: 10px; }
+  .tcart :global(.tc-dest-card > div) { flex: 1 1 220px; display: flex; flex-direction: column; gap: 4px; }
+  .tcart :global(.tc-dest-card small) { color: var(--trip); font-weight: 700; }
+  .tcart :global(.tc-dest-card strong) { font-size: 20px; }
+  .tcart :global(.tc-dest-card span) { color: var(--muted); font-size: 14px; }
+  .tcart :global(.tc-acts) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tcart :global(.tc-acts .btn) { min-height: 38px; font-size: 14px; }
+  .tcart :global(.tc-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .tcart :global(.tc-img) { flex: none; width: 72px; height: 54px; border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .tcart :global(.tc-img img) { width: 100%; height: 100%; object-fit: cover; }
+  .tcart :global(.tc-info) { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+  .tcart :global(.tc-info small) { color: var(--trip); font-weight: 700; font-size: 12px; }
+  .tcart :global(.tc-info em) { font-style: normal; color: var(--muted); font-size: 13px; }
+  .tcart :global(.tc-none) { padding: 10px 0; color: var(--faint); border-top: 1px solid var(--line); }
+  .tc-note { margin-top: 14px; font-size: 13px; color: var(--faint); }
+  .tc-clear { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+</style>

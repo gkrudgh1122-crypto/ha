@@ -186,3 +186,4 @@ img { max-width: 100%; display: block; }
 .plan-pop small { color: var(--faint); font-size: 13px; }
 .plan-pop em { font-style: normal; font-weight: 700; color: #fff; background: var(--wedding); border-radius: 12px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
 .plan-pop a[data-plan-go='home'] em { background: var(--home); }
+.plan-pop a[data-plan-go='trip'] em { background: var(--trip); }

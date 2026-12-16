@@ -18,3 +18,17 @@ export function writeHome(list: string[]) {
   try { localStorage.setItem(HOME_KEY, JSON.stringify(list)); } catch { /* 저장이 막힌 브라우저 */ }
   window.dispatchEvent(new Event('lifenote-cart'));
 }
+
+// 신혼여행: 여행지는 하나만, 숙소는 여러 개 담을 수 있어요
+export type Trip = { dest?: string; stays: string[] };
+const TRIP_KEY = 'lifenote-trip-cart';
+export function readTrip(): Trip {
+  try {
+    const v = JSON.parse(localStorage.getItem(TRIP_KEY) || '{}');
+    return { dest: typeof v.dest === 'string' ? v.dest : undefined, stays: Array.isArray(v.stays) ? v.stays.filter((x: unknown) => typeof x === 'string') : [] };
+  } catch { return { stays: [] }; }
+}
+export function writeTrip(t: Trip) {
+  try { localStorage.setItem(TRIP_KEY, JSON.stringify(t)); } catch { /* 저장이 막힌 브라우저 */ }
+  window.dispatchEvent(new Event('lifenote-cart'));
+}

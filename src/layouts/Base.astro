@@ -64,6 +64,10 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
               <span><strong>혼수 준비</strong><small>가전·가구 담은 목록</small></span>
               <em data-plan-n="home">0개</em>
             </a>
+            <a href={url('plan/#trip')} data-plan-go="trip">
+              <span><strong>신혼여행</strong><small>여행지·숙소 담은 목록</small></span>
+              <em data-plan-n="trip">0개</em>
+            </a>
           </div>
         </div>
       </div>
@@ -74,10 +78,13 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
           let w = 0, h = 0;
           try { w = Object.keys(JSON.parse(localStorage.getItem('lifenote-cost-cart') || '{}')).length; } catch {}
           try { const a = JSON.parse(localStorage.getItem('lifenote-home-cart') || '[]'); if (Array.isArray(a)) h = a.length; } catch {}
-          const n = w + h;
+          let t = 0;
+          try { const v = JSON.parse(localStorage.getItem('lifenote-trip-cart') || '{}'); t = (typeof v.dest === 'string' ? 1 : 0) + (Array.isArray(v.stays) ? v.stays.length : 0); } catch {}
+          const n = w + h + t;
           document.querySelectorAll('[data-plan-count]').forEach((el) => { el.textContent = String(n); el.hidden = n === 0; });
           const ew = document.querySelector('[data-plan-n="wedding"]'); if (ew) ew.textContent = w + '곳';
           const eh = document.querySelector('[data-plan-n="home"]'); if (eh) eh.textContent = h + '개';
+          const et = document.querySelector('[data-plan-n="trip"]'); if (et) et.textContent = t + '개';
         };
         paint();
         window.addEventListener('lifenote-cart', paint);

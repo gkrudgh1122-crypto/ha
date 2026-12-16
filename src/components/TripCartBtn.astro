@@ -1,0 +1,41 @@
+---
+// 신혼여행 담기 버튼: kind=dest(여행지, 하나만) / stay(숙소, 여러 개)
+interface Props { kind: 'dest' | 'stay'; id: string; name: string }
+const { kind, id, name } = Astro.props;
+---
+<button type="button" class:list={['tc-btn', `tc-${kind}`]} data-tc-kind={kind} data-tc-id={id} data-tc-name={name}>
+  <span class="tc-off">{kind === 'dest' ? '＋ 신혼여행지로 담기' : '＋ 숙소 담기'}</span><span class="tc-on">✓ 담겼어요 · 빼기</span>
+</button>
+
+<script>
+  import { readTrip, writeTrip } from '../scripts/cartStore';
+  const btns = document.querySelectorAll<HTMLButtonElement>('.tc-btn');
+  let toast = document.querySelector<HTMLElement>('.hc-toast');
+  if (!toast && btns.length) { toast = document.createElement('p'); toast.className = 'hc-toast'; toast.setAttribute('role', 'status'); toast.hidden = true; document.body.appendChild(toast); }
+  let timer = 0;
+  const say = (m: string) => { if (!toast) return; toast.textContent = m; toast.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => (toast!.hidden = true), 2400); };
+  const paint = () => {
+    const t = readTrip();
+    btns.forEach((b) => b.classList.toggle('is-on', b.dataset.tcKind === 'dest' ? t.dest === b.dataset.tcId : t.stays.includes(b.dataset.tcId!)));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const t = readTrip(); const id = b.dataset.tcId!; const name = b.dataset.tcName!;
+    if (b.dataset.tcKind === 'dest') {
+      if (t.dest === id) { t.dest = undefined; say(`${name}을(를) 뺐어요`); }
+      else { const had = !!t.dest && t.dest !== id; t.dest = id; say(had ? `신혼여행지를 ${name}(으)로 바꿨어요 · 여행지는 하나만 담겨요` : `${name}을(를) 신혼여행지로 담았어요`); }
+    } else if (t.stays.includes(id)) { t.stays = t.stays.filter((x) => x !== id); say(`${name}을(를) 뺐어요`); }
+    else { t.stays.push(id); say(`${name}을(를) 신혼여행 숙소로 담았어요 · 오른쪽 위 결혼준비하기에서 볼 수 있어요`); }
+    writeTrip(t); paint();
+  }));
+  window.addEventListener('lifenote-cart', paint);
+  paint();
+</script>
+
+<style is:global>
+  .tc-btn { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--trip); background: #fff; color: var(--trip); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .tc-btn .tc-on { display: none; }
+  .tc-btn.is-on { background: var(--trip); color: #fff; }
+  .tc-btn.is-on .tc-on { display: inline; }
+  .tc-btn.is-on .tc-off { display: none; }
+  .tc-dest { min-height: 44px; font-size: 15px; margin-top: 12px; }
+</style>
