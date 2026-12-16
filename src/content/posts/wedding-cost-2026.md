@@ -2,7 +2,7 @@
 title: "2026 결혼식 비용 얼마나 들까? 지역별 식장·스드메 예상 비용 정리"
 description: "한국소비자원 집계를 바탕으로 서울 강남, 서울, 경기의 결혼식장과 스드메 예상 비용을 정리했어요."
 category: wedding
-sub: hall
+sub: cost
 date: 2026-12-15
 image: images/card1.jpg
 ---

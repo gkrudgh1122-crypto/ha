@@ -43,8 +43,25 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
         </nav>
       )}
       {category === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
-      {sub === 'hall' && <CostBox title="결혼식장 예상 비용" rows={hallCost.rows} example={hallCost.example} />}
-      {sub === 'sdm' && <CostBox title="스드메 예상 비용" rows={sdmCost.rows} example={sdmCost.example} />}
+      {sub === 'hall' && (
+        <div class="hall-alert">
+          <strong>식장 비용은 연도·시즌마다 달라요. 정확한 금액은 꼭 상담으로 확인하세요!</strong>
+          <span>대관료·식대는 같은 식장이라도 해마다, 날짜·시간대·보증인원에 따라 바뀌어요. 아래 각 식장의 상담 예약 전화나 네이버 지도로 문의하세요.</span>
+        </div>
+      )}
+      {sub === 'cost' && (
+        <>
+          <p class="cost-intro">결혼 준비 항목별로 공개된 통계를 바탕으로 한 대략적인 비용이에요. 실제 금액은 업체·연도·시즌마다 다르니 꼭 상담으로 확인하세요.</p>
+          <h2 class="cost-h">결혼식장</h2>
+          <CostBox title="결혼식장 예상 비용" rows={hallCost.rows} example={hallCost.example} />
+          <h2 class="cost-h">스드메</h2>
+          <CostBox title="스드메 예상 비용" rows={sdmCost.rows} example={sdmCost.example} />
+          <h2 class="cost-h">혼주한복</h2>
+          <div class="cost-plain">공개된 공식 통계가 없어 금액은 적지 않았어요. 대여와 맞춤에 따라 차이가 크니 매장 상담으로 확인하세요. <a href={url('wedding/hanbok/')}>혼주한복 매장 보기 →</a></div>
+          <h2 class="cost-h">답례품</h2>
+          <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
+        </>
+      )}
       {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} />}
       {dir && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {category === 'home' && <HomeItems />}
@@ -60,3 +77,13 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
     </section>
   </div>
 </Base>
+
+<style>
+  .hall-alert { margin: 0 0 20px; padding: 16px 20px; border-radius: 12px; background: #fff4e5; border: 1px solid #f0c98a; display: flex; flex-direction: column; gap: 4px; }
+  .hall-alert strong { font-size: 17px; color: #8a4b00; }
+  .hall-alert span { font-size: 14px; color: #6b5a44; }
+  .cost-intro { margin: 0 0 8px; color: var(--muted); }
+  .cost-h { font-size: 22px; margin: 28px 0 10px; }
+  .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 15px; line-height: 1.6; }
+  .cost-plain a { font-weight: 700; color: var(--wedding); }
+</style>

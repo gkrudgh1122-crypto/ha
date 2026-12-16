@@ -38,7 +38,10 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
       <table class="v-table">
         <tbody>
-          <tr><th>대관료·식대</th><td>식장 상담을 통해 알 수 있습니다.</td></tr>
+          <tr><th>대관료·식대</th><td>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></td></tr>
+          <tr><th>상담 예약</th><td>{p.phone
+            ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
+            : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
           <tr><th>홀 분위기</th><td>{p.light ?? <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
@@ -82,6 +85,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .venue h1 { margin: 6px 0 8px; }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
+  .v-tel { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; }
   .v-photo-box { position: relative; }
   .v-badge { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.93); color: #6b4a3a; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }

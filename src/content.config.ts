@@ -8,7 +8,7 @@ const posts = defineCollection({
     description: z.string(),
     category: z.enum(['wedding', 'home', 'honeymoon']),
     // 결혼 준비 글만: hall(결혼식장) / sdm(스드메) / hanbok(혼주한복) / gift(답례품)
-    sub: z.enum(['hall', 'sdm', 'hanbok', 'gift']).optional(),
+    sub: z.enum(['hall', 'sdm', 'hanbok', 'gift', 'cost']).optional(),
     date: z.coerce.date(),
     image: z.string().optional(),
     draft: z.boolean().default(false),

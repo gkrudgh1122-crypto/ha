@@ -55,6 +55,7 @@ const { groups, priceNote, detailBase } = Astro.props;
               </dl>
             )}
             <div class="dir-links">
+              {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 상담 예약 {p.phone}</a>}
               {detailBase && <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>}
               <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도 →</a>
             </div>
@@ -99,5 +100,6 @@ const { groups, priceNote, detailBase } = Astro.props;
   .dir-name:hover { color: var(--wedding); }
   .dir-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; font-weight: 700; }
   .dir-detail { color: var(--wedding); }
+  .dir-tel { flex-basis: 100%; color: #fff; background: var(--wedding); padding: 8px 12px; border-radius: 8px; text-align: center; }
   .dir-map { color: var(--trip); }
 </style>

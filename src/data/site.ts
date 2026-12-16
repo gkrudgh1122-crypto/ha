@@ -26,6 +26,7 @@ export const weddingSubs = {
   sdm: '스드메',
   hanbok: '혼주한복',
   gift: '답례품',
+  cost: '예상 비용',
 } as const;
 
 export type CategoryKey = keyof typeof categories;

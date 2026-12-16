@@ -21,6 +21,9 @@ export interface Place {
   imageCredit?: string;
   // 식장 안의 세부 홀 이름 (공식 안내로 확인한 것만, 예: ['그랜드 볼룸'])
   halls?: string[];
+  // 상담 예약 전화번호 (식장 공식 홈페이지 등에서 확인한 대표번호만)
+  phone?: string;
+  phoneSource?: string;
 }
 
 // 결혼식장 상세 페이지에 보여 줄 항목 (순서대로 표시)
