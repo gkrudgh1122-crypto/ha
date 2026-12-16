@@ -48,6 +48,17 @@ const posts = defineCollection({
         }),
       )
       .default([]),
+    // 신혼여행 글만: 도시를 옮길 때 구간마다 숙소를 더 찾아볼 수 있는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+    legs: z
+      .array(
+        z.object({
+          city: z.string(),
+          note: z.string().optional(),   // 예: 2~3박, 해변 리조트 위주
+          agoda: z.string().default(''),
+          tripcom: z.string().default(''),
+        }),
+      )
+      .default([]),
   }),
 });
 

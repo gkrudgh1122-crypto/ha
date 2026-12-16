@@ -38,6 +38,14 @@ stays:
     point: "성인 전용 올인클루시브로 인피니티 풀 3개와 8개 레스토랑이 있어요. 와인 바·소믈리에 테이스팅과 프리퍼드 클럽 전용 풀이 강점이에요."
     agoda: "https://www.agoda.com/ko-kr/secrets-the-vine-cancun-resort-spa-all-inclusive-adult-only/hotel/cancun-mx.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "칸쿤 호텔존"
+    agoda: ""
+    tripcom: ""
+  - city: "플라야 델 카르멘"
+    agoda: ""
+    tripcom: ""
 ---
 
 칸쿤은 **식사·음료가 모두 포함된 올인클루시브 리조트**로 유명한 멕시코 휴양지예요. 팜투어 2026년 예약 순위 **3위**예요.

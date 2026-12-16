@@ -31,6 +31,17 @@ stays:
     point: "섬 북쪽의 조용한 해변 리조트"
     agoda: "https://www.agoda.com/ko-kr/shangri-la-s-boracay-resort-and-spa-philippines/hotel/boracay-island-ph.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "세부"
+    agoda: ""
+    tripcom: ""
+  - city: "보홀"
+    agoda: ""
+    tripcom: ""
+  - city: "보라카이"
+    agoda: ""
+    tripcom: ""
 ---
 
 필리핀은 **에메랄드빛 바다와 호핑 투어**를 가까운 거리에서 즐길 수 있는 신혼여행지예요.

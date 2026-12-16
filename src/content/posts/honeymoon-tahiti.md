@@ -31,6 +31,17 @@ stays:
     point: "해양 심층수 스파로 알려진 리조트"
     agoda: "https://www.agoda.com/ko-kr/intercontinental-bora-bora-resort-and-thalasso-spa/hotel/bora-bora-island-pf.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "파페에테"
+    agoda: ""
+    tripcom: ""
+  - city: "보라보라"
+    agoda: ""
+    tripcom: ""
+  - city: "모레아"
+    agoda: ""
+    tripcom: ""
 ---
 
 보라보라는 **수상 방갈로와 라군**으로 유명한, 평생 한 번을 꿈꾸는 신혼여행지예요.

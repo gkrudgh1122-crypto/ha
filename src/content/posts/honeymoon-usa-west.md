@@ -24,6 +24,17 @@ stays:
     point: "케이블카 노선 위 언덕에 있는 클래식 호텔"
     agoda: ""
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "LA"
+    agoda: ""
+    tripcom: ""
+  - city: "라스베이거스"
+    agoda: ""
+    tripcom: ""
+  - city: "샌프란시스코"
+    agoda: ""
+    tripcom: ""
 ---
 
 미국 서부는 **도시 구경, 사막 풍경, 해안 드라이브**를 한 번에 즐길 수 있는 신혼여행지예요. 렌터카와 국내선을 섞어 이동하는 코스가 많아요.

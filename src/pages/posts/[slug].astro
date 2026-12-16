@@ -43,6 +43,28 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
         </section>
       )}
 
+      {d.legs.length > 0 && (
+        <section>
+          <h2 style="font-size:22px;margin:40px 0 0">구간별 숙소 추가 확인</h2>
+          <p class="legs-lead">도시를 옮길 때마다 묵을 곳이 필요해요. 구간별로 숙소를 더 찾아보세요.</p>
+          <ol class="legs">
+            {d.legs.map((l, i) => (
+              <li class="leg">
+                <span class="leg-no">{i + 1}</span>
+                <div class="leg-info">
+                  <strong>{l.city}</strong>
+                  {l.note && <span>{l.note}</span>}
+                </div>
+                <div class="actions">
+                  <AffLink href={l.agoda} label="아고다 숙소 추가 확인" variant="btn-trip" />
+                  <AffLink href={l.tripcom} label="트립닷컴 숙소 추가 확인" variant="btn-trip-line" />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {d.stays.length > 0 && (
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">숙소 가격 비교</h2>

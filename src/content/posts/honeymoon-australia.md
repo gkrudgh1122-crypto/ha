@@ -24,6 +24,17 @@ stays:
     point: "라군 수영장이 있는 해변 리조트"
     agoda: "https://www.agoda.com/ko-kr/sheraton-grand-mirage-resort-gold-coast/hotel/gold-coast-au.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "시드니"
+    agoda: ""
+    tripcom: ""
+  - city: "골드코스트"
+    agoda: ""
+    tripcom: ""
+  - city: "케언스"
+    agoda: ""
+    tripcom: ""
 ---
 
 호주는 **도시 여행과 해변 휴양**을 함께 하고 싶은 부부에게 맞는 신혼여행지예요. 한국과 계절이 반대예요.

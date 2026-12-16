@@ -38,6 +38,17 @@ stays:
     point: "절벽 끝 50m 인피니티 풀과 선셋 카바나가 대표 장면이에요. 290㎡ 풀빌라마다 전용 수영장·카바나·버틀러가 따라 인도양 노을을 방 안에서 즐겨요."
     agoda: "https://www.agoda.com/ko-kr/alila-villas-uluwatu/hotel/bali-id.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "우붓"
+    agoda: ""
+    tripcom: ""
+  - city: "누사두아"
+    agoda: ""
+    tripcom: ""
+  - city: "울루와뚜"
+    agoda: ""
+    tripcom: ""
 ---
 
 발리는 **풀빌라를 합리적인 가격에** 즐길 수 있어 오랫동안 인기 신혼여행지예요. 팜투어 2026년 예약 순위 **2위**예요.

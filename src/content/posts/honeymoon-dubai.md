@@ -24,6 +24,14 @@ stays:
     point: "돛 모양으로 유명한 호텔"
     agoda: "https://www.agoda.com/ko-kr/jumeirah-burj-al-arab/hotel/dubai-ae.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "두바이"
+    agoda: ""
+    tripcom: ""
+  - city: "아부다비"
+    agoda: ""
+    tripcom: ""
 ---
 
 두바이는 **초고층 도시, 사막 사파리, 럭셔리 호텔**을 함께 즐기는 신혼여행지예요. 유럽이나 몰디브로 가는 길에 들르는 경유지로도 인기예요.

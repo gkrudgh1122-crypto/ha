@@ -157,3 +157,13 @@ img { max-width: 100%; display: block; }
   .pcard-img { flex-basis: 110px; width: 110px; }
   .pcard-name { font-size: 16px; }
 }
+
+/* 신혼여행 구간별 숙소 추가 확인 */
+.legs-lead { margin: 6px 0 14px; color: var(--muted); font-size: 15px; }
+.legs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.leg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.leg-no { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--trip); color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+.leg-info { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; }
+.leg-info strong { font-size: 17px; }
+.leg-info span { font-size: 14px; color: var(--muted); }
+.leg .actions { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -31,6 +31,20 @@ stays:
     point: "아말피 절벽에 걸린 19세기 빌라 호텔로, 절벽을 뚫은 엘리베이터를 타고 전용 비치클럽(해수 풀)으로 내려가요. 보통 3월 중순~11월만 문을 열어요."
     agoda: "https://www.agoda.com/ko-kr/hotel-santa-caterina/hotel/amalfi-it.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "파리"
+    agoda: ""
+    tripcom: ""
+  - city: "인터라켄"
+    agoda: ""
+    tripcom: ""
+  - city: "아말피"
+    agoda: ""
+    tripcom: ""
+  - city: "로마"
+    agoda: ""
+    tripcom: ""
 ---
 
 유럽은 **관광과 낭만**을 함께 원하는 부부가 많이 선택해요. 팜투어 2026년 예약 순위 **5위**예요.

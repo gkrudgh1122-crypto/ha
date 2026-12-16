@@ -24,6 +24,17 @@ stays:
     point: "세비야 구시가지의 클래식 호텔"
     agoda: "https://www.agoda.com/ko-kr/hotel-alfonso-xiii/hotel/seville-es.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "바르셀로나"
+    agoda: ""
+    tripcom: ""
+  - city: "세비야"
+    agoda: ""
+    tripcom: ""
+  - city: "리스본"
+    agoda: ""
+    tripcom: ""
 ---
 
 스페인은 **가우디 건축, 플라멩코, 타파스**까지 즐길 거리가 많아 관광형 신혼여행으로 인기예요.

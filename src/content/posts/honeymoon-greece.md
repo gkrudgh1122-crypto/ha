@@ -24,6 +24,17 @@ stays:
     point: "칼데라를 내려다보는 스위트 호텔"
     agoda: "https://www.agoda.com/ko-kr/canaves-oia-suites/hotel/santorini-gr.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "아테네"
+    agoda: ""
+    tripcom: ""
+  - city: "산토리니"
+    agoda: ""
+    tripcom: ""
+  - city: "미코노스"
+    agoda: ""
+    tripcom: ""
 ---
 
 그리스는 **산토리니의 노을**을 보러 가는 신혼부부가 많은 유럽 허니문 여행지예요.

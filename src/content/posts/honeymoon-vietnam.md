@@ -31,6 +31,17 @@ stays:
     point: "대학 캠퍼스 콘셉트의 해변 리조트"
     agoda: "https://www.agoda.com/ko-kr/jw-marriott-phu-quoc-emerald-bay-resort-and-spa/hotel/phu-quoc-island-vn.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "다낭"
+    agoda: ""
+    tripcom: ""
+  - city: "호이안"
+    agoda: ""
+    tripcom: ""
+  - city: "푸꾸옥"
+    agoda: ""
+    tripcom: ""
 ---
 
 베트남은 **비행시간이 짧고 물가 부담이 적어** 짧은 휴가로도 다녀오기 좋은 신혼여행지예요.

@@ -45,6 +45,14 @@ stays:
     point: "9개 풀·워터슬라이드 7개·게으른 강이 이어지는 '와일레아 캐년 액티비티 풀'이 상징이에요. 성인 전용 히비스커스 풀과 와일레아 비치도 함께 있어요."
     agoda: "https://www.agoda.com/ko-kr/grand-wailea-resort-hotel-spa/hotel/wailea-hi-us.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "오아후"
+    agoda: ""
+    tripcom: ""
+  - city: "마우이"
+    agoda: ""
+    tripcom: ""
 ---
 
 하와이는 **직항으로 편하게 가고**, 쇼핑·휴양·자연을 모두 즐길 수 있는 신혼여행지예요. 팜투어 2026년 예약 순위 **4위**예요.

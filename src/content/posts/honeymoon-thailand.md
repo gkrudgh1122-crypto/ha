@@ -31,6 +31,17 @@ stays:
     point: "언덕 위 풀빌라, 조용한 분위기"
     agoda: "https://www.agoda.com/ko-kr/four-seasons-resort-koh-samui-thailand/hotel/koh-samui-th.html?cid=1952352"
     tripcom: ""
+# 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
+legs:
+  - city: "푸껫"
+    agoda: ""
+    tripcom: ""
+  - city: "코사무이"
+    agoda: ""
+    tripcom: ""
+  - city: "방콕"
+    agoda: ""
+    tripcom: ""
 ---
 
 태국은 **풀빌라를 비교적 합리적인 가격에** 즐길 수 있고, 휴양과 관광을 함께 하기 좋은 신혼여행지예요.
