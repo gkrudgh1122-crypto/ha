@@ -1,0 +1,16 @@
+{
+  "name": "라이프노트 - 결혼 준비 가이드",
+  "short_name": "라이프노트",
+  "description": "결혼식장·스드메·혼수 가전가구·신혼여행 정보를 한곳에",
+  "lang": "ko",
+  "start_url": "/ha/",
+  "scope": "/ha/",
+  "display": "standalone",
+  "background_color": "#f7f2ec",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/ha/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ha/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/ha/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

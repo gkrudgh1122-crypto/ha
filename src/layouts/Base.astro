@@ -27,6 +27,14 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('icons/icon-192.png')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={site.name} />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -59,5 +67,10 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
         <p class="disclosure">이 사이트는 쿠팡 파트너스, 오늘의집, 아고다, 트립닷컴 제휴 링크를 포함하며 구매·예약 시 일정 수수료를 받을 수 있습니다.</p>
       </div>
     </footer>
+    <script is:inline define:vars={{ swUrl: url('sw.js'), scope: url() }}>
+      if ('serviceWorker' in navigator && location.protocol === 'https:' && location.pathname.startsWith(scope)) {
+        navigator.serviceWorker.register(swUrl, { scope });
+      }
+    </script>
   </body>
 </html>
