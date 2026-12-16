@@ -1,0 +1,23 @@
+---
+// 가격 한 줄: 1시간 자동 갱신 값(prices.json) → 직접 확인한 값(price/priceAt) → 없으면 안내 문구
+import prices from '../data/prices.json';
+interface Props { name: string; price?: number; priceAt?: Date; coupang?: string; big?: boolean }
+const { name, price, priceAt, coupang, big } = Astro.props;
+const live = coupang ? (prices.items as Record<string, { price: number; at: string }>)[name] : undefined;
+const hour = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', timeZone: 'Asia/Seoul' });
+const day = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', timeZone: 'Asia/Seoul' });
+const value = live?.price ?? price;
+const at = live ? hour.format(new Date(live.at)) : priceAt ? day.format(priceAt) : '';
+---
+<p class:list={['pp', { big }]}>
+  {value && at
+    ? <><b>{value.toLocaleString('ko-KR')}원</b> <small>쿠팡 · {at} 기준</small></>
+    : <span class="pp-none">가격은 쿠팡에서 확인하세요</span>}
+</p>
+<style>
+  .pp { margin: 4px 0 0; font-size: 15px; }
+  .pp b { font-size: 19px; color: #c0392b; }
+  .pp.big b { font-size: 28px; }
+  .pp small { color: var(--faint); font-size: 12px; margin-left: 4px; }
+  .pp-none { color: var(--muted); font-size: 14px; }
+</style>

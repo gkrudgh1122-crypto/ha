@@ -6,7 +6,8 @@ import AdSlot from '../../components/AdSlot.astro';
 import FlightBanner from '../../components/FlightBanner.astro';
 import { categories, weddingSubs, url } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
-import prices from '../../data/prices.json';
+import ProductPrice from '../../components/ProductPrice.astro';
+import { productSlug } from '../../data/productDetails';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -18,8 +19,6 @@ const { Content } = await render(post);
 const cat = categories[d.category];
 const hasCoupang = d.products.length > 0;
 const related = posts.filter((p) => p.id !== post.id).slice(0, 3);
-const priceOf = (name: string) => (prices.items as Record<string, { price: number; at: string }>)[name];
-const hourFmt = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', timeZone: 'Asia/Seoul' });
 const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <Base title={d.title} description={d.description} image={d.image} current={d.category}>
@@ -38,40 +37,30 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
 
       {d.products.length > 0 && (
         <section>
-          <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품 가격 보기</h2>
-          <div class="boxes">
-            {d.products.map((p) => {
-              const primaryHref = p.coupang || p.ohou;
+          <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품</h2>
+          <ul class="plist">
+            {d.products.map((p, i) => {
+              const detail = url(`products/${productSlug(post.id, i)}/`);
               return (
-                <div class="item">
-                  {p.image && (primaryHref ? (
-                    <a class="thumb-link" href={primaryHref} target="_blank" rel="sponsored nofollow noopener" aria-label={`${p.name} 상품 페이지로 이동`}>
-                      <img class="thumb" src={url(p.image)} alt={p.name} loading="lazy" />
-                    </a>
-                  ) : (
-                    <span class="thumb-link thumb-off">
-                      <img class="thumb" src={url(p.image)} alt={p.name} loading="lazy" />
-                    </span>
-                  ))}
-                  <div class="info">
-                    {p.kind && <span class="kind" style="color:var(--home)">{p.kind}</span>}
-                    <strong>{p.name}</strong>
-                    {p.point && <span class="point">{p.point}</span>}
-                    {p.coupang && priceOf(p.name) && (
-                      <span class="point" style="color:var(--ink);font-weight:700">
-                        쿠팡 {priceOf(p.name).price.toLocaleString('ko-KR')}원
-                        <small style="font-weight:400;color:var(--faint)"> · {hourFmt.format(new Date(priceOf(p.name).at))} 기준</small>
-                      </span>
-                    )}
+                <li class="pcard">
+                  <a class="pcard-img" href={detail} aria-label={`${p.name} 상세 보기`}>
+                    {p.image ? <img src={url(p.image)} alt={p.name} loading="lazy" /> : <span>{p.kind}</span>}
+                  </a>
+                  <div class="pcard-body">
+                    {p.kind && <span class="pcard-kind">{p.kind}</span>}
+                    <a class="pcard-name" href={detail}>{p.name}</a>
+                    {p.point && <p class="pcard-point">{p.point}</p>}
+                    <ProductPrice name={p.name} price={p.price} priceAt={p.priceAt} coupang={p.coupang} />
+                    <div class="pcard-actions">
+                      <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
+                      {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
+                      <a class="pcard-more" href={detail}>상세 설명 →</a>
+                    </div>
                   </div>
-                  <div class="actions">
-                    <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
-                    {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
-                  </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
           <p class="shot-note">사진은 품목 분위기를 보여주는 예시 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
           <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
         </section>

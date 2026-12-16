@@ -20,6 +20,9 @@ const posts = defineCollection({
           kind: z.string().optional(),
           point: z.string().optional(),
           image: z.string().optional(),
+          // 확인한 판매가와 확인 날짜 (예: price: 1590000, priceAt: 2026-12-16). 둘 다 있을 때만 화면에 보여요.
+          price: z.number().optional(),
+          priceAt: z.coerce.date().optional(),
           coupang: z.string().default(''),
           ohou: z.string().default(''),
         }),

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AffLink from '../../components/AffLink.astro';
+import ProductPrice from '../../components/ProductPrice.astro';
+import { productDetails, productSlug } from '../../data/productDetails';
+import { categories, url } from '../../data/site';
+import { publishedPosts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.flatMap((post) =>
+    post.data.products.map((p, i) => ({
+      params: { product: productSlug(post.id, i) },
+      props: { post, p, i },
+    })),
+  );
+}
+const { post, p, i } = Astro.props;
+const info = productDetails[p.name];
+const cat = categories[post.data.category];
+const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j !== i).slice(0, 4);
+---
+<Base title={p.name} description={info?.summary ?? p.point ?? p.name} image={p.image} current={post.data.category}>
+  <div class="wrap">
+    <div class="page prod">
+      <p class="crumb">
+        <a href={url()}>홈</a> › <a href={url(cat.path)}>{cat.label}</a> › <a href={url(`posts/${post.id}/`)}>{post.data.title}</a>
+      </p>
+      {p.coupang && <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>}
+
+      <div class="prod-top">
+        <div class="prod-img">
+          {p.image ? <img src={url(p.image)} alt={p.name} /> : <span>{p.kind}</span>}
+        </div>
+        <div class="prod-buy">
+          {p.kind && <span class="prod-kind">{p.kind}</span>}
+          <h1>{p.name}</h1>
+          {p.point && <p class="prod-point">{p.point}</p>}
+          <ProductPrice name={p.name} price={p.price} priceAt={p.priceAt} coupang={p.coupang} big />
+          <div class="prod-actions">
+            <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
+            {p.ohou && <AffLink href={p.ohou} label="오늘의집에서 보기" variant="btn-home-line" />}
+          </div>
+          <p class="prod-small">가격·할인·배송은 시점에 따라 달라요. 구매 전 판매처 페이지에서 확인하세요.</p>
+        </div>
+      </div>
+
+      {info && (
+        <div class="prod-detail">
+          <h2>상품 설명</h2>
+          <p>{info.summary}</p>
+          <h2>특징</h2>
+          <ul>{info.points.map((t) => <li>{t}</li>)}</ul>
+          <h2>이런 분께 맞아요</h2>
+          <ul>{info.forWho.map((t) => <li>{t}</li>)}</ul>
+          <h2>사기 전에 확인하세요</h2>
+          <ul class="checks">{info.check.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      )}
+      <p class="prod-small">사진은 품목 분위기를 보여주는 예시 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
+
+      {others.length > 0 && (
+        <section class="prod-others">
+          <h2>함께 보면 좋은 제품</h2>
+          <div class="others">
+            {others.map(({ o, j }) => (
+              <a class="other" href={url(`products/${productSlug(post.id, j)}/`)}>
+                {o.image && <img src={url(o.image)} alt="" loading="lazy" />}
+                <span>{o.name}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      <p><a href={url(`posts/${post.id}/`)}>← {post.data.title}</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .prod-top { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 12px; }
+  .prod-img { flex: 1 1 300px; max-width: 420px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .prod-buy { flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; }
+  .prod-kind { font-size: 13px; font-weight: 700; color: var(--home); }
+  .prod-buy h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; }
+  .prod-point { margin: 0; color: var(--muted); }
+  .prod-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .prod-small { font-size: 13px; color: var(--faint); }
+  .prod-detail { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .prod-detail h2, .prod-others h2 { font-size: 20px; margin: 24px 0 8px; }
+  .prod-detail ul { padding-left: 20px; line-height: 1.9; margin: 0; }
+  .checks { list-style: '✔  '; }
+  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .other { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .other img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+  .other:hover span { text-decoration: underline; }
+</style>
