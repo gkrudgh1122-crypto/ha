@@ -1,26 +1,38 @@
 ---
 import ProductList from './ProductList.astro';
-import { homeItems } from '../data/homeItems';
+import { homeItems, homeGroups } from '../data/homeItems';
 import { homeProductsByItem } from '../data/homeProducts';
 import { url } from '../data/site';
 
-// 혼수 가전·가구: 설명 없이 품목 탭과 상품 목록을 바로 보여줘요
-interface Props { itemId?: string }
-const { itemId } = Astro.props;
+// 혼수 가전·가구: 설명 없이 분류 탭과 상품 목록을 바로 보여줘요
+interface Props { itemId?: string; groupId?: string }
+const { itemId, groupId } = Astro.props;
 const list = await homeProductsByItem();
+const item = itemId ? homeItems.find((h) => h.id === itemId) : undefined;
+const gid = item?.group ?? groupId;
+const group = homeGroups.find((g) => g.id === gid);
 const seen = new Set<string>();
-const products = (itemId ? list.filter((x) => x.item.id === itemId) : list)
+const products = list
+  .filter((x) => (itemId ? x.item.id === itemId : gid ? x.item.group === gid : true))
   .flatMap((x) => x.products)
   .filter(({ postId, i }) => { const k = `${postId}-${i}`; if (seen.has(k)) return false; seen.add(k); return true; });
-const label = itemId ? homeItems.find((h) => h.id === itemId)?.label : undefined;
+const label = item?.label ?? group?.label;
+const subItems = gid ? homeItems.filter((h) => h.group === gid) : [];
 ---
 <h1 class="sr-only">{label ? `혼수 ${label}` : '혼수 가전·가구'}</h1>
-<nav class="tabs shop-tabs" aria-label="품목">
-  <a class="tab" href={url('home/')} aria-current={!itemId ? 'page' : undefined}>전체</a>
-  {homeItems.map((h) => (
-    <a class="tab" href={url(`home/${h.id}/`)} aria-current={h.id === itemId ? 'page' : undefined}>{h.label}</a>
+<nav class="tabs shop-tabs" aria-label="분류">
+  <a class="tab" href={url('home/')} aria-current={!gid ? 'page' : undefined}>전체</a>
+  {homeGroups.map((g) => (
+    <a class="tab" href={url(`home/${g.id}/`)} aria-current={g.id === gid && !itemId ? 'page' : g.id === gid ? 'true' : undefined}>{g.label}</a>
   ))}
 </nav>
+{subItems.length > 0 && (
+  <nav class="tabs shop-tabs shop-sub" aria-label="품목">
+    {subItems.map((h) => (
+      <a class="tab" href={url(`home/${h.id}/`)} aria-current={h.id === itemId ? 'page' : undefined}>{h.label}</a>
+    ))}
+  </nav>
+)}
 {products.length > 0 ? (
   <>
     <p class="notice shop-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -29,14 +41,24 @@ const label = itemId ? homeItems.find((h) => h.id === itemId)?.label : undefined
     <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
   </>
 ) : (
-  <p class="empty">가성비 {label} 추천 제품을 준비하고 있어요.</p>
+  <p class="empty">가성비 {label ?? ''} 추천 제품을 준비하고 있어요.</p>
 )}
 
 <style>
   .shop-tabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; scrollbar-width: none; }
   .shop-tabs::-webkit-scrollbar { display: none; }
   .shop-tabs .tab { flex: none; height: 40px; padding: 0 16px; }
-  .shop-tabs .tab[aria-current='page'] { background: var(--home, #c77b3a); border-color: var(--home, #c77b3a); }
+  .shop-tabs .tab[aria-current='page'] { background: var(--home, #c77b3a); border-color: var(--home, #c77b3a); color: #fff; }
+  .shop-tabs .tab[aria-current='true'] { border-color: var(--home, #c77b3a); color: var(--home, #c77b3a); font-weight: 700; }
+  .shop-sub .tab { height: 34px; padding: 0 14px; font-size: 14px; background: var(--home-tint, #eef2f6); border-color: transparent; }
   .shop-notice { margin: 0 0 14px; }
 
 </style>
+
+<script>
+  // 휴대폰에서 고른 탭이 화면 밖에 있으면 보이게 옆으로 밀어 줘요
+  document.querySelectorAll<HTMLElement>('.shop-tabs').forEach((nav) => {
+    const cur = nav.querySelector<HTMLElement>('[aria-current]');
+    if (cur && cur.offsetLeft + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 24;
+  });
+</script>

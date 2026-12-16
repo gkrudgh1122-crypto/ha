@@ -1,18 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import HomeShop from '../../components/HomeShop.astro';
-import { homeItems } from '../../data/homeItems';
+import { homeItems, homeGroups } from '../../data/homeItems';
 import { url } from '../../data/site';
 
 export async function getStaticPaths() {
-  return homeItems.map((item) => ({ params: { item: item.id }, props: { item } }));
+  return [
+    ...homeItems.map((item) => ({ params: { item: item.id }, props: { label: item.label, desc: item.desc, image: item.image, itemId: item.id } })),
+    ...homeGroups.map((g) => ({ params: { item: g.id }, props: { label: g.label, desc: homeItems.filter((h) => h.group === g.id).map((h) => h.label).join(' · '), image: undefined, groupId: g.id } })),
+  ];
 }
-const { item } = Astro.props;
+const { label, desc, image, itemId, groupId } = Astro.props as { label: string; desc: string; image?: string; itemId?: string; groupId?: string };
 ---
-<Base title={`${item.label} - 혼수 가전·가구`} description={`가성비 혼수 ${item.label} 추천: ${item.desc}`} image={item.image} current="home">
+<Base title={`${label} - 혼수 가전·가구`} description={`가성비 혼수 ${label} 추천: ${desc}`} image={image} current="home">
   <div class="wrap">
     <section class="section shop-section">
-      <HomeShop itemId={item.id} />
+      <HomeShop itemId={itemId} groupId={groupId} />
       <p style="margin-top:28px"><a href={url('home/')}>← 혼수 가전·가구 전체</a></p>
     </section>
   </div>
