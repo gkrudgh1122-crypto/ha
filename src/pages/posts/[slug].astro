@@ -6,6 +6,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import FlightBanner from '../../components/FlightBanner.astro';
 import { categories, weddingSubs, url } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
+import prices from '../../data/prices.json';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -17,6 +18,8 @@ const { Content } = await render(post);
 const cat = categories[d.category];
 const hasCoupang = d.products.length > 0;
 const related = posts.filter((p) => p.id !== post.id).slice(0, 3);
+const priceOf = (name: string) => (prices.items as Record<string, { price: number; at: string }>)[name];
+const hourFmt = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', timeZone: 'Asia/Seoul' });
 const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 <Base title={d.title} description={d.description} image={d.image} current={d.category}>
@@ -43,6 +46,12 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
                   {p.kind && <span class="kind" style="color:var(--home)">{p.kind}</span>}
                   <strong>{p.name}</strong>
                   {p.point && <span class="point">{p.point}</span>}
+                  {p.coupang && priceOf(p.name) && (
+                    <span class="point" style="color:var(--ink);font-weight:700">
+                      쿠팡 {priceOf(p.name).price.toLocaleString('ko-KR')}원
+                      <small style="font-weight:400;color:var(--faint)"> · {hourFmt.format(new Date(priceOf(p.name).at))} 기준</small>
+                    </span>
+                  )}
                 </div>
                 <div class="actions">
                   <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />

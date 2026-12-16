@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 1시간마다 쿠팡 가격을 갱신해 다시 배포해요. 저장소 변수 PRICE_UPDATE=true 일 때만 돌아요.
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || vars.PRICE_UPDATE == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +28,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: 쿠팡 가격 갱신 (키가 없으면 건너뜀)
+        run: node scripts/update-prices.mjs
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
