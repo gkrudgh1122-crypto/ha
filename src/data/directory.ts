@@ -216,8 +216,52 @@ export const sdmGroups: Group[] = [
   {
     id: 'dress',
     title: '드레스',
-    note: '같은 BEST 목록의 드레스 부문에서 확인된 곳이에요.',
-    items: [{ name: '메라키웨딩' }, { name: '모니카블랑쉬' }].map((p) => ({ ...p, type: '웨딩드레스' })),
+    note: '다이렉트결혼준비가 발표한 BEST 목록의 드레스 부문(BEST 13)에 오른 곳이에요. 상담 전화는 업체 공식 홈페이지·공식 채널에 적힌 번호만 넣었어요.',
+    items: [
+      { name: '메라키웨딩', type: '웨딩드레스' },
+      {
+        name: '모니카블랑쉬',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 청담에서 수입·자체 제작 드레스를 함께 대여하는 샵이에요.',
+        phone: '02-3445-3444',
+        phoneSource: 'https://www.monicablanche.com/',
+      },
+      {
+        name: '제이스포사',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 자체 제작·수입 드레스를 함께 갖추고 클래식한 디자인에 화려한 비즈를 더한 드레스가 많은 샵이에요.',
+        phone: '02-542-0803',
+        phoneSource: 'http://www.eweddingfair.co.kr/brand/page/jsposa',
+      },
+      {
+        name: '위드브라이드',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 디자인과 제작을 직접 하는 자체 제작 샵으로, 손으로 다는 비즈 장식과 체형에 맞춘 추천이 강점이에요.',
+        phone: '02-543-7311',
+        phoneSource: 'https://www.instagram.com/with_bride',
+      },
+      {
+        name: '브라이드벨라',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 수입드레스와 자체 디자인을 함께 선보이는 멀티샵으로 사이즈 선택 폭이 넓어요.',
+        phone: '02-546-0391',
+        phoneSource: 'https://blog.naver.com/jk925130',
+      },
+      {
+        name: '케이트린',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 뉴욕 웨딩 컬렉션에서 고른 수입 드레스와 자체 제작 드레스를 함께 선보이는 편집샵이에요.',
+        phone: '02-511-2504',
+        phoneSource: 'http://www.katelynn.co.kr/',
+      },
+      {
+        name: '셀레네웨딩',
+        type: '웨딩드레스',
+        desc: '같은 BEST 13곳. 자체 제작 드레스를 중심으로 고급 소재의 장점과 라인을 살린 드레스를 선보여요.',
+        phone: '02-514-1690',
+        phoneSource: 'https://selenewedding.creatorlink.net/',
+      },
+    ],
   },
   {
     id: 'makeup',
@@ -231,8 +275,66 @@ export const sdmGroups: Group[] = [
   {
     id: 'snap',
     title: '스냅 촬영',
-    note: '본식 스냅·야외 스냅 업체는 공개 자료로 확인되는 대로 채워 넣을게요.',
-    items: [],
+    note: '다이렉트결혼준비 공식 BEST·추천 목록과 공개 기사에서 확인된 곳이에요. 상담 전화는 업체 공식 홈페이지에 적힌 번호만 넣었어요.',
+    items: [
+      {
+        name: '바이모먼트',
+        type: '본식 스냅',
+        desc: '다이렉트결혼준비 26년 7월 본식스냅 BEST 3곳에 포함. 밝고 깔끔한 색감으로 신부대기실부터 예식 흐름을 담는 본식스냅·본식영상 업체예요.',
+        phone: '010-2309-0682',
+        phoneSource: 'https://xn--s22bths1b26zcwn.com/',
+      },
+      {
+        name: '리엘로 스냅',
+        type: '본식 스냅',
+        desc: '같은 BEST 3곳. 화이트톤 색감에 원본 전체를 전달하는 본식스냅·본식 DVD 스튜디오예요.',
+        phone: '010-5865-6468',
+        phoneSource: 'https://rielo.co.kr/',
+      },
+      {
+        name: '사계절스튜디오',
+        type: '본식 스냅',
+        desc: '같은 BEST 3곳. 서울·수도권 호텔·컨벤션·채플 홀의 조명과 동선을 아는 본식스냅·원판·본식영상 전문 스튜디오예요.',
+        phone: '02-543-2731',
+        phoneSource: 'http://www.xn--989ar1nm3jw2bb0g58cwv0a.kr/',
+      },
+      {
+        name: '까미유스냅',
+        type: '본식 스냅',
+        desc: '다이렉트결혼준비 웨딩스냅 상담·견적 목록에 오른 강남 본식스냅 업체. 메인 작가 1인이 신부대기실부터 예식 끝까지 찍고 앨범 페이지 수로 상품을 나눠요.',
+        phone: '02-6013-2200',
+        phoneSource: 'http://weddingsnap.kr/',
+      },
+      {
+        name: '소호스튜디오',
+        type: '본식 스냅',
+        desc: '같은 견적 목록에 오른 본식스냅 업체. 신부대기실부터 피로연 인사·폐백까지 찍고 기념 원판 앨범을 함께 만드는 상품을 내요.',
+        phone: '02-514-7315',
+        phoneSource: 'http://sohostudio.co.kr/',
+      },
+      {
+        name: '언아더데이',
+        type: '본식 스냅',
+        desc: '같은 목록에 오른 서울 중구 본식스냅 업체. 본식스냅과 원판을 90p 합본 앨범으로 묶는 상품이 대표적이에요.',
+        phone: '02-542-1877',
+        phoneSource: 'http://an-otherday.com/',
+      },
+      {
+        name: '라뮤즈스튜디오',
+        type: '야외 스냅',
+        desc: '다이렉트결혼준비가 서울·근교 야외 스냅 업체 5곳으로 소개한 곳. 경기 남양주 물의정원과 능내역을 배경으로 그리너리한 야외 스냅을 찍어요.',
+      },
+      {
+        name: '프롬딜라이트',
+        type: '야외 스냅',
+        desc: '모카(MOCA)가 서울 웨딩 스튜디오·스냅 추천 10팀으로 소개한 부부 작가 팀. 야외스냅과 본식스냅을 함께 하고 한강·바다·숲 코스를 짜 줘요.',
+      },
+      {
+        name: '사뭇',
+        type: '야외 스냅',
+        desc: '모카 추천 10팀과 만삭 스냅 추천 기사에 함께 소개된 서울 기반 스냅 작가. 노을공원·한강 같은 서울 야외와 제주에서 디지털·필름을 함께 찍어요.',
+      },
+    ],
   },
 ];
 
