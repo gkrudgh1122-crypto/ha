@@ -191,10 +191,18 @@ export const hallGroups: Group[] = [
   },
 ];
 
+// 스드메 세부 탭 (주소: wedding/sdm/{id}/)
+export const sdmParts = [
+  { id: 'studio', label: '스튜디오 촬영' },
+  { id: 'dress', label: '드레스' },
+  { id: 'makeup', label: '메이크업' },
+  { id: 'snap', label: '스냅 촬영' },
+] as const;
+
 export const sdmGroups: Group[] = [
   {
     id: 'studio',
-    title: '스튜디오',
+    title: '스튜디오 촬영',
     note: '다이렉트결혼준비가 2026년 6~7월 실제 계약 데이터를 기준으로 발표한 BEST 목록에 오른 곳이에요.',
     items: [
       { name: '루미에스튜디오' }, { name: '메리드하우스' }, { name: '어바웃제인' }, { name: '에밀리스튜디오' },
@@ -215,6 +223,12 @@ export const sdmGroups: Group[] = [
       { name: '겐그레아' }, { name: '로나' }, { name: '메이븐' }, { name: '앤드뮤' },
       { name: '제이와이' }, { name: '치치라보' }, { name: '헤움' }, { name: '히엘' },
     ].map((p) => ({ ...p, type: '웨딩 메이크업' })),
+  },
+  {
+    id: 'snap',
+    title: '스냅 촬영',
+    note: '본식 스냅·야외 스냅 업체는 공개 자료로 확인되는 대로 채워 넣을게요.',
+    items: [],
   },
 ];
 

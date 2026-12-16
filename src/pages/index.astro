@@ -7,7 +7,13 @@ import { categories, weddingSubs, url } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
 const posts = await publishedPosts();
-const by = (c: string) => posts.filter((p) => p.data.category === c).slice(0, 4);
+// 결혼 준비 글은 메뉴 순서(결혼식장 → 스드메 → 혼주한복 → 답례품 → 예상 비용)대로 보여 줘요
+const subOrder = Object.keys(weddingSubs);
+const rank = (p: (typeof posts)[number]) => (p.data.sub ? subOrder.indexOf(p.data.sub) : subOrder.length);
+const by = (c: string) => {
+  const list = posts.filter((p) => p.data.category === c);
+  return (c === 'wedding' ? [...list].sort((a, b) => rank(a) - rank(b)) : list).slice(0, 4);
+};
 const icons = {
   wedding: { bg: 'var(--wedding-tint)', fg: 'var(--wedding)', d: '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 3h-3z"/>' },
   home: { bg: '#d7e3ee', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },

@@ -7,11 +7,13 @@ interface Props {
   priceNote: string;
   // 있으면 카드에서 상세 페이지로 이동해요 (예: 'wedding/hall/')
   detailBase?: string;
+  // true 면 위쪽 지역 바로가기 버튼을 숨겨요 (스드메처럼 세부 탭이 따로 있을 때)
+  hideNav?: boolean;
 }
-const { groups, priceNote, detailBase } = Astro.props;
+const { groups, priceNote, detailBase, hideNav } = Astro.props;
 ---
 <div class="directory">
-  {groups.length > 1 && (
+  {groups.length > 1 && !hideNav && (
     <nav class="region-nav" aria-label="지역 바로가기">
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
     </nav>
@@ -21,6 +23,7 @@ const { groups, priceNote, detailBase } = Astro.props;
     <section class="dir-group" id={g.id}>
       <h2>{g.title}</h2>
       {g.note && <p class="dir-note">{g.note}</p>}
+      {g.items.length === 0 && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {g.items.map((p, i) => (
           <div class={detailBase ? 'dir-card has-photo' : 'dir-card'}>

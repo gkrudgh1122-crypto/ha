@@ -1,0 +1,10 @@
+---
+import CategoryPage from '../../../components/CategoryPage.astro';
+import { sdmParts } from '../../../data/directory';
+
+export function getStaticPaths() {
+  return sdmParts.map((x) => ({ params: { part: x.id } }));
+}
+const { part } = Astro.params;
+---
+<CategoryPage category="wedding" sub="sdm" part={part} />

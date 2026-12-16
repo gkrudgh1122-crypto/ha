@@ -4,25 +4,26 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
-import { hallGroups, sdmGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
+import { hallGroups, sdmGroups, sdmParts, hanbokGroups, hallCost, sdmCost } from '../data/directory';
 import CostBox from './CostBox.astro';
 import HoneymoonCountries from './HoneymoonCountries.astro';
 import HomeShop from './HomeShop.astro';
 import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
-interface Props { category: CategoryKey; sub?: WeddingSubKey }
-const { category, sub } = Astro.props;
+interface Props { category: CategoryKey; sub?: WeddingSubKey; part?: string }
+const { category, sub, part } = Astro.props;
+const partLabel = part ? sdmParts.find((x) => x.id === part)?.label : undefined;
 const c = categories[category];
 const posts = (await publishedPosts()).filter((p) => p.data.category === category && (!sub || p.data.sub === sub));
 const dir = sub === 'hall'
   ? { groups: hallGroups, note: '대관료 및 식대는 식장 상담을 통해 알 수 있습니다.' }
   : sub === 'sdm'
-  ? { groups: sdmGroups, note: '스튜디오·드레스·메이크업 비용은 업체 상담을 통해 알 수 있습니다.' }
+  ? { groups: part ? sdmGroups.filter((g) => g.id === part) : sdmGroups, note: '스튜디오·드레스·메이크업·스냅 비용은 업체 상담을 통해 알 수 있습니다.' }
   : sub === 'hanbok'
   ? { groups: hanbokGroups, note: '대여료와 맞춤 비용은 매장 상담을 통해 알 수 있습니다.' }
   : null;
-const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
+const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
 ---
 <Base title={title} description={`${c.label}: ${c.desc}`} current={category}>
   <div class="wrap">
@@ -30,7 +31,7 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
       {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
-          <h1 style="margin:4px 0 0;font-size:32px">{sub ? weddingSubs[sub] : c.label}</h1>
+          <h1 style="margin:4px 0 0;font-size:32px">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
           <p>{c.desc}</p>
         </div>
       </div>}
@@ -38,6 +39,14 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
         <nav class="tabs" aria-label="결혼 세부 카테고리">
           {Object.entries(weddingSubs).map(([k, label]) => (
             <a class="tab" href={url(`wedding/${k}/`)} aria-current={sub === k ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      )}
+      {sub === 'sdm' && (
+        <nav class="tabs sdm-tabs" aria-label="스드메 세부">
+          <a class="tab" href={url('wedding/sdm/')} aria-current={!part ? 'page' : undefined}>스드메 전체</a>
+          {sdmParts.map((x) => (
+            <a class="tab" href={url(`wedding/sdm/${x.id}/`)} aria-current={part === x.id ? 'page' : undefined}>{x.label}</a>
           ))}
         </nav>
       )}
@@ -61,13 +70,13 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
           <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
         </>
       )}
-      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} />}
-      {dir && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
+      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} />}
+      {dir && !part && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {category === 'home' && <HomeShop />}
       {category === 'home' && posts.length > 0 && <h2 style="margin:40px 0 16px;font-size:22px">혼수 가이드</h2>}
       {category === 'honeymoon' ? (
         <HoneymoonCountries posts={posts} />
-      ) : posts.length ? (
+      ) : posts.length && !part ? (
         <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
       ) : (
         !dir && <p class="empty">곧 글이 올라와요.</p>
@@ -81,6 +90,9 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
   .hall-alert { margin: 0 0 20px; padding: 16px 20px; border-radius: 12px; background: #fff4e5; border: 1px solid #f0c98a; display: flex; flex-direction: column; gap: 4px; }
   .hall-alert strong { font-size: 17px; color: #8a4b00; }
   .hall-alert span { font-size: 14px; color: #6b5a44; }
+  .sdm-tabs { margin-top: -12px; }
+  .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: #faf6f2; }
+  .sdm-tabs .tab[aria-current='page'] { background: #fff; border-color: var(--wedding); color: var(--wedding); }
   .cost-intro { margin: 0 0 8px; color: var(--muted); }
   .cost-h { font-size: 22px; margin: 28px 0 10px; }
   .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 15px; line-height: 1.6; }
