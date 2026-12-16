@@ -7,6 +7,7 @@ region: "인도양"
 places: "북부 그랑베 · 동부 해안 · 남서부 르몬"
 flight: "경유 (두바이 등)"
 date: 2026-12-16
+image: images/catalog/mauritius-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "원앤온리 르 생 제랑"

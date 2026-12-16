@@ -7,6 +7,7 @@ region: "태평양"
 places: "가라판 · 마나가하섬 · 북부 해안"
 flight: "직항 약 4시간"
 date: 2026-12-16
+image: images/catalog/saipan-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "켄싱턴 호텔 사이판"

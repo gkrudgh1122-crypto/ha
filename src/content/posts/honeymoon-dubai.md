@@ -7,6 +7,7 @@ region: "중동·오세아니아"
 places: "두바이 · 아부다비 · 사막"
 flight: "직항 약 10시간"
 date: 2026-12-16
+image: images/catalog/dubai-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "아틀란티스 더 팜"

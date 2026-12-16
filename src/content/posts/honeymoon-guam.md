@@ -7,6 +7,7 @@ region: "태평양"
 places: "투몬 · 사랑의 절벽 · 남부 해안"
 flight: "직항 약 4시간 30분"
 date: 2026-12-16
+image: images/catalog/guam-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "두짓타니 괌 리조트"

@@ -1,7 +1,7 @@
 # 대표 이미지 출처 (public/images/catalog)
 
-라이프노트 상품·숙소 카드에 쓰는 대표 이미지 53장(신혼여행 숙소 48장 + 답례품 5장)의 출처 목록이에요. 혼수 가전·가구는 스튜디오 제품 사진으로 교체되어 이 표에서 빠졌어요.
-모두 [Pexels License](https://www.pexels.com/license/) 로 배포되는 사진이라 상업적 이용·수정이 가능하고 출처 표기는 의무가 아니에요. 그래도 나중에 확인할 수 있게 남겨 둡니다.
+라이프노트 상품·숙소·나라 카드에 쓰는 대표 이미지 65장(신혼여행 숙소 48장 + 답례품 5장 + 신혼여행 나라 대표 12장)의 출처 목록이에요. 혼수 가전·가구는 스튜디오 제품 사진으로 교체되어 이 표에서 빠졌어요.
+거의 모두 [Pexels License](https://www.pexels.com/license/) 로 배포되는 사진이라 상업적 이용·수정이 가능하고 출처 표기는 의무가 아니에요. 그래도 나중에 확인할 수 있게 남겨 둡니다. (나라 대표 사진 중 괌 1장은 퍼블릭 도메인, 사이판 1장은 위키미디어 커먼즈 CC BY-SA 4.0 이에요.)
 
 제품 사진은 실제 판매 상품이 아니라 품목 분위기를 보여주는 예시 이미지이고, 숙소 사진도 해당 지역·객실 분위기의 예시 이미지예요. 쿠팡 Open API·아고다 공식 이미지가 확보되면 같은 파일명으로 교체하면 마크다운은 그대로 둘 수 있어요.
 
@@ -62,7 +62,27 @@
 | `dubai-atlantis.jpg` | 두바이 | 아틀란티스 더 팜 | Lloyd Alozie | https://www.pexels.com/photo/33710116/ |
 | `dubai-burjalarab.jpg` | 두바이 | 부르즈 알 아랍 주메이라 | Mo Eid | https://www.pexels.com/photo/19790158/ |
 
+## 신혼여행 나라 대표 사진 12장 (글 `image`, 나라 카드·글 표지)
+
+| 파일 | 나라 | 사진 내용 | 작성자 | 원본 |
+|---|---|---|---|---|
+| `thailand-cover.jpg` | 태국 | 푸껫 빠통 비치 항공사진 | Pimon Kumsri | https://www.pexels.com/photo/39550233/ |
+| `vietnam-cover.jpg` | 베트남 | 하롱베이 석회암 섬과 유람선 | Tugce Turan | https://www.pexels.com/photo/40479401/ |
+| `philippines-cover.jpg` | 필리핀 | 엘니도 만 항공사진 | XT7 Core | https://www.pexels.com/photo/31533424/ |
+| `guam-cover.jpg` | 괌 | 투몬 베이와 투 러버스 포인트 (미 공군, 퍼블릭 도메인) | CMSGT Don Sutherland, USAF | https://commons.wikimedia.org/wiki/File:Sailboat_with_Two_Lovers_Point_in_Tumon_Bay,_Guam.jpg |
+| `saipan-cover.jpg` | 사이판 | 마냐가하 섬 (CC BY-SA 4.0) | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Mañagaha_Island.jpg |
+| `okinawa-cover.jpg` | 오키나와 | 오키나와 해안 항공사진 | Spacy Goody | https://www.pexels.com/photo/8582260/ |
+| `greece-cover.jpg` | 그리스 | 산토리니 피라 마을 항공사진 | Diego F. Parra | https://www.pexels.com/photo/15238390/ |
+| `spain-cover.jpg` | 스페인 | 세비야 스페인 광장 | Rino Adamo | https://www.pexels.com/photo/35037760/ |
+| `mauritius-cover.jpg` | 모리셔스 | 르 모른 산과 라군 | Zak H | https://www.pexels.com/photo/36731927/ |
+| `tahiti-cover.jpg` | 타히티 | 보라보라 오테마누 산 | Narno Beats | https://www.pexels.com/photo/34418275/ |
+| `australia-cover.jpg` | 호주 | 시드니 오페라하우스 | Chiara Holzhaeuser | https://www.pexels.com/photo/41279599/ |
+| `dubai-cover.jpg` | 두바이 | 두바이 스카이라인(부르즈 칼리파) | Dreamer Dude | https://www.pexels.com/photo/18341554/ |
+
+- 위 12장 중 10장은 Pexels License, 괌 1장은 퍼블릭 도메인, 사이판 1장은 CC BY-SA 4.0이에요. CC BY-SA 사진은 출처(작성자·원본 링크·라이선스)를 이 표에 남기는 조건으로 써요.
+- 나라 대표 사진은 그 나라 풍경을 보여주는 예시 사진이고, 실제 여행지·숙소 사진과는 달라요.
+
 ## 파일 규격
 
-- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 43~320KB로 맞췄어(53장 합계 약 8MB).
+- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 31~320KB로 맞췄어(65장 합계 약 9.5MB).
 - 카드 썸네일은 CSS에서 4:3 비율로 잘라 보여 주기 때문에 세로 사진도 함께 써도 돼.

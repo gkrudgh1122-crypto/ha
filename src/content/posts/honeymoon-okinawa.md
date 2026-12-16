@@ -7,6 +7,7 @@ region: "태평양"
 places: "나하 · 온나 · 북부 추라우미"
 flight: "직항 약 2시간 30분"
 date: 2026-12-16
+image: images/catalog/okinawa-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "할레쿨라니 오키나와"

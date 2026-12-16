@@ -7,6 +7,7 @@ region: "태평양"
 places: "파페에테 · 보라보라 · 모레아"
 flight: "경유 (일본·미국 등)"
 date: 2026-12-16
+image: images/catalog/tahiti-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "포시즌스 리조트 보라보라"

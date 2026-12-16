@@ -7,6 +7,7 @@ region: "중동·오세아니아"
 places: "시드니 · 골드코스트 · 케언스"
 flight: "시드니 직항 약 10시간 30분"
 date: 2026-12-16
+image: images/catalog/australia-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "파크 하얏트 시드니"

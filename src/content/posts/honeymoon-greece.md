@@ -7,6 +7,7 @@ region: "유럽"
 places: "아테네 · 산토리니 · 미코노스"
 flight: "경유 (아테네 등)"
 date: 2026-12-16
+image: images/catalog/greece-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "카티키에스 산토리니"

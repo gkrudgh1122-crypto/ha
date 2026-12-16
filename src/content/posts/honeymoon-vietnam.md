@@ -7,6 +7,7 @@ region: "동남아"
 places: "다낭 · 호이안 · 푸꾸옥"
 flight: "다낭 직항 약 4시간 30분"
 date: 2026-12-16
+image: images/catalog/vietnam-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "인터컨티넨탈 다낭 선 페닌슐라 리조트"

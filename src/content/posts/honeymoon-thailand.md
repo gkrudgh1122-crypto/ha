@@ -7,6 +7,7 @@ region: "동남아"
 places: "푸껫 · 코사무이 · 방콕"
 flight: "푸껫 직항 약 6시간 30분"
 date: 2026-12-16
+image: images/catalog/thailand-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "반얀트리 푸껫"

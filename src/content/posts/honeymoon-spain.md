@@ -7,6 +7,7 @@ region: "유럽"
 places: "바르셀로나 · 세비야 · 리스본"
 flight: "바르셀로나 직항 약 14시간"
 date: 2026-12-16
+image: images/catalog/spain-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "호텔 아츠 바르셀로나"

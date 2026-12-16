@@ -7,6 +7,7 @@ region: "동남아"
 places: "세부 · 보홀 · 보라카이"
 flight: "세부 직항 약 4시간 30분"
 date: 2026-12-16
+image: images/catalog/philippines-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "샹그릴라 막탄 리조트 앤 스파"
