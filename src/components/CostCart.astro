@@ -1,9 +1,9 @@
 ---
 // 예상 비용 장바구니: 각 탭에서 "예상 비용에 담기"로 고른 업체를 모아 대략적인 합계를 보여줘요
-import { cartCats, cartCatalog, fallback } from '../data/cart';
+import { cartCats, cartCatalog, fallback, minimums } from '../data/cart';
 import { url } from '../data/site';
 const catalog = Object.fromEntries(cartCatalog().map((x) => [x.key, x]));
-const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog, fallback };
+const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog, fallback, minimums };
 ---
 <section class="cc" aria-labelledby="cc-h">
   <h2 id="cc-h">내 예상 비용</h2>
@@ -16,7 +16,7 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
     <span>예상 합계</span>
     <strong data-cc-total>0원</strong>
   </div>
-  <p class="cc-note">공개 통계(한국소비자원 참가격 집계 인용 보도, 2026년)의 중간값과 업체별로 확인된 금액으로 계산한 <b>대략적인 금액</b>이에요. "상담 필요" 항목은 합계에 들어가지 않아요. 실제 금액은 업체·연도·시즌·조건마다 달라요.</p>
+  <p class="cc-note">공개 통계(한국소비자원 참가격 집계 인용 보도, 2026년)의 중간값, 공식 사이트·공개 자료에서 찾은 금액으로 계산한 <b>대략적인 금액</b>이에요. 금액 뒤에 <b>~</b>가 붙은 건 <b>최소 금액 기준</b>이라 실제로는 더 나올 수 있어요. 실제 금액은 업체·연도·시즌·조건마다 달라요.</p>
   <button type="button" class="cc-clear" data-cc-clear>모두 비우기</button>
 </section>
 
@@ -24,12 +24,13 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
 
 <script>
   import { readCart, writeCart } from '../scripts/cartStore';
-  type Est = { amount: number; per: 'person' | 'total' | 'item'; source: string; at: string };
-  type Item = { key: string; cat: string; name: string; sub: string; seoul?: boolean; estimate?: Est };
+  type Est = { amount: number; per: 'person' | 'total' | 'item'; source: string; at?: string; how?: string; min?: boolean };
+  type Item = { key: string; cat: string; name: string; sub: string; group: string; seoul?: boolean; estimate?: Est };
   const data = JSON.parse(document.getElementById('cc-data')!.textContent!) as {
     cats: { id: string; label: string; page: string }[];
     catalog: Record<string, Item>;
-    fallback: { mealPerPerson: number; hallRental: number; guests: number; sdmPackage: number; studio: number };
+    fallback: { mealPerPerson: number; hallRental: number; guests: number; sdmPackage: number };
+    minimums: Record<string, Est>;
   };
   const F = data.fallback;
   const list = document.querySelector<HTMLUListElement>('[data-cc-list]')!;
@@ -42,28 +43,30 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
     const cart = readCart();
     const guests = Math.max(0, Number(guestsEl.value) || 0);
     const picked = (cat: string) => (cart[cat] ? data.catalog[cart[cat].key] : undefined);
-    const fromEst = (e: Est) => ({ amount: e.per === 'total' ? e.amount : e.amount * guests, how: `${e.per === 'person' ? `1인 ${won(e.amount)} × ${guests}명` : e.per === 'item' ? `1개 ${won(e.amount)} × ${guests}개` : '업체 안내 금액'} · ${e.source} (${e.at})` });
+    const fromEst = (e: Est) => ({ amount: e.per === 'total' ? e.amount : e.amount * guests, min: !!e.min, how: `${e.per === 'person' ? `1인 ${won(e.amount)} × ${guests}명` : e.per === 'item' ? `${e.how ? e.how + ' · ' : ''}1개 ${won(e.amount)} × ${guests}개` : e.how || '업체 안내 금액'} · ${e.source}${e.at ? ` (${e.at})` : ''}` });
+    const minFor = (it: Item) => data.minimums[`${it.cat}:${it.group}`] ?? data.minimums[it.cat];
     // 스튜디오·드레스·메이크업 셋 다 고르고 업체 금액이 없으면 스드메 패키지 중간값으로 묶어서 계산해요
     const sdm3 = ['studio', 'dress', 'makeup'];
     const usePackage = sdm3.every((c) => picked(c) && !picked(c)!.estimate);
-    let total = 0;
+    let total = 0; let anyMin = false;
     list.innerHTML = data.cats.map((c) => {
       const it = picked(c.id);
       if (!it) {
         return `<li class="cc-row is-empty"><span class="cc-cat">${c.label}</span><span class="cc-name">아직 안 담았어요</span><a class="cc-pick" href="${c.page}">고르러 가기 →</a></li>`;
       }
-      let amount: number | null = null; let how = '';
-      if (it.estimate) ({ amount, how } = fromEst(it.estimate));
+      let amount: number | null = null; let how = ''; let min = false;
+      if (it.estimate) ({ amount, how, min } = fromEst(it.estimate));
       else if (c.id === 'hall') {
         amount = F.mealPerPerson * guests + F.hallRental;
         how = `식대 ${won(F.mealPerPerson)} × ${guests}명 + 대관료 ${won(F.hallRental)} (서울 중간값${it.seoul ? '' : ' · 경기는 따로 공개된 통계가 없어 서울 기준'})`;
       } else if (usePackage && c.id === 'studio') { amount = F.sdmPackage; how = '스튜디오·드레스·메이크업 패키지 전국 중간값'; }
       else if (usePackage && (c.id === 'dress' || c.id === 'makeup')) { amount = 0; how = '스드메 패키지 금액에 포함'; }
-      else if (c.id === 'studio') { amount = F.studio; how = '웨딩 사진 촬영 평균'; }
+      else if (minFor(it)) ({ amount, how, min } = fromEst(minFor(it)));
       if (amount !== null) total += amount;
-      return `<li class="cc-row"><span class="cc-cat">${c.label}</span><span class="cc-name"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><span class="cc-amt">${amount === null ? '<em>상담 필요</em>' : amount === 0 ? '포함' : won(amount)}${how || amount === null ? `<small>${amount === null ? '공개된 금액이 없어요' : esc(how)}</small>` : ''}</span><button type="button" class="cc-del" data-del="${c.id}" aria-label="${c.label} 빼기">✕</button></li>`;
+      if (min) anyMin = true;
+      return `<li class="cc-row"><span class="cc-cat">${c.label}</span><span class="cc-name"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><span class="cc-amt">${amount === null ? '<em>상담 필요</em>' : amount === 0 ? '포함' : won(amount) + (min ? '~' : '')}${how || amount === null ? `<small>${amount === null ? '공개된 금액이 없어요' : esc(how)}</small>` : ''}</span><button type="button" class="cc-del" data-del="${c.id}" aria-label="${c.label} 빼기">✕</button></li>`;
     }).join('');
-    totalEl.textContent = total ? won(total) : '0원';
+    totalEl.textContent = total ? won(total) + (anyMin ? '~' : '') : '0원';
   }
   list.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-del]');

@@ -19,6 +19,7 @@ export interface CartItem {
   cat: CartCat;
   name: string;
   sub: string;        // 지역·분류
+  group: string;      // 그룹 id (최소 금액 찾을 때 써요)
   seoul?: boolean;    // 결혼식장: 서울이면 true
   estimate?: Place['estimate'];
 }
@@ -26,7 +27,7 @@ export interface CartItem {
 const add = (out: CartItem[], cat: CartCat | ((g: Group) => CartCat), groups: Group[], extra?: (g: Group) => Partial<CartItem>) => {
   for (const g of groups) {
     const c = typeof cat === 'function' ? cat(g) : cat;
-    g.items.forEach((p, i) => out.push({ key: `${c}:${g.id}-${i + 1}`, cat: c, name: p.name, sub: g.title, estimate: p.estimate, ...(extra?.(g) ?? {}) }));
+    g.items.forEach((p, i) => out.push({ key: `${c}:${g.id}-${i + 1}`, cat: c, name: p.name, sub: g.title, group: g.id, estimate: p.estimate, ...(extra?.(g) ?? {}) }));
   }
 };
 
@@ -47,5 +48,22 @@ export const fallback = {
   hallRental: 6300000,    // 서울 대관료 중간값
   guests: 200,            // 서울 최소 보증인원 중간값
   sdmPackage: 2920000,    // 스드메 패키지 전국 중간값
-  studio: 1290000,        // 웨딩 사진 촬영 평균
 };
+
+// 업체 금액이 없을 때 쓰는 최소(또는 중간) 기준 금액. 키는 'cat' 또는 'cat:groupId' (그룹이 먼저)
+// per: total=한 번에, item=1개 × 하객 수
+export interface MinRule { amount: number; per: 'total' | 'item'; how: string; source: string; min: boolean }
+export const minimums: Record<string, MinRule> = {
+  studio: { amount: 1320000, per: 'total', how: '스튜디오 촬영 중간가격', source: '한국소비자원 조사(2025년 8월) 인용 보도', min: false },
+  dress: { amount: 1550000, per: 'total', how: '드레스 중간가격', source: '한국소비자원 조사(2025년 8월) 인용 보도', min: false },
+  makeup: { amount: 770000, per: 'total', how: '메이크업 중간가격', source: '한국소비자원 조사(2025년 8월) 인용 보도', min: false },
+  snap: { amount: 297000, per: 'total', how: '웨딩스냅 최저 거래가 (평균 38.9만 원)', source: '숨고 웨딩 사진 촬영 가격 정보', min: true },
+  'suit:luxury': { amount: 400000, per: 'total', how: '맞춤 예복 1벌 40만~120만 원 중 최저', source: '예복 맞춤 비용 정리 글', min: true },
+  'suit:cheongdam': { amount: 400000, per: 'total', how: '맞춤 예복 1벌 40만~120만 원 중 최저', source: '예복 맞춤 비용 정리 글', min: true },
+  suit: { amount: 80000, per: 'total', how: '예복 대여 1벌 8만~25만 원 중 최저', source: '예복 대여 비용 정리 글', min: true },
+  'ring:cheongdam': { amount: 1500000, per: 'total', how: '18K 1돈 반지 약 75만 원 × 2개', source: '온라인 쇼핑몰 표시가(2026)', min: true },
+  ring: { amount: 1000000, per: 'total', how: '14K 1돈 반지 약 50만 원 × 2개', source: '온라인 쇼핑몰 표시가(2026)', min: true },
+  hanbok: { amount: 160000, per: 'total', how: '대여 1인 8만 원부터 × 어머님 2분', source: '한복 대여 비용 정리 글', min: true },
+  gift: { amount: 3000, per: 'item', how: '답례품 1개 3천~8천 원 중 최저', source: '답례품 가격 정리 글', min: true },
+};
+export const minFor = (cat: string, group: string) => minimums[`${cat}:${group}`] ?? minimums[cat];
