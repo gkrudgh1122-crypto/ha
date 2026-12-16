@@ -8,3 +8,13 @@ export function writeCart(cart: Cart) {
   try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch { /* 저장이 막힌 브라우저 */ }
   window.dispatchEvent(new Event('lifenote-cart'));
 }
+
+// 혼수 목록: 가전·가구 상품 slug 목록 (여러 개 담을 수 있어요)
+const HOME_KEY = 'lifenote-home-cart';
+export function readHome(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(HOME_KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; }
+}
+export function writeHome(list: string[]) {
+  try { localStorage.setItem(HOME_KEY, JSON.stringify(list)); } catch { /* 저장이 막힌 브라우저 */ }
+  window.dispatchEvent(new Event('lifenote-cart'));
+}

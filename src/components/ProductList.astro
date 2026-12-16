@@ -1,12 +1,13 @@
 ---
 import AffLink from './AffLink.astro';
 import ProductPrice from './ProductPrice.astro';
+import HomeCartBtn from './HomeCartBtn.astro';
 import { productSlug } from '../data/productDetails';
 import { url } from '../data/site';
 
 interface Item { postId: string; i: number; p: any }
-interface Props { items: Item[] }
-const { items } = Astro.props;
+interface Props { items: Item[]; homeCart?: boolean }
+const { items, homeCart } = Astro.props;
 ---
 <ul class="plist">
   {items.map(({ postId, i, p }) => {
@@ -24,6 +25,7 @@ const { items } = Astro.props;
           <div class="pcard-actions">
             <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
             {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
+            {homeCart && <HomeCartBtn slug={productSlug(postId, i)} name={p.name} />}
             <a class="pcard-more" href={detail}>상세 설명 →</a>
           </div>
         </div>

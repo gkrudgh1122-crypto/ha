@@ -37,7 +37,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
       {d.products.length > 0 && (
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품</h2>
-          <ProductList items={d.products.map((p, i) => ({ postId: post.id, i, p }))} />
+          <ProductList items={d.products.map((p, i) => ({ postId: post.id, i, p }))} homeCart={d.category === 'home'} />
           <p class="shot-note">사진은 품목을 보여주는 예시 이미지예요. 가전·가구 사진은 AI로 만든 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
           <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
         </section>

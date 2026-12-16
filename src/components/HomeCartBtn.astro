@@ -1,0 +1,40 @@
+---
+// 혼수 목록에 담기 버튼 (가전·가구 상품 카드와 상세 페이지에 붙어요)
+interface Props { slug: string; name: string }
+const { slug, name } = Astro.props;
+---
+<button type="button" class="hc-btn" data-hc-slug={slug} data-hc-name={name}>
+  <span class="hc-off">＋ 혼수 목록에 담기</span><span class="hc-on">✓ 담겼어요 · 빼기</span>
+</button>
+
+<script>
+  import { readHome, writeHome } from '../scripts/cartStore';
+  const btns = document.querySelectorAll<HTMLButtonElement>('.hc-btn');
+  let toast = document.querySelector<HTMLElement>('.hc-toast');
+  if (!toast && btns.length) {
+    toast = document.createElement('p'); toast.className = 'hc-toast'; toast.setAttribute('role', 'status'); toast.hidden = true;
+    document.body.appendChild(toast);
+  }
+  let timer = 0;
+  const say = (msg: string) => { if (!toast) return; toast.textContent = msg; toast.hidden = false; clearTimeout(timer); timer = window.setTimeout(() => (toast!.hidden = true), 2400); };
+  const paint = () => { const list = readHome(); btns.forEach((b) => b.classList.toggle('is-on', list.includes(b.dataset.hcSlug!))); };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const slug = b.dataset.hcSlug!; const name = b.dataset.hcName!;
+    const list = readHome();
+    if (list.includes(slug)) { writeHome(list.filter((x) => x !== slug)); say(`${name}을(를) 혼수 목록에서 뺐어요`); }
+    else { writeHome([...list, slug]); say(`${name}을(를) 혼수 목록에 담았어요 · 오른쪽 위 결혼준비하기에서 볼 수 있어요`); }
+    paint();
+  }));
+  window.addEventListener('lifenote-cart', paint);
+  paint();
+</script>
+
+<style is:global>
+  .hc-btn { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--home); background: #fff; color: var(--home); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .hc-btn .hc-on { display: none; }
+  .hc-btn.is-on { background: var(--home); color: #fff; }
+  .hc-btn.is-on .hc-on { display: inline; }
+  .hc-btn.is-on .hc-off { display: none; }
+  .hc-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; margin: 0; padding: 10px 16px; border-radius: 10px; background: #222; color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
+  .hc-toast[hidden] { display: none; }
+</style>

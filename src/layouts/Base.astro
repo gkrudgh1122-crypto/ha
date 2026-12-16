@@ -61,6 +61,7 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
         const paint = () => {
           let n = 0;
           try { n = Object.keys(JSON.parse(localStorage.getItem('lifenote-cost-cart') || '{}')).length; } catch {}
+          try { const h = JSON.parse(localStorage.getItem('lifenote-home-cart') || '[]'); if (Array.isArray(h)) n += h.length; } catch {}
           document.querySelectorAll('[data-plan-count]').forEach((el) => { el.textContent = String(n); el.hidden = n === 0; });
         };
         paint();

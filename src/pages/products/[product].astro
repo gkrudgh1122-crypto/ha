@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AffLink from '../../components/AffLink.astro';
 import ProductPrice from '../../components/ProductPrice.astro';
+import HomeCartBtn from '../../components/HomeCartBtn.astro';
 import { productDetails, productSlug } from '../../data/productDetails';
 import { categories, url } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
@@ -41,6 +42,7 @@ const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j 
           <div class="prod-actions">
             <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
             {p.ohou && <AffLink href={p.ohou} label="오늘의집에서 보기" variant="btn-home-line" />}
+            {post.data.category === 'home' && <HomeCartBtn slug={productSlug(post.id, i)} name={p.name} />}
           </div>
           <p class="prod-small">가격·할인·배송은 시점에 따라 달라요. 구매 전 판매처 페이지에서 확인하세요.</p>
         </div>

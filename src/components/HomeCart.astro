@@ -1,0 +1,90 @@
+---
+// 혼수 목록: 가전·가구 상품 카드에서 "혼수 목록에 담기"로 고른 상품을 모아 합계를 보여줘요
+import { publishedPosts } from '../data/posts';
+import { productSlug } from '../data/productDetails';
+import prices from '../data/prices.json';
+import { url } from '../data/site';
+const live = prices.items as Record<string, { price: number; at: string }>;
+const posts = (await publishedPosts()).filter((p) => p.data.category === 'home');
+const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.map((p, i) => {
+  const slug = productSlug(post.id, i);
+  const price = (p.coupang && live[p.name]?.price) || (typeof p.price === 'number' ? p.price : 0);
+  return [slug, {
+    name: p.name, kind: p.kind ?? '', price,
+    image: p.image ? url(p.image) : '', detail: url(`products/${slug}/`),
+    coupang: p.coupang ?? '', ohou: p.ohou ?? '',
+  }];
+})));
+---
+<section class="hcart" aria-labelledby="hc-h">
+  <h2 id="hc-h">내 혼수 목록</h2>
+  <p class="hc-lead">혼수 가전·가구에서 <b>＋ 혼수 목록에 담기</b>를 누르면 여기에 모여요. 여러 개 담을 수 있어요.</p>
+  <p class="notice hc-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <ul class="hc-list" data-hc-list></ul>
+  <p class="empty hc-empty" data-hc-empty hidden>아직 담은 제품이 없어요. <a href={url('home/')}>혼수 가전·가구 보러 가기 →</a></p>
+  <div class="hc-total"><span>혼수 합계</span><strong data-hc-total>0원</strong></div>
+  <p class="hc-note">쿠팡 표시 가격 기준이에요. 가격·할인·배송비는 시점에 따라 달라지니 구매 전 판매처 페이지에서 확인하세요. 각 제품 버튼을 눌러 쿠팡·오늘의집에서 구매할 수 있어요.</p>
+  <button type="button" class="cc-clear" data-hc-clear>혼수 목록 비우기</button>
+</section>
+
+<script type="application/json" id="hc-data" set:html={JSON.stringify(catalog)} />
+
+<script>
+  import { readHome, writeHome } from '../scripts/cartStore';
+  type P = { name: string; kind: string; price: number; image: string; detail: string; coupang: string; ohou: string };
+  const cat = JSON.parse(document.getElementById('hc-data')!.textContent!) as Record<string, P>;
+  const list = document.querySelector<HTMLUListElement>('[data-hc-list]')!;
+  const empty = document.querySelector<HTMLElement>('[data-hc-empty]')!;
+  const totalEl = document.querySelector<HTMLElement>('[data-hc-total]')!;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const safe = (u: string) => (/^https:\/\//.test(u) || u.startsWith('/') ? esc(u) : '');
+  const aff = (href: string, label: string, cls: string) => safe(href) ? `<a class="btn ${cls}" href="${safe(href)}" target="_blank" rel="sponsored nofollow noopener">${label}</a>` : '';
+  function render() {
+    const slugs = readHome().filter((s) => cat[s]);
+    let total = 0; let unknown = 0;
+    list.innerHTML = slugs.map((s) => {
+      const p = cat[s];
+      if (p.price) total += p.price; else unknown++;
+      return `<li class="hc-row">
+        <a class="hc-img" href="${safe(p.detail)}">${p.image ? `<img src="${safe(p.image)}" alt="" loading="lazy">` : ''}</a>
+        <span class="hc-info"><small>${esc(p.kind)}</small><a href="${safe(p.detail)}">${esc(p.name)}</a>
+          <b>${p.price ? `${p.price.toLocaleString('ko-KR')}원` : '가격은 쿠팡에서 확인'}</b></span>
+        <span class="hc-acts">${aff(p.coupang, '쿠팡에서 보기', 'btn-home')}${aff(p.ohou, '오늘의집', 'btn-home-line')}</span>
+        <button type="button" class="cc-del" data-hc-del="${esc(s)}" aria-label="${esc(p.name)} 빼기">✕</button>
+      </li>`;
+    }).join('');
+    empty.hidden = slugs.length > 0;
+    totalEl.textContent = total ? `${total.toLocaleString('ko-KR')}원${unknown ? ` + 가격 미확인 ${unknown}개` : ''}` : '0원';
+    ((window as any).__lnTotals ??= {})['home'] = { total, min: false };
+    window.dispatchEvent(new CustomEvent('lifenote-total', { detail: { part: 'home', total, min: false } }));
+  }
+  list.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hc-del]');
+    if (!b) return;
+    writeHome(readHome().filter((x) => x !== b.dataset.hcDel)); render();
+  });
+  document.querySelector('[data-hc-clear]')!.addEventListener('click', () => { writeHome([]); render(); });
+  render();
+</script>
+
+<style>
+  .hcart { margin: 8px 0 32px; padding: 22px; background: #fff; border: 2px solid var(--home); border-radius: 16px; }
+  .hcart h2 { margin: 0 0 6px; font-size: 22px; }
+  .hc-lead { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .hc-notice { margin: 0 0 12px; }
+  .hc-list { list-style: none; margin: 0; padding: 0; }
+  .hcart :global(.hc-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .hcart :global(.hc-img) { flex: none; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .hcart :global(.hc-img img) { width: 100%; height: 100%; object-fit: cover; }
+  .hcart :global(.hc-info) { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
+  .hcart :global(.hc-info small) { color: var(--home); font-weight: 700; font-size: 12px; }
+  .hcart :global(.hc-info a) { font-weight: 700; }
+  .hcart :global(.hc-info b) { color: #c0392b; }
+  .hcart :global(.hc-acts) { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hcart :global(.hc-acts .btn) { min-height: 38px; font-size: 14px; }
+  .hc-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 6px; border-top: 2px solid var(--ink); }
+  .hc-total strong { font-size: 24px; color: var(--home); }
+  .hc-note { font-size: 13px; color: var(--faint); }
+  .hc-empty { margin: 8px 0; }
+  .hcart .cc-clear { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+</style>

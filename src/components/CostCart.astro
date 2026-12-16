@@ -6,7 +6,7 @@ const catalog = Object.fromEntries(cartCatalog().map((x) => [x.key, x]));
 const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog, fallback, minimums };
 ---
 <section class="cc" aria-labelledby="cc-h">
-  <h2 id="cc-h">내 예상 비용</h2>
+  <h2 id="cc-h">예식 준비 예상 비용</h2>
   <p class="cc-lead">결혼식장·스드메·예복·웨딩링·혼주한복·답례품 탭에서 <b>＋ 예상 비용에 담기</b>를 누르면 여기에 모여요. 항목마다 한 곳만 담기고, 다시 담으면 바뀌어요.</p>
   <label class="cc-guests">하객(보증인원) 수
     <input type="number" min="10" max="1000" step="10" value={fallback.guests} data-cc-guests /> 명
@@ -72,6 +72,8 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
       return `<li class="cc-row"><span class="cc-cat">${c.label}</span><span class="cc-name"><b>${esc(it.name)}</b><small>${esc(it.sub)}</small></span><span class="cc-amt">${amount === null ? '<em>상담 필요</em>' : amount === 0 ? '포함' : won(amount) + (min ? '~' : '')}${how || amount === null ? `<small>${amount === null ? '공개된 금액이 없어요' : esc(how)}</small>` : ''}</span><button type="button" class="cc-del" data-del="${c.id}" aria-label="${c.label} 빼기">✕</button></li>`;
     }).join('');
     totalEl.textContent = total ? won(total) + (anyMin ? '~' : '') : '0원';
+    ((window as any).__lnTotals ??= {})['wedding'] = { total, min: anyMin };
+    window.dispatchEvent(new CustomEvent('lifenote-total', { detail: { part: 'wedding', total, min: anyMin } }));
   }
   list.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-del]');

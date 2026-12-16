@@ -1,23 +1,79 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CostCart from '../../components/CostCart.astro';
+import HomeCart from '../../components/HomeCart.astro';
 import { url, weddingSubs } from '../../data/site';
 const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
 ---
-<Base title="결혼준비하기 · 내가 고른 업체와 예상 비용" description="결혼식장, 스드메, 예복, 웨딩링, 혼주한복, 답례품 중 내가 고른 업체를 한곳에 모아 예상 비용을 한 번에 봐요." current="plan">
+<Base title="결혼준비하기 · 예식 준비와 혼수 준비 한눈에" description="결혼식장·스드메·예복·웨딩링·혼주한복·답례품 예상 비용과 혼수 가전·가구 목록을 한곳에 모아 총비용을 한 번에 봐요." current="plan">
   <div class="wrap">
     <div class="page">
       <h1>결혼준비하기</h1>
-      <p class="plan-lead">각 탭에서 <b>＋ 예상 비용에 담기</b>로 고른 업체가 여기에 모여요. 항목마다 한 곳만 담기고, 같은 항목에서 다른 업체를 담으면 바뀌어요. 고른 내용은 이 기기 브라우저에만 저장돼요.</p>
-      <nav class="plan-links" aria-label="업체 고르러 가기">
-        {picks.map(([id, label]) => <a href={url(`wedding/${id}/`)}>{label}</a>)}
-      </nav>
-      <CostCart />
+      <div class="plan-sum" aria-live="polite">
+        <p class="ps-label">총 예상 비용</p>
+        <p class="ps-total" data-ps-total>0원</p>
+        <p class="ps-parts">예식 준비 <b data-ps-wedding>0원</b> · 혼수 준비 <b data-ps-home>0원</b></p>
+      </div>
+      <p class="plan-lead">고른 내용은 이 기기 브라우저에만 저장돼요. 금액은 대략적인 참고용이에요.</p>
+
+      <div class="plan-tabs" role="tablist" aria-label="준비 항목">
+        <button type="button" role="tab" id="tab-wedding" aria-controls="panel-wedding" aria-selected="true" data-plan-tab="wedding">예식 준비 <span data-ps-count-wedding></span></button>
+        <button type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="false" data-plan-tab="home">혼수 준비 <span data-ps-count-home></span></button>
+      </div>
+
+      <section id="panel-wedding" role="tabpanel" aria-labelledby="tab-wedding" data-plan-panel="wedding">
+        <nav class="plan-links" aria-label="업체 고르러 가기">
+          {picks.map(([id, label]) => <a href={url(`wedding/${id}/`)}>{label}</a>)}
+        </nav>
+        <CostCart />
+      </section>
+      <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-plan-panel="home" hidden>
+        <nav class="plan-links" aria-label="혼수 고르러 가기">
+          <a href={url('home/big/')}>대형가전</a><a href={url('home/kitchen/')}>주방가전</a><a href={url('home/life/')}>생활가전</a><a href={url('home/furniture/')}>가구</a><a href={url('home/kitchenware/')}>주방용품</a>
+        </nav>
+        <HomeCart />
+      </section>
     </div>
   </div>
 </Base>
+
+<script>
+  import { readCart, readHome } from '../../scripts/cartStore';
+  const totals: Record<string, { total: number; min: boolean }> = { wedding: { total: 0, min: false }, home: { total: 0, min: false }, ...((window as any).__lnTotals ?? {}) };
+  const won = (n: number) => (n >= 10000 ? `약 ${Math.round(n / 10000).toLocaleString('ko-KR')}만 원` : `${n.toLocaleString('ko-KR')}원`);
+  const paint = () => {
+    const w = totals.wedding, h = totals.home;
+    document.querySelector('[data-ps-wedding]')!.textContent = won(w.total) + (w.min ? '~' : '');
+    document.querySelector('[data-ps-home]')!.textContent = won(h.total);
+    document.querySelector('[data-ps-total]')!.textContent = won(w.total + h.total) + (w.min ? '~' : '');
+    const nw = Object.keys(readCart()).length, nh = readHome().length;
+    document.querySelector('[data-ps-count-wedding]')!.textContent = nw ? `(${nw})` : '';
+    document.querySelector('[data-ps-count-home]')!.textContent = nh ? `(${nh})` : '';
+  };
+  window.addEventListener('lifenote-total', (e) => { const d = (e as CustomEvent).detail; totals[d.part] = d; paint(); });
+  window.addEventListener('lifenote-cart', paint);
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-plan-tab]');
+  const show = (id: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.planTab === id)));
+    document.querySelectorAll<HTMLElement>('[data-plan-panel]').forEach((p) => (p.hidden = p.dataset.planPanel !== id));
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.planTab!); history.replaceState(null, '', `#${t.dataset.planTab}`); }));
+  if (location.hash === '#home') show('home');
+  paint();
+</script>
+
 <style>
-  .plan-lead { color: var(--muted, #666); margin: 0 0 14px; }
-  .plan-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 18px; font-size: 14px; text-decoration: none; }
+  .plan-sum { margin: 6px 0 10px; padding: 20px 22px; border-radius: 16px; background: var(--wedding-tint); }
+  .ps-label { margin: 0; font-weight: 700; color: var(--wedding); }
+  .ps-total { margin: 2px 0 4px; font-size: clamp(28px, 5vw, 36px); font-weight: 900; }
+  .ps-parts { margin: 0; color: var(--muted); }
+  .ps-parts b { color: var(--ink); }
+  .plan-lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .plan-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
+  .plan-tabs button { flex: 1 1 0; padding: 12px 10px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; font: inherit; font-size: 17px; font-weight: 700; color: var(--faint); cursor: pointer; }
+  .plan-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--wedding); }
+  .plan-tabs button[data-plan-tab='home'][aria-selected='true'] { border-bottom-color: var(--home); }
+  .plan-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 18px; font-size: 14px; }
 </style>
