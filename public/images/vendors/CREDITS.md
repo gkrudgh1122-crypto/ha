@@ -91,3 +91,21 @@
 | `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/19751380/ |
 | `posts/budget-newlywed-furniture.jpg` | https://www.pexels.com/photo/19399818/ |
 | `posts/budget-wedding-appliances.jpg` | https://www.pexels.com/photo/32913099/ |
+
+## 2026-12-17 예복·웨딩링 카드 사진 (포근이 수집, Pexels License)
+
+결혼 탭은 한국·동양 느낌을 지키려고 서양인 얼굴이 나온 예복 사진 6장과 외국 이름이 수놓인 반지 사진 1장은 빼고, 얼굴 없는 사진만 한 업체에 한 장씩 썼어요.
+
+| 파일 | 원본 |
+|---|---|
+| `vendors/suit-1.jpg` | https://www.pexels.com/photo/12919459/ |
+| `vendors/suit-2.jpg` | https://www.pexels.com/photo/35538581/ |
+| `vendors/suit-3.jpg` | https://www.pexels.com/photo/4259798/ |
+| `vendors/ring-1.jpg` | https://www.pexels.com/photo/30649703/ |
+| `vendors/ring-2.jpg` | https://www.pexels.com/photo/30232952/ |
+| `vendors/ring-3.jpg` | https://www.pexels.com/photo/28714161/ |
+| `vendors/ring-4.jpg` | https://www.pexels.com/photo/30698993/ |
+| `vendors/ring-5.jpg` | https://www.pexels.com/photo/26771095/ |
+| `vendors/ring-6.jpg` | https://www.pexels.com/photo/15950900/ |
+| `vendors/ring-7.jpg` | https://www.pexels.com/photo/36069125/ |
+| `vendors/ring-8.jpg` | https://www.pexels.com/photo/3094345/ |
