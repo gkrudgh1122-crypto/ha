@@ -1015,7 +1015,7 @@ function assignPhotos(groups: Group[], photos: string[]) {
     if (p && !p.image && queue.length) p.image = queue.shift();
   }
 }
-assignPhotos(suitGroups, ['images/vendors/suit-1.jpg', 'images/vendors/suit-2.jpg', 'images/vendors/suit-3.jpg']);
+assignPhotos(suitGroups, ['images/vendors/suit-4.jpg', 'images/vendors/suit-5.jpg', 'images/vendors/suit-6.jpg', 'images/vendors/suit-7.jpg', 'images/vendors/suit-8.jpg', 'images/vendors/suit-9.jpg', 'images/vendors/suit-10.jpg', 'images/vendors/suit-11.jpg', 'images/vendors/suit-12.jpg', 'images/vendors/suit-13.jpg', 'images/vendors/suit-14.jpg', 'images/vendors/suit-15.jpg', 'images/vendors/suit-1.jpg', 'images/vendors/suit-2.jpg', 'images/vendors/suit-3.jpg']);
 assignPhotos(ringGroups, ['images/vendors/ring-1.jpg', 'images/vendors/ring-2.jpg', 'images/vendors/ring-3.jpg', 'images/vendors/ring-4.jpg', 'images/vendors/ring-5.jpg', 'images/vendors/ring-6.jpg', 'images/vendors/ring-7.jpg', 'images/vendors/ring-8.jpg']);
 const hanbokPhotos = ['images/vendors/hanbok-1.jpg', 'images/vendors/hanbok-2.jpg', 'images/vendors/hanbok-3.jpg'];
 for (const g of hanbokGroups) g.items.forEach((p, i) => { if (!p.image && hanbokPhotos[i]) p.image = hanbokPhotos[i]; });

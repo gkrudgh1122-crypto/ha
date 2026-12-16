@@ -142,3 +142,29 @@
 | `vendors/sdm-snap-7.jpg` | 라뮤즈스튜디오 | Tue Simon | https://www.pexels.com/photo/41122128/ |
 | `vendors/sdm-snap-8.jpg` | 프롬딜라이트 | Nguyễn Văn Minh Vương | https://www.pexels.com/photo/8486011/ |
 | `vendors/sdm-snap-9.jpg` | 사뭇 | Studio Dreamview | https://www.pexels.com/photo/34186061/ |
+
+## 2026-12-17 사진 보강: 반복·외국 느낌 사진 교체와 예복 신랑 사진 (Pexels License)
+
+같은 촬영 세트가 이어지던 스튜디오 4·5·6, 외국인 스태프가 나온 메이크업 7, 뒷모습뿐인 메이크업 8, 중국식 붉은 예복의 스냅 8·9를 다른 동양인 웨딩 사진으로 바꾸고(위 표에서 이 파일들의 예전 출처는 이 표로 대신해요), 예복 12곳에 신랑 사진을 한 장씩 넣었어요.
+
+| 파일 | 원본 |
+|---|---|
+| `vendors/sdm-studio-4.jpg` | https://www.pexels.com/photo/5729024/ |
+| `vendors/sdm-studio-5.jpg` | https://www.pexels.com/photo/5729031/ |
+| `vendors/sdm-studio-6.jpg` | https://www.pexels.com/photo/5729223/ |
+| `vendors/sdm-makeup-7.jpg` | https://www.pexels.com/photo/2835304/ |
+| `vendors/sdm-makeup-8.jpg` | https://www.pexels.com/photo/2835320/ |
+| `vendors/sdm-snap-8.jpg` | https://www.pexels.com/photo/962348/ |
+| `vendors/sdm-snap-9.jpg` | https://www.pexels.com/photo/15970677/ |
+| `vendors/suit-4.jpg` | https://www.pexels.com/photo/2835314/ |
+| `vendors/suit-5.jpg` | https://www.pexels.com/photo/962356/ |
+| `vendors/suit-6.jpg` | https://www.pexels.com/photo/2835311/ |
+| `vendors/suit-7.jpg` | https://www.pexels.com/photo/5729191/ |
+| `vendors/suit-8.jpg` | https://www.pexels.com/photo/5729229/ |
+| `vendors/suit-9.jpg` | https://www.pexels.com/photo/5729153/ |
+| `vendors/suit-10.jpg` | https://www.pexels.com/photo/5729157/ |
+| `vendors/suit-11.jpg` | https://www.pexels.com/photo/5729189/ |
+| `vendors/suit-12.jpg` | https://www.pexels.com/photo/5729045/ |
+| `vendors/suit-13.jpg` | https://www.pexels.com/photo/15984473/ |
+| `vendors/suit-14.jpg` | https://www.pexels.com/photo/2835312/ |
+| `vendors/suit-15.jpg` | https://www.pexels.com/photo/5729205/ |
