@@ -26,7 +26,14 @@ const { groups, priceNote, detailBase, hideNav } = Astro.props;
       {g.items.length === 0 && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {g.items.map((p, i) => (
-          <div class={detailBase ? 'dir-card has-photo' : 'dir-card'}>
+          <div class={detailBase || p.image ? 'dir-card has-photo' : 'dir-card'}>
+            {!detailBase && p.image && (
+              <div class="dir-photo">
+                <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 사진` : ''} loading="lazy" />
+                {!p.imageOfficial && <span class="dir-badge">분위기 예시 · 실제 업체 사진 아님</span>}
+                <span class="dir-cap"><b>{p.name}</b>{p.type && <small>{p.type}</small>}</span>
+              </div>
+            )}
             {detailBase && (
               <a class="dir-photo" href={url(`${detailBase}${g.id}-${i + 1}/`)} aria-label={`${p.name} 상세 정보`}>
                 {p.image
@@ -60,7 +67,8 @@ const { groups, priceNote, detailBase, hideNav } = Astro.props;
             <div class="dir-links">
               {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 상담 예약 {p.phone}</a>}
               {detailBase && <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>}
-              <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도 →</a>
+              {p.site && <a class="dir-map" href={p.site} target="_blank" rel="noopener">공식 사이트 →</a>}
+              {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도 →</a>}
             </div>
           </div>
         ))}

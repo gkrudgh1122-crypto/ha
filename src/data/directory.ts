@@ -27,6 +27,10 @@ export interface Place {
   // 하객·계약 후기에서 찾은 정보 (공식 금액 아님). 출처 주소와 후기 시기를 꼭 함께 적어요
   // 예: { label: '식대', value: '1인 7만 원대', source: '네이버 블로그 계약 후기', url: 'https://...', at: '2026년 5월' }
   reviews?: ReviewNote[];
+  // 공식 홈페이지·공식 몰 주소 (답례품 업체처럼 온라인 위주인 곳)
+  site?: string;
+  // true 면 매장 없이 온라인으로만 파는 곳이라 네이버 지도 링크를 숨겨요
+  online?: boolean;
 }
 
 export interface ReviewNote {
@@ -230,6 +234,15 @@ export const sdmGroups: Group[] = [
     note: '본식 스냅·야외 스냅 업체는 공개 자료로 확인되는 대로 채워 넣을게요.',
     items: [],
   },
+];
+
+// 답례품 업체: 공식 몰·공식 홈페이지나 공개 자료로 확인된 곳만 넣어요 (주소: wedding/gift/ 의 각 칸)
+export const giftGroups: Group[] = [
+  { id: 'rice-cake', title: '떡·한과', note: '답례떡, 한과 세트를 맞춤 포장해 주는 곳이에요.', items: [] },
+  { id: 'towel', title: '수건', note: '이름·날짜 자수나 맞춤 띠지를 넣어 주는 수건 업체예요.', items: [] },
+  { id: 'coffee-tea', title: '커피·차', note: '드립백 커피, 티백 세트를 답례용으로 포장해 주는 곳이에요.', items: [] },
+  { id: 'honey-health', title: '꿀·건강식품', note: '꿀스틱, 견과, 홍삼 등 건강식품 답례품이에요.', items: [] },
+  { id: 'living', title: '생활용품', note: '핸드워시, 디퓨저, 캔들 같은 생활용품 답례품이에요.', items: [] },
 ];
 
 export const hanbokGroups: Group[] = [

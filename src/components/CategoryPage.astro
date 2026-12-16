@@ -4,7 +4,7 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
-import { hallGroups, sdmGroups, sdmParts, hanbokGroups, hallCost, sdmCost } from '../data/directory';
+import { hallGroups, sdmGroups, sdmParts, giftGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
 import CostBox from './CostBox.astro';
 import HoneymoonCountries from './HoneymoonCountries.astro';
 import HomeShop from './HomeShop.astro';
@@ -20,6 +20,8 @@ const dir = sub === 'hall'
   ? { groups: hallGroups, note: '대관료 및 식대는 식장 상담을 통해 알 수 있습니다.' }
   : sub === 'sdm'
   ? { groups: part ? sdmGroups.filter((g) => g.id === part) : sdmGroups, note: '스튜디오·드레스·메이크업·스냅 비용은 업체 상담을 통해 알 수 있습니다.' }
+  : sub === 'gift'
+  ? { groups: giftGroups, note: '답례품 가격은 수량·포장·문구 인쇄에 따라 달라요. 업체 상담이나 공식 몰에서 확인하세요.' }
   : sub === 'hanbok'
   ? { groups: hanbokGroups, note: '대여료와 맞춤 비용은 매장 상담을 통해 알 수 있습니다.' }
   : null;
