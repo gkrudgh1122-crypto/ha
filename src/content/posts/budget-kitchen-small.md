@@ -1,6 +1,6 @@
 ---
-title: "신혼 주방 소형가전·용기 가성비 비교: 인덕션·정수기·블렌더·토스터·밀폐용기 27개"
-description: "신혼 주방에 필요한 인덕션·전기레인지, 정수기, 블렌더·믹서기·토스터, 밀폐용기를 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
+title: "신혼 주방 소형가전·용기·컵 가성비 비교: 인덕션·정수기·블렌더·토스터·밀폐용기·머그·조리도구 47개"
+description: "신혼 주방에 필요한 인덕션·전기레인지, 정수기, 블렌더·믹서기·토스터, 밀폐용기, 컵·머그·유리잔, 조리도구·주방소품을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
 image: images/posts/budget-kitchen-small.jpg
@@ -195,11 +195,151 @@ products:
     price: 22440
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxeYvxeVHw"
+  - name: "락앤락 레트로마켓 스팀톡 유리용기 355ml 9P 냉동밥용기"
+    image: "images/products/container-glass-355ml-9p.jpg"
+    kind: "밀폐용기"
+    point: "355ml 유리용기 9개로 한 끼씩 냉동밥 소분"
+    price: 54400
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxe6aekhEW"
+  - name: "실리콘 냉동밥 보관용기 300ml 6팩"
+    image: "images/products/container-silicone-rice-pack-300ml-6p.jpg"
+    kind: "밀폐용기"
+    point: "실리콘 6팩으로 밥 한 공기씩 냉동 보관"
+    price: 34900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxe7AFO6h2"
+  - name: "국산 전자레인지 냉동밥 보관용기 300ml 12개"
+    image: "images/products/container-rice-300ml-12p-white.jpg"
+    kind: "밀폐용기"
+    point: "300ml 12개로 대량 소분, 전자레인지에 바로 사용"
+    price: 9900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxe8YNzDrg"
+  - name: "로코홈 컬러 핸들 내열유리 머그컵 480ml 4종 세트"
+    image: "images/products/mug-glass-colorful-handle-4p.jpg"
+    kind: "머그"
+    point: "480ml 내열유리 4종, 홈카페 음료를 넉넉하게"
+    price: 9690
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfasnrCHk"
+  - name: "훈민정음 유리컵 2p + 엽전 머들러 세트"
+    image: "images/products/glass-tumbler-2p-coin-stirrer.jpg"
+    kind: "유리잔"
+    point: "한글 디자인 유리컵 2개와 엽전 모양 머들러 구성"
+    price: 39800
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfbKJC1JI"
+  - name: "홈카페 유리컵 400ml 아이스커피잔 2개"
+    image: "images/products/glass-shot-cup-400ml-2p.jpg"
+    kind: "컵"
+    point: "400ml 잔 2개로 아이스커피 두 잔을 한 번에"
+    price: 5580
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfdftXek8"
+  - name: "글라스락 내열강화 이지그립 머그컵 350ml 투명 4개"
+    image: "images/products/mug-glass-clear-350ml-4p.jpg"
+    kind: "머그"
+    point: "내열강화 유리 350ml 4개로 기본 컵을 맞춤"
+    price: 11900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfeFDCXFQ"
+  - name: "유리 텀블러 밀폐뚜껑·빨대 포함 400ml 2개"
+    image: "images/products/tumbler-square-lid-straw-400ml-2p.jpg"
+    kind: "컵"
+    point: "뚜껑과 빨대까지 있는 사각 유리컵 2개 구성"
+    price: 9390
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxff8WpOV2"
+  - name: "캐릭터 내열 이중머그컵 200ml 곰 2개"
+    image: "images/products/mug-double-wall-bear-200ml-2p.jpg"
+    kind: "머그"
+    point: "이중 유리 구조라 뜨거운 음료도 잡기 편함"
+    price: 9160
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfhF152rI"
+  - name: "국산 레트로 머그컵 2종 세트"
+    image: "images/products/mug-retro-2types.jpg"
+    kind: "머그"
+    point: "레트로 컬러 2종 구성, 집들이 선물용"
+    price: 30900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfi1pEvds"
+  - name: "크리스마스 산타 이중 유리컵 내열 홈카페 머그컵"
+    image: "images/products/mug-glass-santa-christmas.jpg"
+    kind: "머그"
+    point: "이중 내열 유리 시즌 디자인, 연말 홈카페용"
+    price: 8700
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfkvOQGPc"
+  - name: "오션글라스 얼루어 보르도 레드 와인잔 620ml 6개"
+    image: "images/products/wine-glass-bordeaux-620ml-6p.jpg"
+    kind: "유리잔"
+    point: "620ml 보르도 와인잔 6개, 손님 초대까지"
+    price: 37750
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfrYAo5sq"
+  - name: "라쿠친 블랑 실리콘 조리도구 5p 세트 딥그린"
+    image: "images/products/utensil-silicone-5p-green.jpg"
+    kind: "조리도구"
+    point: "실리콘 5종이라 코팅팬 긁힘 부담이 적음"
+    price: 41250
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxftp0Xu4i"
+  - name: "퍼기 실리콘 이유식 조리도구 2종 멀티스푼·스파출라 세트"
+    image: "images/products/utensil-baby-spoon-spatula-2p.jpg"
+    kind: "조리도구"
+    point: "멀티스푼과 스파출라로 소량 조리·이유식에"
+    price: 16100
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfuHHDPdA"
+  - name: "일상쏙 실리콘 조리도구 세트 국자·뒤집개"
+    image: "images/products/utensil-ladle-turner-set.jpg"
+    kind: "조리도구"
+    point: "국자와 뒤집개 기본 구성을 저렴하게"
+    price: 9980
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfv2Zuvvg"
+  - name: "베르덴 스탠드업 실리콘 조리도구 7종 세트 차콜"
+    image: "images/products/utensil-standup-7p-charcoal.jpg"
+    kind: "조리도구"
+    point: "스탠드업 7종이라 조리대에 세워 보관"
+    price: 27340
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfxncBcDk"
+  - name: "주방 싱크대 코너 물빠짐 바구니"
+    image: "images/products/sink-corner-drain-basket.jpg"
+    kind: "주방소품"
+    point: "싱크대 코너에 걸어 수세미·수저 물빠짐 정리"
+    price: 4800
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfyHgu5qC"
+  - name: "피킷업 주방 양념통 정리대 360도 2단 회전 트레이"
+    image: "images/products/spice-rack-rotating-2tier.jpg"
+    kind: "주방소품"
+    point: "2단 회전형이라 양념통을 한눈에 꺼냄"
+    price: 13600
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfz7qOs0a"
+  - name: "BestStar 냉장고·조리대 회전 수납 트레이"
+    image: "images/products/fridge-rotating-tray.jpg"
+    kind: "주방소품"
+    point: "냉장고와 조리대에 함께 쓰는 회전 트레이"
+    price: 9000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfBww60DA"
+  - name: "냉장고 슬라이딩 수납함 선반걸이 정리 트레이 JD001"
+    image: "images/products/fridge-sliding-bin.jpg"
+    kind: "주방소품"
+    point: "선반 아래 빈 공간을 슬라이딩 수납으로 활용"
+    price: 23800
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxfEAVxpds"
 ---
 
-신혼 주방을 채우다 보면 밥솥·냉장고 같은 큰 가전 다음으로 고민되는 게 인덕션과 정수기, 그리고 매일 꺼내 쓰는 블렌더·토스터·밀폐용기예요. 작아 보여도 하나씩 사다 보면 금액이 꽤 되니, 품목별로 무엇을 먼저 봐야 하는지 정리하고 가격대별로 골라 봤어요.
+신혼 주방을 채우다 보면 밥솥·냉장고 같은 큰 가전 다음으로 고민되는 게 인덕션과 정수기, 그리고 매일 꺼내 쓰는 블렌더·토스터·밀폐용기, 컵과 조리도구예요. 작아 보여도 하나씩 사다 보면 금액이 꽤 되니, 품목별로 무엇을 먼저 봐야 하는지 정리하고 가격대별로 골라 봤어요.
 
-고르는 기준은 단순해요. 인덕션은 설치 방식(빌트인인지 탁상형인지)과 화구 수, 정수기는 배관·전원 공사가 필요한지와 냉온·얼음 여부, 블렌더·토스터는 용량과 구성, 밀폐용기는 재질과 크기 통일이 핵심이에요.
+고르는 기준은 단순해요. 인덕션은 설치 방식(빌트인인지 탁상형인지)과 화구 수, 정수기는 배관·전원 공사가 필요한지와 냉온·얼음 여부, 블렌더·토스터는 용량과 구성, 밀폐용기는 재질과 크기 통일, 컵은 재질과 용량, 조리도구는 소재와 몇 개짜리 구성인지가 핵심이에요.
 
 ## 1. 인덕션·전기레인지
 
@@ -249,6 +389,30 @@ products:
 
 소형 반찬통은 락앤락 탑클라스 380ml 6개(2만 원대)와 타파웨어 스몰세이버 4p(3만 원대)가 가성비고, 진공 보관은 원터치 진공 밀폐용기 3종(1만 원대)이에요. 대용량은 락앤락 탑클라스 2L 2개(2만 원대), 풀세트로 한 번에 바꾸려면 prepara 브루클린 17p(18만 원대)를 보세요.
 
+## 5. 컵·머그·유리잔
+
+### 고르는 기준
+
+- **재질:** 내열유리·강화유리는 뜨거운 음료와 식기세척기에 강하고, 이중(더블월) 구조는 단열이 좋아 뜨거운 잔을 잡기 편해요. 도자기 머그는 보온이 좋은 대신 깨졌을 때 파편이 큰 편이에요.
+- **용량:** 200ml 안팎은 차·에스프레소, 350~480ml는 라테나 얼음까지 넣는 아이스커피에 맞아요. 레드와인은 600ml 전후 보르도형 잔이 무난해요.
+- **개수·구성:** 두 사람이 매일 쓰면 4개 세트가 설거지·파손에 여유가 있고, 손님 초대가 잦으면 6개 구성을 보세요. 뚜껑·빨대가 붙은 잔은 씻을 부품이 늘어나는 점을 감안하세요.
+
+### 이 목록에서
+
+기본 컵을 가장 저렴하게 맞추려면 홈카페 400ml 아이스커피잔 2개(5천 원대)·로코홈 컬러 핸들 480ml 4종(9천 원대)·글라스락 이지그립 350ml 4개(1만 1천 원대)예요. 뚜껑과 빨대가 필요하면 유리 텀블러 400ml 2개(9천 원대), 뜨거운 음료를 손 데지 않고 마시려면 곰 캐릭터 이중머그 200ml 2개(9천 원대)와 산타 시즌 잔(8천 원대)을 보세요. 손님용이나 선물은 국산 레트로 머그컵 2종 세트(3만 원대)·훈민정음 유리컵 세트(3만 9천 원대)이고, 와인잔은 오션글라스 보르도 620ml 6개(3만 7천 원대)예요.
+
+## 6. 조리도구·주방소품
+
+### 고르는 기준
+
+- **소재:** 실리콘은 코팅팬을 긁지 않고 열에 강해 뒤집개·국자에 무난해요. 대신 기름때가 남기 쉬우니 삶아 소독할 수 있는지, 냄새가 배지 않는지 확인하세요.
+- **구성:** 뒤집개·국자·스푼처럼 매일 쓰는 것부터 4~7종으로 시작하면 충분해요. 스탠드업(서서 보관) 방식은 조리대에 세워 둘 수 있어 수납이 편해요.
+- **수납 소품:** 물빠짐 바구니·회전 트레이·선반걸이 수납함은 놓을 자리의 폭과 높이, 선반 두께를 먼저 재고 고르세요. 회전 트레이는 돌릴 공간까지 있어야 해요.
+
+### 이 목록에서
+
+조리도구를 최소로 시작하면 일상쏙 국자·뒤집개 세트(9천 원대)가 가장 저렴하고, 소량 조리·이유식에는 퍼기 2종(1만 6천 원대)이 맞아요. 코팅팬을 아끼며 여러 개를 한 번에 맞추려면 베르덴 스탠드업 7종(2만 7천 원대)·라쿠친 블랑 5p(4만 원대)를 보세요. 수납은 싱크대 코너 물빠짐 바구니(4천 원대), BestStar 회전 트레이(9천 원대), 피킷업 2단 회전 양념통 정리대(1만 3천 원대), 냉장고 슬라이딩 수납함 JD001(2만 3천 원대) 순으로 금액이 올라가요.
+
 ## 정리
 
 | 품목 | 예산을 아끼려면 | 조금 더 쓰면 |
@@ -257,5 +421,7 @@ products:
 | 정수기 | 바우젠 퓨리데이 · 필립스 4.8L | 교원웰스 슈퍼쿨링 · 청호나이스 OMNI plus |
 | 블렌더·토스터 | 테팔 블렌데오 1.5L · 필립스 데일리 토스터 | 발뮤다 더 토스터 · 필립스 미니 블렌더 3000 |
 | 밀폐용기 | 원터치 진공 3종 · 락앤락 탑클라스 380ml | prepara 브루클린 17p |
+| 컵·머그·유리잔 | 홈카페 400ml 2개 · 글라스락 350ml 4개 | 훈민정음 유리컵 세트 · 오션글라스 와인잔 6개 |
+| 조리도구·주방소품 | 일상쏙 국자·뒤집개 · 싱크대 코너 물빠짐 바구니 | 라쿠친 블랑 5p · 베르덴 스탠드업 7종 |
 
 > 가격은 판매처와 시점에 따라 자주 바뀌어요. 글에 적은 가격은 확인 시점 기준 참고용이에요.

@@ -205,3 +205,28 @@
 | `container-vacuum-3p.jpg` | 밀폐용기 | 원터치 진공 밀폐용기 3종 세트 |
 | `container-glass-2l-2p.jpg` | 밀폐용기 | 락앤락 탑클라스 직사각 밀폐용기 2L 2개 |
 | `container-glass-380ml-6p.jpg` | 밀폐용기 | 락앤락 탑클라스 직사각 밀폐용기 380ml 6개 |
+
+2026-12-17 추가(2): `budget-kitchen-small` 글에 컵·머그·유리잔 9개, 조리도구·주방소품 8개, 밀폐용기 3개 카드를 더하며 쓴 품목 이미지 20장을 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음, 900×900 JPEG)으로 만들었어요. 실제 판매 상품 사진이 아니에요.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `container-glass-355ml-9p.jpg` | 355ml 유리 밀폐용기 여러 개 | 락앤락 레트로마켓 스팀톡 유리용기 355ml 9P 냉동밥용기 |
+| `container-silicone-rice-pack-300ml-6p.jpg` | 실리콘 냉동밥 용기 6개 | 실리콘 냉동밥 보관용기 300ml 6팩 |
+| `container-rice-300ml-12p-white.jpg` | 흰색 냉동밥 용기 여러 개 | 국산 전자레인지 냉동밥 보관용기 300ml 12개 |
+| `mug-glass-colorful-handle-4p.jpg` | 컬러 손잡이 유리 머그 4개 | 로코홈 컬러 핸들 내열유리 머그컵 480ml 4종 세트 |
+| `glass-tumbler-2p-coin-stirrer.jpg` | 유리컵 2개와 엽전 모양 머들러 | 훈민정음 유리컵 2p + 엽전 머들러 세트 |
+| `glass-shot-cup-400ml-2p.jpg` | 400ml 유리컵 2개(아이스커피) | 홈카페 유리컵 400ml 아이스커피잔 2개 |
+| `mug-glass-clear-350ml-4p.jpg` | 투명 유리 머그 4개 | 글라스락 내열강화 이지그립 머그컵 350ml 투명 4개 |
+| `tumbler-square-lid-straw-400ml-2p.jpg` | 뚜껑·빨대 있는 사각 유리컵 2개 | 유리 텀블러 밀폐뚜껑·빨대 포함 400ml 2개 |
+| `mug-double-wall-bear-200ml-2p.jpg` | 곰 얼굴 이중 유리머그 2개 | 캐릭터 내열 이중머그컵 200ml 곰 2개 |
+| `mug-retro-2types.jpg` | 레트로 머그 2종과 받침 | 국산 레트로 머그컵 2종 세트 |
+| `mug-glass-santa-christmas.jpg` | 산타 장식 이중 유리컵 | 크리스마스 산타 이중 유리컵 내열 홈카페 머그컵 |
+| `wine-glass-bordeaux-620ml-6p.jpg` | 보르도 와인잔 6개 | 오션글라스 얼루어 보르도 레드 와인잔 620ml 6개 |
+| `utensil-silicone-5p-green.jpg` | 초록 실리콘 조리도구 5종 | 라쿠친 블랑 실리콘 조리도구 5p 세트 딥그린 |
+| `utensil-baby-spoon-spatula-2p.jpg` | 실리콘 멀티스푼·스파출라 | 퍼기 실리콘 이유식 조리도구 2종 멀티스푼·스파출라 세트 |
+| `utensil-ladle-turner-set.jpg` | 국자·뒤집개 세트 | 일상쏙 실리콘 조리도구 세트 국자·뒤집개 |
+| `utensil-standup-7p-charcoal.jpg` | 서서 보관하는 조리도구 7종 | 베르덴 스탠드업 실리콘 조리도구 7종 세트 차콜 |
+| `sink-corner-drain-basket.jpg` | 싱크대 코너 물빠짐 바구니 | 주방 싱크대 코너 물빠짐 바구니 |
+| `spice-rack-rotating-2tier.jpg` | 2단 회전 양념통 정리대 | 피킷업 주방 양념통 정리대 360도 2단 회전 트레이 |
+| `fridge-rotating-tray.jpg` | 냉장고 회전 수납 트레이 | BestStar 냉장고·조리대 회전 수납 트레이 |
+| `fridge-sliding-bin.jpg` | 선반걸이 슬라이딩 수납함 | 냉장고 슬라이딩 수납함 선반걸이 정리 트레이 JD001 |
