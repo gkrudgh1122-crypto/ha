@@ -94,6 +94,8 @@ img { max-width: 100%; display: block; }
 .item .info { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; }
 .item .kind { font-size: 12px; font-weight: 700; }
 .item strong { font-size: 17px; }
+.item .stay-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.item .rating { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid var(--trip-tint); border-radius: 999px; background: var(--trip-tint); color: var(--trip); font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .item .point { font-size: 14px; color: var(--muted); }
 .item .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 

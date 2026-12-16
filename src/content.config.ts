@@ -31,6 +31,8 @@ const posts = defineCollection({
         z.object({
           name: z.string(),
           area: z.string().optional(),
+          // 성급·평점 배지. 예: "5성급 · 구글 4.8"
+          rating: z.string().optional(),
           point: z.string().optional(),
           image: z.string().optional(),
           agoda: z.string().default(''),

@@ -95,7 +95,10 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
                   ))}
                   <div class="info">
                     {s.area && <span class="kind" style="color:var(--trip)">{s.area}</span>}
-                    <strong>{s.name}</strong>
+                    <div class="stay-head">
+                      <strong>{s.name}</strong>
+                      {s.rating && <span class="rating" title="성급은 아고다, 평점은 구글 지도 기준">{s.rating}</span>}
+                    </div>
                     {s.point && <span class="point">{s.point}</span>}
                   </div>
                   <div class="actions">
@@ -106,6 +109,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
               );
             })}
           </div>
+          <p style="font-size:13px;color:var(--faint)">성급은 아고다, 평점은 구글 지도 기준이에요(2026년 12월 확인).</p>
         </section>
       )}
       {d.category === 'honeymoon' && <FlightBanner />}
