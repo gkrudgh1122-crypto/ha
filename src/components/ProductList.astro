@@ -1,0 +1,33 @@
+---
+import AffLink from './AffLink.astro';
+import ProductPrice from './ProductPrice.astro';
+import { productSlug } from '../data/productDetails';
+import { url } from '../data/site';
+
+interface Item { postId: string; i: number; p: any }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<ul class="plist">
+  {items.map(({ postId, i, p }) => {
+    const detail = url(`products/${productSlug(postId, i)}/`);
+    return (
+      <li class="pcard">
+        <a class="pcard-img" href={detail} aria-label={`${p.name} 상세 보기`}>
+          {p.image ? <img src={url(p.image)} alt={p.name} loading="lazy" /> : <span>{p.kind}</span>}
+        </a>
+        <div class="pcard-body">
+          {p.kind && <span class="pcard-kind">{p.kind}</span>}
+          <a class="pcard-name" href={detail}>{p.name}</a>
+          {p.point && <p class="pcard-point">{p.point}</p>}
+          <ProductPrice name={p.name} price={p.price} priceAt={p.priceAt} coupang={p.coupang} />
+          <div class="pcard-actions">
+            <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
+            {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
+            <a class="pcard-more" href={detail}>상세 설명 →</a>
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductList from '../../components/ProductList.astro';
+import { homeItems } from '../../data/homeItems';
+import { homeProductsByItem } from '../../data/homeProducts';
+import { url } from '../../data/site';
+
+export async function getStaticPaths() {
+  const list = await homeProductsByItem();
+  return list.map(({ item, products }) => ({ params: { item: item.id }, props: { item, products } }));
+}
+const { item, products } = Astro.props;
+---
+<Base title={`${item.label} - 혼수 가전·가구`} description={`가성비 혼수 ${item.label} 추천: ${item.desc}`} image={item.image} current="home">
+  <div class="wrap">
+    <section class="section">
+      <p class="crumb"><a href={url()}>홈</a> › <a href={url('home/')}>혼수 가전·가구</a> › {item.label}</p>
+      <h1 style="margin:4px 0 6px;font-size:30px">{item.label}</h1>
+      <p style="color:var(--muted);margin:0 0 16px">{item.desc}</p>
+      <nav class="tabs" aria-label="품목">
+        {homeItems.map((h) => (
+          <a class="tab" href={url(`home/${h.id}/`)} aria-current={h.id === item.id ? 'page' : undefined}>{h.label}</a>
+        ))}
+      </nav>
+      {products.length > 0 ? (
+        <>
+          <p class="notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <ProductList items={products} />
+          <p class="shot-note">사진은 품목 분위기를 보여주는 예시 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
+          <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
+        </>
+      ) : (
+        <p class="empty">가성비 {item.label} 추천 제품을 준비하고 있어요.</p>
+      )}
+      <p style="margin-top:28px"><a href={url('home/')}>← 혼수 가전·가구 전체 품목</a></p>
+    </section>
+  </div>
+</Base>

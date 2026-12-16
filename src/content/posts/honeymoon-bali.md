@@ -7,6 +7,7 @@ region: "동남아"
 places: "우붓 · 누사두아 · 울루와뚜"
 flight: "직항 약 7시간"
 date: 2026-12-15
+image: images/catalog/bali-mulia.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "파드마 리조트 우붓"

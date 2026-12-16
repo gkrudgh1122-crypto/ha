@@ -18,7 +18,7 @@ const rest = posts.filter((p) => !p.data.region);
     <h2>{g.r}</h2>
     <div class="hc-grid">
       {g.items.map((p) => {
-        const img = p.data.stays.find((s) => s.image)?.image;
+        const img = p.data.image ?? p.data.stays.find((s) => s.image)?.image;
         return (
           <a class="hc-card" href={url(`posts/${p.id}/`)}>
             <div class="hc-img">{img ? <img src={url(img)} alt="" loading="lazy" /> : <span>{p.data.country}</span>}</div>

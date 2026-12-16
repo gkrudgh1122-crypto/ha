@@ -6,8 +6,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import FlightBanner from '../../components/FlightBanner.astro';
 import { categories, weddingSubs, url } from '../../data/site';
 import { publishedPosts } from '../../data/posts';
-import ProductPrice from '../../components/ProductPrice.astro';
-import { productSlug } from '../../data/productDetails';
+import ProductList from '../../components/ProductList.astro';
 
 export async function getStaticPaths() {
   const posts = await publishedPosts();
@@ -38,29 +37,7 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
       {d.products.length > 0 && (
         <section>
           <h2 style="font-size:22px;margin:40px 0 0">이 글에서 소개한 제품</h2>
-          <ul class="plist">
-            {d.products.map((p, i) => {
-              const detail = url(`products/${productSlug(post.id, i)}/`);
-              return (
-                <li class="pcard">
-                  <a class="pcard-img" href={detail} aria-label={`${p.name} 상세 보기`}>
-                    {p.image ? <img src={url(p.image)} alt={p.name} loading="lazy" /> : <span>{p.kind}</span>}
-                  </a>
-                  <div class="pcard-body">
-                    {p.kind && <span class="pcard-kind">{p.kind}</span>}
-                    <a class="pcard-name" href={detail}>{p.name}</a>
-                    {p.point && <p class="pcard-point">{p.point}</p>}
-                    <ProductPrice name={p.name} price={p.price} priceAt={p.priceAt} coupang={p.coupang} />
-                    <div class="pcard-actions">
-                      <AffLink href={p.coupang} label="쿠팡에서 가격 보기" variant="btn-home" />
-                      {p.ohou && <AffLink href={p.ohou} label="오늘의집" variant="btn-home-line" />}
-                      <a class="pcard-more" href={detail}>상세 설명 →</a>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+          <ProductList items={d.products.map((p, i) => ({ postId: post.id, i, p }))} />
           <p class="shot-note">사진은 품목 분위기를 보여주는 예시 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
           <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
         </section>

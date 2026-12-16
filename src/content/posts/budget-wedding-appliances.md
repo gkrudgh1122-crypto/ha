@@ -3,7 +3,7 @@ title: "신혼집 가성비 혼수 가전·가구 추천: 세탁·건조, 냉장
 description: "신혼부부가 가장 먼저 장만하는 네 가지 품목을 가성비 기준으로 정리했어요."
 category: home
 date: 2026-12-15
-image: images/card3.jpg
+image: images/catalog/washer-combo.jpg
 # coupang 에 쿠팡 파트너스 링크를 넣으면 버튼이 켜져요. (오늘의집 링크는 ohou)
 products:
   - name: "LG 트롬 워시콤보 FC2521UX6CX"
