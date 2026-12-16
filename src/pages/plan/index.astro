@@ -59,7 +59,9 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
     document.querySelectorAll<HTMLElement>('[data-plan-panel]').forEach((p) => (p.hidden = p.dataset.planPanel !== id));
   };
   tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.planTab!); history.replaceState(null, '', `#${t.dataset.planTab}`); }));
-  if (location.hash === '#home') show('home');
+  const fromHash = () => show(location.hash === '#home' ? 'home' : 'wedding');
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
   paint();
 </script>
 
