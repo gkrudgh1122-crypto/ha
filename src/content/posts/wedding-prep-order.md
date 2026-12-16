@@ -3,7 +3,7 @@ title: "결혼 준비 순서 총정리: 상견례부터 신혼여행까지 한�
 description: "무엇부터 해야 할지 막막할 때, 결혼 준비를 순서대로 정리했어요."
 category: wedding
 date: 2026-12-15
-image: images/card1.jpg
+image: images/posts/wedding-prep-order.jpg
 ---
 
 결혼 준비는 할 일이 많지만, 순서를 알면 훨씬 수월해져요. 큰 결정부터 먼저 하고, 작은 일은 그 뒤에 맞추는 게 기본이에요. 이 글에서는 결혼 준비를 단계별로 정리하고, 단계마다 자세한 글로 이어지게 했어요.

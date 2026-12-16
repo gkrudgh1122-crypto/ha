@@ -4,7 +4,7 @@ description: "드립백 커피, 수건, 꿀스틱처럼 실패 없는 답례품�
 category: wedding
 sub: gift
 date: 2026-12-15
-image: images/card3.jpg
+image: images/posts/wedding-gift-guide.jpg
 products:
   - name: "드립백 커피 답례품 세트"
     image: "images/catalog/gift-drip-coffee.jpg"

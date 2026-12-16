@@ -1,0 +1,46 @@
+# 업체·가이드 글 사진 출처 (public/images/vendors, public/images/posts)
+
+모두 [Pexels License](https://www.pexels.com/license/) 사진이에요(상업적 이용·수정 가능, 출처 표기 의무 없음). 업체 실제 사진이 아니라 분위기 예시이고, 카드에 "분위기 예시 · 실제 업체 사진 아님"이 자동 표시돼요.
+
+| 파일 | 원본 |
+|---|---|
+| `vendors/sdm-studio-1.jpg` | https://www.pexels.com/photo/20029578/ |
+| `vendors/sdm-studio-2.jpg` | https://www.pexels.com/photo/15308578/ |
+| `vendors/sdm-studio-3.jpg` | https://www.pexels.com/photo/35234597/ |
+| `vendors/sdm-studio-4.jpg` | https://www.pexels.com/photo/35234469/ |
+| `vendors/sdm-studio-5.jpg` | https://www.pexels.com/photo/3650423/ |
+| `vendors/sdm-studio-6.jpg` | https://www.pexels.com/photo/4942876/ |
+| `vendors/sdm-studio-7.jpg` | https://www.pexels.com/photo/17057198/ |
+| `vendors/sdm-studio-8.jpg` | https://www.pexels.com/photo/41269330/ |
+| `vendors/sdm-studio-9.jpg` | https://www.pexels.com/photo/41160270/ |
+| `vendors/sdm-dress-1.jpg` | https://www.pexels.com/photo/20370001/ |
+| `vendors/sdm-dress-2.jpg` | https://www.pexels.com/photo/8459398/ |
+| `vendors/sdm-dress-3.jpg` | https://www.pexels.com/photo/5618793/ |
+| `vendors/sdm-dress-4.jpg` | https://www.pexels.com/photo/19815532/ |
+| `vendors/sdm-dress-5.jpg` | https://www.pexels.com/photo/18776780/ |
+| `vendors/sdm-dress-6.jpg` | https://www.pexels.com/photo/35538626/ |
+| `vendors/sdm-dress-7.jpg` | https://www.pexels.com/photo/8459313/ |
+| `vendors/sdm-makeup-1.jpg` | https://www.pexels.com/photo/35538642/ |
+| `vendors/sdm-makeup-2.jpg` | https://www.pexels.com/photo/29624010/ |
+| `vendors/sdm-makeup-3.jpg` | https://www.pexels.com/photo/11742218/ |
+| `vendors/sdm-makeup-4.jpg` | https://www.pexels.com/photo/34025162/ |
+| `vendors/sdm-makeup-5.jpg` | https://www.pexels.com/photo/32427369/ |
+| `vendors/sdm-makeup-6.jpg` | https://www.pexels.com/photo/35536272/ |
+| `vendors/sdm-makeup-7.jpg` | https://www.pexels.com/photo/40550740/ |
+| `vendors/sdm-makeup-8.jpg` | https://www.pexels.com/photo/16799888/ |
+| `vendors/sdm-snap-1.jpg` | https://www.pexels.com/photo/15865475/ |
+| `vendors/sdm-snap-2.jpg` | https://www.pexels.com/photo/38270634/ |
+| `vendors/sdm-snap-3.jpg` | https://www.pexels.com/photo/33072063/ |
+| `vendors/sdm-snap-4.jpg` | https://www.pexels.com/photo/35495418/ |
+| `vendors/sdm-snap-5.jpg` | https://www.pexels.com/photo/31254023/ |
+| `vendors/sdm-snap-6.jpg` | https://www.pexels.com/photo/35546897/ |
+| `vendors/sdm-snap-7.jpg` | https://www.pexels.com/photo/6490276/ |
+| `vendors/sdm-snap-8.jpg` | https://www.pexels.com/photo/31953110/ |
+| `vendors/sdm-snap-9.jpg` | https://www.pexels.com/photo/33425292/ |
+| `posts/wedding-prep-order.jpg` | https://www.pexels.com/photo/811572/ |
+| `posts/wedding-cost-2026.jpg` | https://www.pexels.com/photo/5466785/ |
+| `posts/wedding-hall-guide.jpg` | https://www.pexels.com/photo/17206163/ |
+| `posts/sdm-guide.jpg` | https://www.pexels.com/photo/36179370/ |
+| `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/31743249/ |
+| `posts/wedding-gift-guide.jpg` | https://www.pexels.com/photo/38542630/ |
+| `posts/seoul-public-wedding.jpg` | https://www.pexels.com/photo/33815176/ |
