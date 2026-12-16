@@ -10,36 +10,50 @@ products:
     image: "images/catalog/bed-frame-low.jpg"
     kind: "침대 프레임"
     point: "높이가 낮아 방이 넓어 보이고, 원목이라 오래 써요"
+    price: 214900
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq0xbWbMy"
   - name: "3인용 패브릭 소파 (생활방수 원단)"
     image: "images/catalog/sofa-fabric.jpg"
     kind: "소파"
     point: "가죽보다 저렴하고, 생활방수 원단이면 관리가 쉬워요"
+    price: 199000
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq1QwCo68"
   - name: "4인용 세라믹 식탁 세트 (1200~1400)"
     image: "images/catalog/dining-table-ceramic.jpg"
     kind: "식탁"
     point: "세라믹 상판은 뜨거운 냄비·얼룩에 강해요"
+    price: 247000
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq3AYcDyS"
   - name: "슬라이딩 도어 수납장·옷장"
     image: "images/catalog/wardrobe-sliding.jpg"
     kind: "수납"
     point: "여닫이보다 공간을 덜 차지해 작은 방에 좋아요"
+    price: 269000
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq4NOCZZA"
   - name: "철제 드레스룸 시스템 행거"
     image: "images/catalog/clothes-rack.jpg"
     kind: "드레스룸"
     point: "붙박이장 대신 저렴하게 드레스룸을 만들 수 있어요"
+    price: 46050
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq5Uv9Vsa"
   - name: "거실 TV 거실장 (1800 내외)"
     image: "images/catalog/tv-stand.jpg"
     kind: "거실장"
     point: "TV 크기보다 20cm 이상 넓은 것을 고르세요"
+    price: 306180
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq6MjXCtU"
   - name: "원목 협탁·사이드테이블 (2개 세트)"
     image: "images/catalog/nightstand.jpg"
     kind: "협탁"
     point: "침대 양쪽에 두면 수납과 조명 자리를 한 번에 해결"
+    price: 17840
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvrfSlcFNY"
 ---
 

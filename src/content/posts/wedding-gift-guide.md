@@ -10,26 +10,36 @@ products:
     image: "images/catalog/gift-drip-coffee.jpg"
     kind: "답례품"
     point: "가볍고 오래 보관 가능, 실패 확률이 낮은 선택"
+    price: 16900
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvq88jfUn6"
   - name: "호텔 수건 답례품 세트"
     image: "images/catalog/gift-towels.jpg"
     kind: "답례품"
     point: "누구나 쓰는 실용 소모품"
+    price: 12200
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvrakjECJ2"
   - name: "꿀스틱 답례품 세트"
     image: "images/catalog/gift-honey.jpg"
     kind: "답례품"
     point: "호불호 적은 간식형 답례품"
+    price: 29800
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvrbIVRGAC"
   - name: "천일염·참깨 선물 세트"
     image: "images/catalog/gift-salt-sesame.jpg"
     kind: "답례품"
     point: "부모님 지인, 어르신 하객께"
+    price: 6800
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvrcVizdDw"
   - name: "핸드워시 선물 세트"
     image: "images/catalog/gift-handwash.jpg"
     kind: "답례품"
     point: "2030 친구·지인 하객께"
+    price: 53570
+    priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jvreAtIco0"
 ---
 
