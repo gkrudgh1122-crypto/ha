@@ -48,9 +48,10 @@ products:
     price: 209000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jw3NIZjuGi"
-  - name: "마이디어 3in1 저소음 광파오븐 베이지 25L MMOP03F3A-ACSBCR"
+  - name: "마이디어 3 in 1 멀티쿠커 광파오븐 화이트 23L MTO2300WH"
     kind: "오븐"
-    point: "25L 광파오븐, 3in1 멀티쿠커"
+    point: "23L 광파오븐, 3in1 멀티쿠커, 고객직접설치"
+
     price: 163930
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jw3OQTMwtU"
@@ -114,7 +115,7 @@ products:
     price: 165000
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jw3ZR2PnpY"
-  - name: "달팽이리빙 퀴진드마망 순수 4인 커트러리 그레이 숟가락 4p+젓가락 4p"
+  - name: "달팽이리빙 퀴진드마망 순수 4인 커트러리 실버 숟가락 4p+젓가락 4p"
     kind: "수저세트"
     point: "숟가락 4p+젓가락 4p, 로켓배송"
     price: 12840
@@ -138,13 +139,14 @@ products:
     price: 137600
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jw34nz2jzo"
-  - name: "테팔 인덕션 세이버리 냄비 2종세트 편수16+양수20"
+  - name: "테팔 인덕션 세이버리 냄비 2종세트 편수16+양수24"
     kind: "냄비"
-    point: "인덕션용 편수 16cm+양수 20cm 2종"
+    point: "인덕션용 편수 16cm+양수 24cm 2종"
+
     price: 66560
     priceAt: 2026-12-16
     coupang: "https://link.coupang.com/a/jw35FlDIpU"
-  - name: "해피콜 인덕션 다이아몬드 포셀 IH 프라이팬 28cm"
+  - name: "해피콜 인덕션 솔라리스 다이아몬드 프라이팬 28cm"
     kind: "프라이팬"
     point: "인덕션 IH 28cm, 로켓배송"
     price: 25940
