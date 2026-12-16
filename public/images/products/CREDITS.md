@@ -173,3 +173,35 @@
 | `curtain-blackout-2panel.jpg` | 커튼 | 코멧 홈 단열 아일렛 암막 커튼 2개입 |
 | `curtain-blackout-pin.jpg` | 커튼 | 사라하우스 99.99% 빛차단 암막커튼 (핀형/레일형) |
 | `curtain-blackout-twirl.jpg` | 커튼 | 지나송 트윌 형상기억 아일렛형 암막커튼 2p + 볼로프 2p 세트 |
+
+2026-12-17 추가(5): `budget-kitchen-small` 글의 주방 소형가전·용기 카드 27개와 글 대표 사진 1장을 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음)으로 만들었어요. 900×900 정사각으로 저장했고(정사각이 아닌 원본은 잘라내지 않고 가장자리 배경을 늘여 채웠어요), 실제 판매 상품 사진이 아니라 품목만 보여 주는 예시 이미지예요. 글 대표 사진 `images/posts/budget-kitchen-small.jpg`(주방 소형가전·용기 모음, 1200×800)도 같은 방식으로 만들었습니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `induction-3burner-black.jpg` | 인덕션 | 쿠첸 IH BLACK 3400 대화구 인덕션 3구 블랙 CIR-PB330TOB2 방문설치 |
+| `induction-3burner-aurora-pink.jpg` | 인덕션 | 쿠쿠 화이트 인디케이터 인덕션 레인지 오로라핑크 3구 CIR-E348FAP 방문설치 |
+| `electric-range-hybrid-3.jpg` | 전기레인지 | 웰치 인덕션 빌트인 하이라이트 3구 전기레인지 KR-307TC |
+| `induction-2burner-freezone.jpg` | 인덕션 | 쿠쿠 프리존 인덕션 레인지 2구 CIR-G301FHS |
+| `induction-1burner-slim.jpg` | 인덕션 | 쿠첸 슬림 인덕션 1구 CEO-F160 |
+| `induction-3burner-hanssem.jpg` | 인덕션 | 한샘 MSYS 3구 인덕션 전기레인지 |
+| `induction-1burner-portable.jpg` | 전기레인지 | 쿠킨 터보3 인덕션 전기레인지 1구 KEP-IH5000SKCP |
+| `induction-3burner-builtin-black.jpg` | 인덕션 | 린나이 전기레인지 인덕션 3구 블랙 IHSG36BM 방문설치 |
+| `induction-3burner-beige.jpg` | 인덕션 | 나비엔매직 전기레인지 인덕션 3구 베이지 ERI-5053AF |
+| `induction-1burner-white.jpg` | 인덕션 | 린나이 인덕션 레인지 1구 IA12PS |
+| `water-purifier-countertop-white.jpg` | 정수기 | 퓨어발란스 무전원 직수 정수기 카운터탑 9단계 필터링 |
+| `water-purifier-4-8l.jpg` | 정수기 | 필립스 물 필터 직수 Pro Max 간이 가정용 정수기 4.8L |
+| `water-purifier-undersink.jpg` | 정수기 | 퓨리얼 언더싱크 정수기 방문설치 |
+| `water-purifier-faucet.jpg` | 정수기 | 바우젠 정수기 퓨리데이 BW9 |
+| `water-purifier-cool-white.jpg` | 정수기 | 교원웰스 슈퍼쿨링 직수 냉정수기 WQ652NWR + 36개월 관리서비스 방문설치 |
+| `water-purifier-ice-beige.jpg` | 정수기 | 청호나이스 OMNI plus 얼음 냉온정수기 WI-53C9600M 방문설치 |
+| `blender-1-5l-clear.jpg` | 블렌더 | 테팔 블렌데오 플러스 블렌더 1.5L |
+| `blender-mini-white-silver.jpg` | 블렌더 | 필립스 미니 블렌더 3000 시리즈 화이트+실버 |
+| `chopper-hand-blender.jpg` | 믹서기 | 닌자 프로페셔널 초퍼 핸드블렌더 NJ1001KR |
+| `toaster-oven-black.jpg` | 토스터 | 발뮤다 더 토스터 K11B-BK |
+| `toaster-wide-white.jpg` | 토스터 | 필립스 와이드 토스터기 데일리 컬렉션 화이트 |
+| `toaster-2slot-black.jpg` | 토스터 | 필립스 토스터기 비바 컬렉션 HD2651/80 티타늄 블랙 |
+| `container-tritan-17p-beige.jpg` | 밀폐용기 | prepara 브루클린 트라이탄 밀폐용기 베이지 17p 세트 |
+| `container-small-4p-pastel.jpg` | 밀폐용기 | 타파웨어 스몰세이버 4p A세트 |
+| `container-vacuum-3p.jpg` | 밀폐용기 | 원터치 진공 밀폐용기 3종 세트 |
+| `container-glass-2l-2p.jpg` | 밀폐용기 | 락앤락 탑클라스 직사각 밀폐용기 2L 2개 |
+| `container-glass-380ml-6p.jpg` | 밀폐용기 | 락앤락 탑클라스 직사각 밀폐용기 380ml 6개 |
