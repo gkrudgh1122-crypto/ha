@@ -72,7 +72,8 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
               );
             })}
           </div>
-          <p style="font-size:13px;color:var(--faint)">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
+          <p class="shot-note">사진은 품목 분위기를 보여주는 예시 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
+          <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
         </section>
       )}
 
@@ -109,7 +110,8 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
               );
             })}
           </div>
-          <p style="font-size:13px;color:var(--faint)">성급은 아고다, 평점은 구글 지도 기준이에요(2026년 12월 확인).</p>
+          <p class="shot-note">숙소 사진은 지역과 객실 분위기를 보여주는 예시 이미지예요. 실제 객실·시설 사진은 예약 페이지에서 확인하세요.</p>
+          <p class="shot-note">성급은 아고다, 평점은 구글 지도 기준이에요(2026년 12월 확인).</p>
         </section>
       )}
       {d.category === 'honeymoon' && <FlightBanner />}
