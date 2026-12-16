@@ -7,7 +7,7 @@ import Directory from './Directory.astro';
 import { hallGroups, sdmGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
 import CostBox from './CostBox.astro';
 import HoneymoonCountries from './HoneymoonCountries.astro';
-import HomeItems from './HomeItems.astro';
+import HomeShop from './HomeShop.astro';
 import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
@@ -26,14 +26,14 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
 ---
 <Base title={title} description={`${c.label}: ${c.desc}`} current={category}>
   <div class="wrap">
-    <section class="section">
-      <div class="section-head">
+    <section class={category === 'home' ? 'section shop-section' : 'section'}>
+      {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
           <h1 style="margin:4px 0 0;font-size:32px">{sub ? weddingSubs[sub] : c.label}</h1>
           <p>{c.desc}</p>
         </div>
-      </div>
+      </div>}
       {category === 'wedding' && (
         <nav class="tabs" aria-label="결혼 세부 카테고리">
           <a class="tab" href={url('wedding/')} aria-current={!sub ? 'page' : undefined}>전체</a>
@@ -64,8 +64,8 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
       )}
       {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} />}
       {dir && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
-      {category === 'home' && <HomeItems />}
-      {category === 'home' && posts.length > 0 && <h2 style="margin:24px 0 16px;font-size:22px">혼수 가이드</h2>}
+      {category === 'home' && <HomeShop />}
+      {category === 'home' && posts.length > 0 && <h2 style="margin:40px 0 16px;font-size:22px">혼수 가이드</h2>}
       {category === 'honeymoon' ? (
         <HoneymoonCountries posts={posts} />
       ) : posts.length ? (

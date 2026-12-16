@@ -56,6 +56,7 @@ img { max-width: 100%; display: block; }
 
 /* sections */
 .section { padding-top: 64px; }
+.shop-section { padding-top: 20px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .section-head h2 { margin: 4px 0 0; font-size: 30px; font-weight: 900; letter-spacing: -0.5px; }
 .section-head p { margin: 4px 0 0; color: var(--muted); }

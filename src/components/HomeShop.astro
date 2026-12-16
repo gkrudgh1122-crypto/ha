@@ -1,0 +1,42 @@
+---
+import ProductList from './ProductList.astro';
+import { homeItems } from '../data/homeItems';
+import { homeProductsByItem } from '../data/homeProducts';
+import { url } from '../data/site';
+
+// 혼수 가전·가구: 설명 없이 품목 탭과 상품 목록을 바로 보여줘요
+interface Props { itemId?: string }
+const { itemId } = Astro.props;
+const list = await homeProductsByItem();
+const seen = new Set<string>();
+const products = (itemId ? list.filter((x) => x.item.id === itemId) : list)
+  .flatMap((x) => x.products)
+  .filter(({ postId, i }) => { const k = `${postId}-${i}`; if (seen.has(k)) return false; seen.add(k); return true; });
+const label = itemId ? homeItems.find((h) => h.id === itemId)?.label : undefined;
+---
+<h1 class="sr-only">{label ? `혼수 ${label}` : '혼수 가전·가구'}</h1>
+<nav class="tabs shop-tabs" aria-label="품목">
+  <a class="tab" href={url('home/')} aria-current={!itemId ? 'page' : undefined}>전체</a>
+  {homeItems.map((h) => (
+    <a class="tab" href={url(`home/${h.id}/`)} aria-current={h.id === itemId ? 'page' : undefined}>{h.label}</a>
+  ))}
+</nav>
+{products.length > 0 ? (
+  <>
+    <p class="notice shop-notice">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <ProductList items={products} />
+    <p class="shot-note">사진은 품목을 보여주는 예시 이미지예요. 가전·가구 사진은 AI로 만든 이미지예요. 실제 상품 이미지와 구성은 판매처 페이지에서 확인하세요.</p>
+    <p class="shot-note">가격과 할인은 시점에 따라 달라질 수 있어요.</p>
+  </>
+) : (
+  <p class="empty">가성비 {label} 추천 제품을 준비하고 있어요.</p>
+)}
+
+<style>
+  .shop-tabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; scrollbar-width: none; }
+  .shop-tabs::-webkit-scrollbar { display: none; }
+  .shop-tabs .tab { flex: none; height: 40px; padding: 0 16px; }
+  .shop-tabs .tab[aria-current='page'] { background: var(--home, #c77b3a); border-color: var(--home, #c77b3a); }
+  .shop-notice { margin: 0 0 14px; }
+
+</style>
