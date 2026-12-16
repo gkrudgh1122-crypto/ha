@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "아틀란티스 더 팜"
+    image: "images/catalog/dubai-atlantis.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "팜 주메이라"
     point: "워터파크와 수족관이 있는 대형 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/atlantis-the-palm-dubai/hotel/dubai-ae.html?cid=1952352"
     tripcom: ""
   - name: "부르즈 알 아랍 주메이라"
+    image: "images/catalog/dubai-burjalarab.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "주메이라"
     point: "돛 모양으로 유명한 호텔"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/jumeirah-burj-al-arab/hotel/dubai-ae.html?cid=1952352"
     tripcom: ""
 ---
 

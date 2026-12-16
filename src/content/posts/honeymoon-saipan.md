@@ -10,11 +10,15 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "켄싱턴 호텔 사이판"
+    image: "images/catalog/saipan-kensington.jpg"
+    rating: "5성급 · 구글 4.5"
     area: "사이판 북부"
     point: "올인클루시브 요금을 고를 수 있는 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/kensington-hotel-saipan/hotel/saipan-mp.html?cid=1952352"
     tripcom: ""
   - name: "크라운 플라자 리조트 사이판"
+    image: "images/catalog/saipan-crowne.jpg"
+    rating: "구글 4.2"
     area: "가라판"
     point: "가라판 시내 가까운 해변 리조트"
     agoda: ""

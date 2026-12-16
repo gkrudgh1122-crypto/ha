@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "카티키에스 산토리니"
+    image: "images/catalog/santorini-katikies.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "오이아"
     point: "절벽 위 동굴형 객실과 칼데라 전망"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/katikies-hotel/hotel/santorini-gr.html?cid=1952352"
     tripcom: ""
   - name: "캐나베스 오이아"
+    image: "images/catalog/santorini-canaves.jpg"
+    rating: "5성급 · 구글 4.8"
     area: "오이아"
     point: "칼데라를 내려다보는 스위트 호텔"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/canaves-oia-suites/hotel/santorini-gr.html?cid=1952352"
     tripcom: ""
 ---
 

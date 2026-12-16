@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "할레쿨라니 오키나와"
+    image: "images/catalog/okinawa-halekulani.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "온나"
     point: "해변을 따라 길게 자리한 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/halekulani-okinawa/hotel/okinawa-main-island-jp.html?cid=1952352"
     tripcom: ""
   - name: "더 부세나 테라스"
+    image: "images/catalog/okinawa-busena.jpg"
+    rating: "5성급 · 구글 4.5"
     area: "나고 부세나곶"
     point: "곶 위에 자리한 해변 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/the-busena-terrace/hotel/okinawa-main-island-jp.html?cid=1952352"
     tripcom: ""
 ---
 

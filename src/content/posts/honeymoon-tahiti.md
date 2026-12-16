@@ -10,19 +10,25 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "포시즌스 리조트 보라보라"
+    image: "images/catalog/borabora-fourseasons.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "보라보라"
     point: "오테마누산이 보이는 수상 방갈로"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/four-seasons-resort-bora-bora/hotel/bora-bora-island-pf.html?cid=1952352"
     tripcom: ""
   - name: "콘래드 보라보라 누이"
+    image: "images/catalog/borabora-conrad.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "보라보라"
     point: "언덕과 라군을 함께 쓰는 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/conrad-bora-bora-nui/hotel/bora-bora-island-pf.html?cid=1952352"
     tripcom: ""
   - name: "인터컨티넨탈 보라보라 리조트 앤 탈라소 스파"
+    image: "images/catalog/borabora-intercon.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "보라보라"
     point: "해양 심층수 스파로 알려진 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/intercontinental-bora-bora-resort-and-thalasso-spa/hotel/bora-bora-island-pf.html?cid=1952352"
     tripcom: ""
 ---
 

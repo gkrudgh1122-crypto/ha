@@ -10,19 +10,25 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "인터컨티넨탈 다낭 선 페닌슐라 리조트"
+    image: "images/catalog/danang-intercon.jpg"
+    rating: "5성급 · 구글 4.9"
     area: "다낭 선짜 반도"
     point: "산 위에 계단식으로 자리한 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/intercontinental-danang-sun-peninsula-resort/hotel/da-nang-vn.html?cid=1952352"
     tripcom: ""
   - name: "푸라마 리조트 다낭"
+    image: "images/catalog/danang-furama.jpg"
+    rating: "5성급 · 구글 4.5"
     area: "다낭"
     point: "미케 해변 앞 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/furama-resort-danang/hotel/da-nang-vn.html?cid=1952352"
     tripcom: ""
   - name: "JW 메리어트 푸꾸옥 에메랄드 베이"
+    image: "images/catalog/phuquoc-jw.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "푸꾸옥"
     point: "대학 캠퍼스 콘셉트의 해변 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/jw-marriott-phu-quoc-emerald-bay-resort-and-spa/hotel/phu-quoc-island-vn.html?cid=1952352"
     tripcom: ""
 ---
 

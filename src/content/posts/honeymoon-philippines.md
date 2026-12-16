@@ -10,19 +10,25 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "샹그릴라 막탄 리조트 앤 스파"
+    image: "images/catalog/cebu-shangrila.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "세부 막탄"
     point: "전용 해변과 해양 보호구역 앞 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/shangri-la-mactan-cebu/hotel/cebu-ph.html?cid=1952352"
     tripcom: ""
   - name: "크림슨 리조트 앤 스파 막탄"
+    image: "images/catalog/cebu-crimson.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "세부 막탄"
     point: "풀빌라가 있는 해변 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/crimson-resort-and-spa/hotel/cebu-ph.html?cid=1952352"
     tripcom: ""
   - name: "샹그릴라 보라카이"
+    image: "images/catalog/boracay-shangrila.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "보라카이"
     point: "섬 북쪽의 조용한 해변 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/shangri-la-s-boracay-resort-and-spa-philippines/hotel/boracay-island-ph.html?cid=1952352"
     tripcom: ""
 ---
 

@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "원앤온리 르 생 제랑"
+    image: "images/catalog/mauritius-oneonly.jpg"
+    rating: "5성급 · 구글 4.7"
     area: "동부 해안"
     point: "반도 끝에 자리한 해변 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/one-only-le-saint-geran/hotel/mauritius-island-mu.html?cid=1952352"
     tripcom: ""
   - name: "샹그릴라 르 투수록"
+    image: "images/catalog/mauritius-shangrila.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "동부 해안"
     point: "섬 앞바다와 개인 섬 일 오 세르프"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/shangri-las-le-touessrok-resort-and-spa/hotel/mauritius-island-mu.html?cid=1952352"
     tripcom: ""
 ---
 

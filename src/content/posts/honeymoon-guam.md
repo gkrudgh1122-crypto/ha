@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "두짓타니 괌 리조트"
+    image: "images/catalog/guam-dusit.jpg"
+    rating: "5성급 · 구글 4.5"
     area: "투몬"
     point: "투몬 비치 앞 대형 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/dusit-thani-guam-resort/hotel/guam-gu.html?cid=1952352"
     tripcom: ""
   - name: "더 츠바키 타워"
+    image: "images/catalog/guam-tsubaki.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "투몬"
     point: "전 객실 오션뷰 고층 호텔"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/the-tsubaki-tower/hotel/guam-gu.html?cid=1952352"
     tripcom: ""
 ---
 

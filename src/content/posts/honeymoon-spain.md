@@ -10,14 +10,18 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "호텔 아츠 바르셀로나"
+    image: "images/catalog/barcelona-arts.jpg"
+    rating: "5성급 · 구글 4.5"
     area: "바르셀로나"
     point: "바다 앞 고층 호텔"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/hotel-arts-barcelona/hotel/barcelona-es.html?cid=1952352"
     tripcom: ""
   - name: "호텔 알폰소 13세"
+    image: "images/catalog/seville-alfonso.jpg"
+    rating: "5성급 · 구글 4.6"
     area: "세비야"
     point: "세비야 구시가지의 클래식 호텔"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/hotel-alfonso-xiii/hotel/seville-es.html?cid=1952352"
     tripcom: ""
 ---
 

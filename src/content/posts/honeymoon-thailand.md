@@ -10,19 +10,25 @@ date: 2026-12-16
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "반얀트리 푸껫"
+    image: "images/catalog/phuket-banyan.jpg"
+    rating: "5성급 · 구글 4.8"
     area: "푸껫 라구나"
     point: "라구나 단지 안 풀빌라 리조트"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/banyan-tree-phuket/hotel/phuket-th.html?cid=1952352"
     tripcom: ""
   - name: "트리사라"
+    image: "images/catalog/phuket-trisara.jpg"
+    rating: "구글 4.7"
     area: "푸껫"
     point: "바다를 내려다보는 언덕 위 풀빌라"
     agoda: ""
     tripcom: ""
   - name: "포시즌스 리조트 코사무이"
+    image: "images/catalog/samui-fourseasons.jpg"
+    rating: "5성급 · 구글 4.8"
     area: "코사무이"
     point: "언덕 위 풀빌라, 조용한 분위기"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/four-seasons-resort-koh-samui-thailand/hotel/koh-samui-th.html?cid=1952352"
     tripcom: ""
 ---
 
