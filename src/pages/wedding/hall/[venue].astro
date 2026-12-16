@@ -20,6 +20,17 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       <p class="v-top">{p.type && <span>{p.type}</span>}{p.area && <span class="v-area">{p.area}</span>}</p>
       <h1>{p.name}</h1>
       {p.desc && <p class="v-desc">{p.desc}</p>}
+      {p.image && (
+        <figure class="v-photo">
+          <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} />
+          <figcaption>
+            {p.imageOfficial
+              ? `사진: ${p.imageCredit ?? p.name}`
+              : `분위기 예시 사진이에요. 실제 ${p.name} 홀 사진이 아니니 실제 모습은 식장 공식 채널이나 투어에서 확인하세요.`}
+            {!p.imageOfficial && p.imageCredit && ` (${p.imageCredit})`}
+          </figcaption>
+        </figure>
+      )}
 
       <table class="v-table">
         <tbody>
@@ -66,6 +77,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .v-area { color: var(--faint); }
   .venue h1 { margin: 6px 0 8px; }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
+  .v-photo { margin: 0 0 24px; }
+  .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
+  .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }
   .v-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .v-table th, .v-table td { border-top: 1px solid var(--line); padding: 13px 10px; text-align: left; vertical-align: top; }
   .v-table tr:last-child th, .v-table tr:last-child td { border-bottom: 1px solid var(--line); }

@@ -14,6 +14,11 @@ export interface Place {
   // 상세 정보: 공식 안내·직접 투어로 확인한 값만 적어요. 비워 두면 "상담 시 확인"으로 보여요
   facts?: Partial<Record<FactKey, string>>;
   factSource?: string;
+  // 대표 사진 (public/ 아래 경로, 예: 'images/halls/sanglok.jpg')
+  image?: string;
+  // true 면 식장 공식 사진(사용 허락 받음). 비워 두면 "분위기 예시 사진"이라고 표시해요
+  imageOfficial?: boolean;
+  imageCredit?: string;
 }
 
 // 결혼식장 상세 페이지에 보여 줄 항목 (순서대로 표시)
