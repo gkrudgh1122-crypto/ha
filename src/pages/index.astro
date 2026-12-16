@@ -4,7 +4,7 @@ import PostCard from '../components/PostCard.astro';
 import FlightBanner from '../components/FlightBanner.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Directory from '../components/Directory.astro';
-import { allHalls, hallGroups } from '../data/directory';
+import { allHalls, hallGroups, sdmGroups, suitGroups, ringGroups, hanbokGroups } from '../data/directory';
 import { categories, weddingSubs, url } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
@@ -31,6 +31,10 @@ const by = (c: string) => {
 const featuredIds = ['seoul-gangnam', 'seoul-central', 'gyeonggi-suwon', 'gyeonggi-seongnam'];
 const featuredHalls = hallGroups.filter((g) => featuredIds.includes(g.id) && g.items.length).map((g) => ({ ...g, items: g.items.slice(0, 1) }));
 const hallCount = allHalls().length;
+// 신뢰 표시: 실제 데이터 개수와 가장 최근 글 날짜로 계산해요
+const vendorCount = [sdmGroups, suitGroups, ringGroups, hanbokGroups].flat().reduce((n, g) => n + g.items.length, 0);
+const latest = posts.reduce((d, p) => (p.data.date > d ? p.data.date : d), new Date(0));
+const updated = `${latest.getFullYear()}년 ${latest.getMonth() + 1}월`;
 const icons = {
   wedding: { bg: 'var(--wedding-tint)', fg: 'var(--wedding)', d: '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 3h-3z"/>' },
   home: { bg: '#d7e3ee', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },
@@ -44,15 +48,24 @@ const sections = [
 ---
 <Base>
   <section class="hero">
-    <img src={url('images/hero.jpg')} alt="" />
+    <img src={url('images/hero-kr.jpg')} alt="" fetchpriority="high" />
     <div class="wrap">
-      <div class="hero-card">
-        <p class="eyebrow" style="color:var(--trip)">결혼 준비 가이드</p>
-        <h1>결혼 준비, 순서대로 하나씩</h1>
-        <p>결혼식장과 스드메부터 혼수 가전·가구, 신혼여행까지. 결혼 준비에 필요한 정보와 바로 살 수 있는 링크를 한곳에 모았어요.</p>
+      <div class="hero-copy">
+        <p class="script">Our Wedding Day</p>
+        <h1>두 사람의 하루를<br />가장 아름답게</h1>
+        <p>서울·경기 웨딩홀부터 스드메, 예복, 웨딩링까지.<br />비교하고 담아 보면 예상 비용이 한눈에 보여요.</p>
+        <a class="hero-cta" href={url('wedding/hall/')}>웨딩홀 찾기 <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
+  <div class="trust" aria-label="사이트 정보">
+    <ul>
+      <li><b>{hallCount}</b>곳 서울·경기 웨딩홀</li>
+      <li><b>{vendorCount}</b>곳 스드메·예복·반지·한복</li>
+      <li>가격 근거 <b style="font-size:15px">한국소비자원</b>참가격 자료</li>
+      <li><b style="font-size:15px">{updated}</b>업데이트</li>
+    </ul>
+  </div>
 
   <div class="wrap">
     <div class="cat-row">
@@ -77,7 +90,7 @@ const sections = [
         <section class="section" id={s.key}>
           <div class="section-head">
             <div>
-              <span class="eyebrow" style={`color:${icons[s.key].fg}`}>{c.en}</span>
+              <span class="eyebrow">{c.en.charAt(0) + c.en.slice(1).toLowerCase()}</span>
               <h2>{s.title}</h2>
               {s.note && <p>{s.note}</p>}
             </div>
