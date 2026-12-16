@@ -3,7 +3,7 @@ title: "칸쿤 신혼여행 코스: 올인클루시브 리조트와 함께 가�
 description: "먹고 마시는 게 모두 포함된 칸쿤 올인클루시브. 경유 일정과 인기 리조트를 정리했어요."
 category: honeymoon
 country: "멕시코 · 칸쿤"
-region: "미주"
+region: "중남미"
 places: "칸쿤 호텔존 · 플라야 델 카르멘 · 미국 도시"
 flight: "미국 경유"
 date: 2026-12-15

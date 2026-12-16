@@ -3,7 +3,7 @@ title: "사이판 신혼여행 코스: 마나가하섬과 리조트 휴양 일�
 description: "조용한 바다 휴양지 사이판. 마나가하섬과 섬 일주를 묶은 대표 코스를 정리했어요."
 category: honeymoon
 country: "미국 · 사이판"
-region: "태평양"
+region: "미국"
 places: "가라판 · 마나가하섬 · 북부 해안"
 flight: "직항 약 4시간"
 date: 2026-12-16

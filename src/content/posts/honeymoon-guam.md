@@ -3,7 +3,7 @@ title: "괌 신혼여행 코스: 투몬 비치 리조트와 쇼핑 일정"
 description: "가깝고 편한 휴양지 괌. 투몬 비치 중심의 대표 코스와 숙소를 정리했어요."
 category: honeymoon
 country: "미국 · 괌"
-region: "태평양"
+region: "미국"
 places: "투몬 · 사랑의 절벽 · 남부 해안"
 flight: "직항 약 4시간 30분"
 date: 2026-12-16

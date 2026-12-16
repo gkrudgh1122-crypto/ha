@@ -4,7 +4,8 @@ import type { CollectionEntry } from 'astro:content';
 import { url } from '../data/site';
 interface Props { posts: CollectionEntry<'posts'>[] }
 const { posts } = Astro.props;
-const regions = ['동남아', '태평양', '인도양', '유럽', '미주', '중동·오세아니아'] as const;
+// 경호님 요청: 유럽 · 호주 · 미국을 맨 위에
+const regions = ['유럽', '호주', '미국', '동남아', '태평양', '인도양', '중동', '중남미'] as const;
 const groups = regions
   .map((r) => ({ r, items: posts.filter((p) => p.data.region === r).sort((a, b) => a.data.country!.localeCompare(b.data.country!, 'ko')) }))
   .filter((g) => g.items.length);

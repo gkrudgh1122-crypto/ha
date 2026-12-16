@@ -3,7 +3,7 @@ title: "하와이 신혼여행 코스: 오아후 + 마우이 일정과 숙소 �
 description: "직항으로 편하게 가는 하와이. 오아후와 이웃섬을 묶는 대표 코스와 숙소를 정리했어요."
 category: honeymoon
 country: "미국 · 하와이"
-region: "태평양"
+region: "미국"
 places: "오아후 · 마우이"
 flight: "직항 약 8~9시간"
 date: 2026-12-15

@@ -3,7 +3,7 @@ title: "호주 신혼여행 코스: 시드니 + 골드코스트 일정"
 description: "도시와 바다를 함께 즐기는 호주 허니문. 시드니와 골드코스트를 묶는 대표 코스를 정리했어요."
 category: honeymoon
 country: "호주"
-region: "중동·오세아니아"
+region: "호주"
 places: "시드니 · 골드코스트 · 케언스"
 flight: "시드니 직항 약 10시간 30분"
 date: 2026-12-16

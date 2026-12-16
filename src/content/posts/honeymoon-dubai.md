@@ -3,7 +3,7 @@ title: "두바이 신혼여행 코스: 사막 사파리와 럭셔리 호텔 일�
 description: "화려한 도시와 사막을 함께 즐기는 두바이 허니문. 유럽·몰디브와 묶는 코스도 정리했어요."
 category: honeymoon
 country: "아랍에미리트 · 두바이"
-region: "중동·오세아니아"
+region: "중동"
 places: "두바이 · 아부다비 · 사막"
 flight: "직항 약 10시간"
 date: 2026-12-16

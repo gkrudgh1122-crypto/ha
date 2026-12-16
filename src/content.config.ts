@@ -14,7 +14,7 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     // 신혼여행 글만: 나라별 목록에 쓰는 값
     country: z.string().optional(),   // 예: 인도네시아 · 발리
-    region: z.enum(['동남아', '인도양', '태평양', '미주', '유럽', '중동·오세아니아']).optional(),
+    region: z.enum(['유럽', '호주', '미국', '동남아', '태평양', '인도양', '중동', '중남미']).optional(),
     places: z.string().optional(),    // 예: 우붓 · 누사두아 · 울루와뚜
     flight: z.string().optional(),    // 예: 직항 약 7시간
     // 가전·가구 제품 박스. coupang / ohou 에 제휴 링크를 넣으면 버튼이 켜져요.
