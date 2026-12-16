@@ -70,3 +70,46 @@
 | `kimchi-stand-4door-metal.jpg` | 어두운 메탈 4도어 스탠드형 | LG전자 오브제컬렉션 402L Z403MEEF53 |
 | `aircon-wall-6py.jpg` | 벽걸이 에어컨 실내기 | 삼성전자 무풍 6평형 AR06D1150HZT |
 | `aircon-wall-7py.jpg` | 플랩 열린 벽걸이 실내기 | 캐리어 인버터 7평형 ARC07VCA |
+
+2026-12-17 추가(3): `budget-living-appliances` 글(신규)의 생활가전 카드 34개와 `budget-large-appliances` 글에 이어 붙인 스탠드 에어컨 4개, 합계 38장을 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음)으로 만들었어요. 900×900 정사각으로 저장했고(세로로 긴 원본은 잘라내지 않고 옆 배경을 늘여 채웠어요), 실제 판매 상품 사진이 아니라 품목만 보여 주는 예시 이미지예요. 글 대표 사진 `images/posts/budget-living-appliances.jpg`(생활가전 모음, 1200×800)도 같은 방식으로 만들었습니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `robot-vac-charcoal-lowdock.jpg` | 로봇청소기 | 삼성전자 비스포크 AI 스팀 로봇청소기 (자동 급배수 스테이션) |
+| `robot-vac-black-omni.jpg` | 로봇청소기 | 에코백스 디봇 X8 프로 옴니 로봇청소기 (직배수형) |
+| `robot-vac-silver-station.jpg` | 로봇청소기 | 드리미 X50 울트라 엔핸스드 로봇청소기 |
+| `robot-vac-white-dock.jpg` | 로봇청소기 | 로보락 S9 MaxV Ultra 로봇청소기 (화이트) |
+| `cordless-vac-white-stick.jpg` | 무선청소기 | 미홀 무선청소기 M22 (화이트에디션) |
+| `cordless-vac-silver-stick.jpg` | 무선청소기 | 샤크 에보 파워 시스템 NEO+ 무선청소기 |
+| `cordless-vac-beige-stick.jpg` | 무선청소기 | LG전자 코드제로 오브제컬렉션 A9S 무선청소기 AX958AWE |
+| `cordless-vac-yellow-nickel-stick.jpg` | 무선청소기 | 다이슨 V12 디텍트 슬림 스틱청소기 (옐로우 + 니켈) |
+| `cordless-vac-navy-stick.jpg` | 무선청소기 | LG전자 코드제로 AI 오브제컬렉션 A9 무선청소기 (흡입+물걸레) |
+| `cordless-vac-matte-black-stick.jpg` | 무선청소기 | 삼성전자 비스포크 제트 AI 무선청소기 VS25C970DWG (청정스테이션 포함) |
+| `cordless-vac-burgundy-stick.jpg` | 무선청소기 | 삼성전자 비스포크 제트 AI Lite 무선청소기 (280W) |
+| `airpurifier-slim-white.jpg` | 공기청정기 | 삼성전자 블루스카이 3100 공기청정기 33.1㎡ AX033B310GBD |
+| `airpurifier-white-cylinder.jpg` | 공기청정기 | 위닉스 타워엣지 공기청정기 43㎡ AT8E430-MWK |
+| `airpurifier-small-white-fabric.jpg` | 공기청정기 | LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS183HWWA |
+| `airpurifier-tall-tower-gray.jpg` | 공기청정기 | 위닉스 타워 프라임 공기청정기 85.8㎡ APRM833-JWK |
+| `airpurifier-premium-dark-panel.jpg` | 공기청정기 | LG전자 퓨리케어 360 플러스 공기청정기 100㎡ AS305DWWA |
+| `airpurifier-large-silver.jpg` | 공기청정기 | 쿠쿠 ULTRA 12000 타워형 공기청정기 115.5㎡ AC-35U20FCG |
+| `airpurifier-white-tall-round.jpg` | 공기청정기 | LG전자 퓨리케어 360도 Hit 공기청정기 AS153HWWC |
+| `airpurifier-cube-charcoal.jpg` | 공기청정기 | 삼성전자 비스포크 큐브 Air 인피니트 라인 공기청정기 AX100DB990EDD |
+| `steam-iron-white-blue.jpg` | 스팀다리미 | 필립스 1000시리즈 스팀다리미 DST1040/30 |
+| `garment-steamer-handheld.jpg` | 스팀다리미 | 필립스 3000시리즈 핸디형 스티머 STH3020/10 |
+| `dehumidifier-light-gray-13l.jpg` | 제습기 | 신일 제습기 13L SDH-S167IM |
+| `dehumidifier-white-12l.jpg` | 제습기 | 위닉스 뽀송 제습기 12L DXTE120-MPK |
+| `dehumidifier-white-large-20l.jpg` | 제습기 | LG전자 휘센 제습기 20L DQ205PSVA |
+| `humidifier-white-evaporative.jpg` | 가습기 | 샤오미 미지아 자연 기화식 가습기 3 (CJSJSQ04ZMZ) |
+| `humidifier-steam-mist.jpg` | 가습기 | 쿠쿠 스팀 100 가열식 가습기 CH-MS301FW |
+| `humidifier-ivory-tall.jpg` | 가습기 | 조지루시 가열식 가습기 4L EE-DVH35K |
+| `humidifier-tower-white.jpg` | 가습기 | LG전자 퓨리케어 오브제컬렉션 하이드로에센셜 HY505RWLAH |
+| `humidifier-tower-beige.jpg` | 가습기 | LG전자 퓨리케어 오브제컬렉션 하이드로타워 HY705RSUA |
+| `fan-pedestal-black.jpg` | 선풍기 | 신일 가정용 스탠드 선풍기 14인치 SIF-14T178BZ |
+| `fan-smart-white-remote.jpg` | 선풍기 | 르젠 스마트 BLDC 선풍기 14인치 LZEF-DC260 |
+| `fan-silver-pedestal.jpg` | 선풍기 | 샤오미 스마트 스탠딩 BLDC 선풍기 2 BPLDS02DM |
+| `fan-slim-white-standing.jpg` | 선풍기 | 샤오미 미지아 스마트 스탠딩 선풍기 2 프로 BPLDS03DM |
+| `fan-pedestal-white.jpg` | 선풍기 | 신일 무소음 BLDC 스탠드 선풍기 14인치 SIF-T14SIN |
+| `aircon-stand-17-greige.jpg` | 에어컨 | 삼성전자 AI Q9000 스탠드 에어컨 17평형 AF60F17D11GS |
+| `aircon-stand-gallery-charcoal.jpg` | 에어컨 | 삼성전자 비스포크 AI 무풍갤러리 2in1 에어컨 17평형+6평형 AF80F17D22WN |
+| `aircon-stand-17-white.jpg` | 에어컨 | LG전자 휘센 오브제컬렉션 쿨 스탠드 에어컨 17평형 FQ17FC1EC1 (기본설치 포함) |
+| `aircon-2in1-set.jpg` | 에어컨 | LG전자 휘센 오브제컬렉션 쿨 사계절 에어컨 2in1 FW16FC1EA2 (16평형+6평형, 실외기 포함) |
