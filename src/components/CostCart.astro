@@ -25,7 +25,8 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
 <script>
   import { readCart, writeCart } from '../scripts/cartStore';
   type Est = { amount: number; per: 'person' | 'total' | 'item'; source: string; at?: string; how?: string; min?: boolean };
-  type Item = { key: string; cat: string; name: string; sub: string; group: string; seoul?: boolean; estimate?: Est };
+  type HP = { meal: number; rental: number; minGuests?: number; how?: string; source: string; at: string };
+  type Item = { key: string; cat: string; name: string; sub: string; group: string; seoul?: boolean; estimate?: Est; hallPrice?: HP };
   const data = JSON.parse(document.getElementById('cc-data')!.textContent!) as {
     cats: { id: string; label: string; page: string }[];
     catalog: Record<string, Item>;
@@ -56,7 +57,11 @@ const data = { cats: cartCats.map((c) => ({ ...c, page: url(c.page) })), catalog
       }
       let amount: number | null = null; let how = ''; let min = false;
       if (it.estimate) ({ amount, how, min } = fromEst(it.estimate));
-      else if (c.id === 'hall') {
+      else if (c.id === 'hall' && it.hallPrice) {
+        const h = it.hallPrice; const n = Math.max(guests, h.minGuests ?? 0);
+        amount = h.meal * n + h.rental;
+        how = `정가 식대 ${won(h.meal)} × ${n}명${n > guests ? ` (최소 보증 ${h.minGuests}명)` : ''} + 대관료 ${won(h.rental)}${h.how ? ` · ${h.how}` : ''} · ${h.source} (${h.at})`;
+      } else if (c.id === 'hall') {
         amount = F.mealPerPerson * guests + F.hallRental;
         how = `식대 ${won(F.mealPerPerson)} × ${guests}명 + 대관료 ${won(F.hallRental)} (서울 중간값${it.seoul ? '' : ' · 경기는 따로 공개된 통계가 없어 서울 기준'})`;
       } else if (usePackage && c.id === 'studio') { amount = F.sdmPackage; how = '스튜디오·드레스·메이크업 패키지 전국 중간값'; }

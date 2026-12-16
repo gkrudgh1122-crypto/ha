@@ -22,12 +22,13 @@ export interface CartItem {
   group: string;      // 그룹 id (최소 금액 찾을 때 써요)
   seoul?: boolean;    // 결혼식장: 서울이면 true
   estimate?: Place['estimate'];
+  hallPrice?: Place['hallPrice'];
 }
 
 const add = (out: CartItem[], cat: CartCat | ((g: Group) => CartCat), groups: Group[], extra?: (g: Group) => Partial<CartItem>) => {
   for (const g of groups) {
     const c = typeof cat === 'function' ? cat(g) : cat;
-    g.items.forEach((p, i) => out.push({ key: `${c}:${g.id}-${i + 1}`, cat: c, name: p.name, sub: g.title, group: g.id, estimate: p.estimate, ...(extra?.(g) ?? {}) }));
+    g.items.forEach((p, i) => out.push({ key: `${c}:${g.id}-${i + 1}`, cat: c, name: p.name, sub: g.title, group: g.id, estimate: p.estimate, hallPrice: p.hallPrice, ...(extra?.(g) ?? {}) }));
   }
 };
 

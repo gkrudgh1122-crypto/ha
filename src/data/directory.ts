@@ -32,6 +32,8 @@ export interface Place {
   // true 면 매장 없이 온라인으로만 파는 곳이라 네이버 지도 링크를 숨겨요
   online?: boolean;
   // 예상 비용 계산에 쓰는 업체별 금액 (공식 안내나 후기에서 확인한 값만). per: person(1인당) / total(총액) / item(1개당)
+  // 결혼식장 정가 (할인가 말고 정가). meal=1인 식대, rental=대관료(꽃장식 포함이면 how 에 적기), minGuests=최소 보증인원
+  hallPrice?: { meal: number; rental: number; minGuests?: number; how?: string; source: string; url?: string; at: string };
   estimate?: { amount: number; per: 'person' | 'total' | 'item'; source: string; at: string; how?: string; min?: boolean };
 }
 
