@@ -1,5 +1,5 @@
 ---
-title: "신혼집 대형가전 가성비 비교: TV·세탁기·건조기·냉장고·김치냉장고·에어컨 32개"
+title: "신혼집 대형가전 가성비 비교: TV·세탁기·건조기·냉장고·김치냉장고·에어컨 36개"
 description: "신혼집에 먼저 들어가는 대형가전을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -27,6 +27,27 @@ products:
     price: 1739000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw6M0YB1CC"
+  - name: "삼성전자 55인치 QLED 4K 스마트 TV KQ55QD70AFXKR"
+    image: "images/products/tv-55-qled-qd70.jpg"
+    kind: "TV"
+    point: "55인치 퀀텀닷 QLED 4K"
+    price: 579000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jw9q1YdG0a"
+  - name: "삼성전자 65인치 QLED 4K 스마트 TV KQ65QD80AFXKR"
+    image: "images/products/tv-65-qled-qd80.jpg"
+    kind: "TV"
+    point: "65인치 QLED 120Hz"
+    price: 906720
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jw9svm4a4q"
+  - name: "LG전자 65인치 QNED 4K 스마트 TV 65QNED80TKA"
+    image: "images/products/tv-65-qned-edge.jpg"
+    kind: "TV"
+    point: "65인치 QNED 4K 프리미엄"
+    price: 886770
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jw9tOBvdxA"
   - name: "LG전자 통돌이 세탁기 19kg T19MX8A (방문설치)"
     image: "images/products/washer-topload-19kg.jpg"
     kind: "세탁기"
@@ -188,6 +209,13 @@ products:
     price: 1915000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7zltq5Ho"
+  - name: "삼성전자 비스포크 김치플러스 스탠드형 313L RQ33C74A1AP"
+    image: "images/products/kimchi-stand-313l.jpg"
+    kind: "김치냉장고"
+    point: "313L 3도어 메탈쿨링"
+    price: 1397410
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jw9xHnBvcy"
   - name: "삼성전자 무풍 벽걸이 에어컨 6평형 AR06D1150HZT"
     image: "images/products/aircon-wall-6py.jpg"
     kind: "에어컨"
@@ -234,7 +262,7 @@ products:
 
 결혼식장과 스드메 계약이 끝나면 다음은 혼수예요. 그중에서도 TV·세탁기·건조기·냉장고·김치냉장고·에어컨은 금액이 크고 설치 조건이 까다로워서, 한 번에 몰아 사기보다 품목마다 기준을 정해 두는 게 좋아요.
 
-이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 32개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
+이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 36개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
 
 > 가격은 확인한 날짜(2026년 12월 17일) 기준이고, 판매처와 시점에 따라 자주 바뀌어요. 설치비와 배송 조건은 상품 페이지에서 한 번 더 확인하세요.
 
@@ -248,7 +276,7 @@ products:
 
 ### 이 목록에서
 
-보급형은 LG 65UA7500ENA가 72만 원대로 가장 부담이 적고, 색 표현과 주사율을 조금 더 가져가려면 65QNED65ABA를 볼 만해요. 55인치로 예산을 낮추고 화질을 챙기려면 55NANO80AEA가 후보예요.
+보급형은 LG 65UA7500ENA가 72만 원대로 가장 부담이 적고, 색 표현과 주사율을 조금 더 가져가려면 65QNED65ABA를 볼 만해요. 55인치로 예산을 낮추고 화질을 챙기려면 55NANO80AEA가 후보예요. QLED로 눈을 돌리면 삼성 KQ55QD70AFXKR(55인치, 57만 원대)과 KQ65QD80AFXKR(65인치, 90만 원대)가 있고, LG QNED 65QNED80TKA도 88만 원대로 비교할 수 있어요.
 
 ## 2. 세탁기
 
@@ -296,7 +324,7 @@ products:
 
 ### 이 목록에서
 
-뚜껑형은 삼성 126L RP13C1022S9가 가장 저렴하고, LG 128L K132LW123·삼성 221L RP22C3111Z1·LG 217L K228S111로 용량을 올릴 수 있어요. 스탠드형은 324L Z323MEF부터 402L·490L 모델까지 있어요.
+뚜껑형은 삼성 126L RP13C1022S9가 가장 저렴하고, LG 128L K132LW123·삼성 221L RP22C3111Z1·LG 217L K228S111로 용량을 올릴 수 있어요. 스탠드형은 313L 삼성 비스포크 김치플러스 RQ33C74A1AP(139만 원대)와 324L Z323MEF부터 402L·490L 모델까지 있어요.
 
 ## 6. 에어컨
 

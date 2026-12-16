@@ -113,3 +113,30 @@
 | `aircon-stand-gallery-charcoal.jpg` | 에어컨 | 삼성전자 비스포크 AI 무풍갤러리 2in1 에어컨 17평형+6평형 AF80F17D22WN |
 | `aircon-stand-17-white.jpg` | 에어컨 | LG전자 휘센 오브제컬렉션 쿨 스탠드 에어컨 17평형 FQ17FC1EC1 (기본설치 포함) |
 | `aircon-2in1-set.jpg` | 에어컨 | LG전자 휘센 오브제컬렉션 쿨 사계절 에어컨 2in1 FW16FC1EA2 (16평형+6평형, 실외기 포함) |
+
+2026-12-17 추가(4): 신규 글 `budget-living-furniture`의 가구 카드 15개, `budget-living-appliances`에 이어 붙인 서큘레이터 3개, `budget-large-appliances`에 이어 붙인 TV 3개·김치냉장고 1개, 합계 22장을 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음)으로 만들었어요. 900×900 정사각으로 저장했고(정사각이 아닌 원본은 잘라내지 않고 흐린 배경으로 채웠어요), 실제 판매 상품 사진이 아니라 품목만 보여 주는 예시 이미지예요. 글 대표 사진 `images/posts/budget-living-furniture.jpg`(신혼집 거실·식당, 1200×800)도 같은 방식으로 만들었습니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `tv-55-qled-qd70.jpg` | TV | 삼성전자 55인치 QLED 4K 스마트 TV KQ55QD70AFXKR |
+| `tv-65-qled-qd80.jpg` | TV | 삼성전자 65인치 QLED 4K 스마트 TV KQ65QD80AFXKR |
+| `tv-65-qned-edge.jpg` | TV | LG전자 65인치 QNED 4K 스마트 TV 65QNED80TKA |
+| `kimchi-stand-313l.jpg` | 김치냉장고 | 삼성전자 비스포크 김치플러스 스탠드형 313L RQ33C74A1AP |
+| `circulator-shinil-black.jpg` | 서큘레이터 | 신일 BLDC 무소음 에어서큘레이터 SIF-CO09BK |
+| `circulator-shinil-white-3d.jpg` | 서큘레이터 | 신일 BLDC 3D 입체회전 무소음 에어서큘레이터 SIF-T09GRC |
+| `circulator-lezen-white.jpg` | 서큘레이터 | 르젠 BLDC 앱연동 써큘레이터 선풍기 LZEF-DC290 |
+| `mattress-pocket-spring-queen.jpg` | 매트리스 | 한샘 노뜨 컴포트 포켓스프링 매트리스 (퀸) |
+| `bedframe-drawer-queen.jpg` | 침대 프레임 | 퍼리든 엔클라 무헤드 3단 서랍 침대 프레임 (퀸) |
+| `bed-led-storage-queen.jpg` | 침대 | 삼익가구 레이즈 LED 4단 수납 침대 (퀸, 독립스프링 매트리스 포함) |
+| `sofa-aqua-3stool-gray.jpg` | 소파 | 파로마 올랜도 아쿠아텍스 3인용 소파 + 스툴 세트 (진그레이) |
+| `sofa-oatmeal-3seat.jpg` | 소파 | 웰퍼니쳐 몬스터 프리미엄 타이보 아쿠아텍스 3인용 소파 (오트밀베이지) |
+| `sofa-oatmeal-4seat.jpg` | 소파 | 웰퍼니쳐 몬스터 프리미엄 타이보 아쿠아텍스 4인용 소파 (오트밀베이지) |
+| `sofa-gray-3seat-daybed.jpg` | 소파 | 동서가구 베르디 아쿠아텍스 패브릭 3인용 소파 (그레이) |
+| `sofa-2seat-with-stool.jpg` | 소파 | 퍼리든 뮤즈 패브릭 2인용 소파 + 쿠션 2p + 스툴 (그레이) |
+| `sofa-curved-3seat-cream.jpg` | 소파 | 레이디가구 반달 기능성 패브릭 소파 3인용 (쿠션 증정) |
+| `table-oval-ceramic-1400.jpg` | 식탁 | 퍼리든 도프트 타원 세라믹 식탁 1400 |
+| `table-porcelain-1400-4chairs.jpg` | 식탁 | 보니애가구 나탈리 포세린 세라믹 1400 식탁 (의자 4개) |
+| `table-ceramic-1800-6chairs.jpg` | 식탁 | 라로퍼니처 에버 1800 포세린 통세라믹 6인 식탁 세트 |
+| `table-wood-rubber-ceramic.jpg` | 식탁 | 잉글랜더 아시시 고무나무 원목 통세라믹 4인 식탁 |
+| `dressroom-hanger-set-240.jpg` | 드레스룸 | 한샘 스테이 드레스룸 세트 240+118cm 행거형 |
+| `dressroom-drawer-set-166.jpg` | 수납 | 한샘 스테이 드레스룸 세트 166cm 서랍형 |
