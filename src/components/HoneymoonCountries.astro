@@ -1,0 +1,58 @@
+---
+// 신혼여행 탭: 나라별 카드. 누르면 그 나라 코스 일정 글로 이동해요.
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../data/site';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const regions = ['동남아', '태평양', '인도양', '유럽', '미주', '중동·오세아니아'] as const;
+const groups = regions
+  .map((r) => ({ r, items: posts.filter((p) => p.data.region === r).sort((a, b) => a.data.country!.localeCompare(b.data.country!, 'ko')) }))
+  .filter((g) => g.items.length);
+const rest = posts.filter((p) => !p.data.region);
+---
+<nav class="hc-nav" aria-label="지역 바로가기">
+  {groups.map((g) => <a href={`#hc-${g.r}`}>{g.r} <span>{g.items.length}</span></a>)}
+</nav>
+{groups.map((g) => (
+  <section class="hc-group" id={`hc-${g.r}`}>
+    <h2>{g.r}</h2>
+    <div class="hc-grid">
+      {g.items.map((p) => {
+        const img = p.data.stays.find((s) => s.image)?.image;
+        return (
+          <a class="hc-card" href={url(`posts/${p.id}/`)}>
+            <div class="hc-img">{img ? <img src={url(img)} alt="" loading="lazy" /> : <span>{p.data.country}</span>}</div>
+            <div class="hc-body">
+              <strong>{p.data.country}</strong>
+              {p.data.places && <span class="hc-places">{p.data.places}</span>}
+              {p.data.flight && <span class="hc-flight">✈ {p.data.flight}</span>}
+              <span class="hc-go">코스 일정 보기 →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+))}
+{rest.length > 0 && (
+  <section class="hc-group"><h2>더 보기</h2>
+    <div class="hc-grid">{rest.map((p) => <a class="hc-card" href={url(`posts/${p.id}/`)}><div class="hc-body"><strong>{p.data.title}</strong></div></a>)}</div>
+  </section>
+)}
+<style>
+  .hc-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .hc-nav a { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .hc-nav a span { color: var(--trip); font-weight: 700; font-size: 13px; }
+  .hc-group { margin-top: 32px; scroll-margin-top: 80px; }
+  .hc-group h2 { font-size: 22px; margin: 0 0 14px; }
+  .hc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .hc-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); text-decoration: none; transition: transform .15s ease, border-color .15s ease; }
+  .hc-card:hover { transform: translateY(-2px); border-color: var(--trip); }
+  .hc-img { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--trip-tint, #e3f0ef); display: flex; align-items: center; justify-content: center; color: var(--trip); font-weight: 700; font-size: 18px; }
+  .hc-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .hc-body strong { font-size: 18px; }
+  .hc-places { font-size: 14px; color: var(--muted); }
+  .hc-flight { font-size: 13px; color: var(--faint); }
+  .hc-go { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--trip); }
+</style>

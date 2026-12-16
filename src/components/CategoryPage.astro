@@ -6,6 +6,7 @@ import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
 import { hallGroups, sdmGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
 import CostBox from './CostBox.astro';
+import HoneymoonCountries from './HoneymoonCountries.astro';
 import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
@@ -45,7 +46,9 @@ const title = sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
       {sub === 'sdm' && <CostBox title="스드메 예상 비용" rows={sdmCost.rows} example={sdmCost.example} />}
       {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} />}
       {dir && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
-      {posts.length ? (
+      {category === 'honeymoon' ? (
+        <HoneymoonCountries posts={posts} />
+      ) : posts.length ? (
         <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
       ) : (
         !dir && <p class="empty">곧 글이 올라와요.</p>

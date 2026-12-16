@@ -2,6 +2,10 @@
 title: "유럽 신혼여행 코스: 파리 · 스위스 · 이탈리아 대표 일정과 숙소"
 description: "관광과 낭만을 함께 원하는 부부를 위한 유럽 허니문 대표 코스와 숙소를 정리했어요."
 category: honeymoon
+country: "프랑스 · 스위스 · 이탈리아"
+region: "유럽"
+places: "파리 · 인터라켄 · 아말피 · 로마"
+flight: "직항 약 13~15시간"
 date: 2026-12-15
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:

@@ -2,6 +2,10 @@
 title: "몰디브 신혼여행 코스: 경유 항공편, 리조트 고르는 법, 추천 리조트"
 description: "2026년 허니문 예약 1위 몰디브. 가는 방법, 리조트 고르는 기준, 많이 가는 리조트를 정리했어요."
 category: honeymoon
+country: "몰디브"
+region: "인도양"
+places: "말레 · 남아리 아톨 · 수상 리조트"
+flight: "경유 약 10~14시간"
 date: 2026-12-15
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:

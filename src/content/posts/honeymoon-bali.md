@@ -2,6 +2,10 @@
 title: "발리 신혼여행 코스: 우붓 풀빌라 + 해변 리조트 일정과 숙소 추천"
 description: "가성비 허니문 1순위 발리. 우붓과 해변을 나눠 묵는 대표 코스와 추천 숙소를 정리했어요."
 category: honeymoon
+country: "인도네시아 · 발리"
+region: "동남아"
+places: "우붓 · 누사두아 · 울루와뚜"
+flight: "직항 약 7시간"
 date: 2026-12-15
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
