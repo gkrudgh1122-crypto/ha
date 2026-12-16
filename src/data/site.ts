@@ -12,7 +12,8 @@ export const site = {
 // 신혼여행 페이지의 항공권 배너 링크 (아고다·트립닷컴 제휴 링크를 넣으세요)
 export const flightLinks = {
   tripcom: '',
-  agoda: '',
+  // 숙소 링크와 같은 아고다 제휴 ID(cid)로 항공권 검색 첫 화면을 열어요
+  agoda: 'https://www.agoda.com/ko-kr/flights?cid=1952352',
 };
 
 export const categories = {

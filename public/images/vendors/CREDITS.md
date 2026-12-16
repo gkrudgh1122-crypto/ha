@@ -44,3 +44,4 @@
 | `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/31743249/ |
 | `posts/wedding-gift-guide.jpg` | https://www.pexels.com/photo/38542630/ |
 | `posts/seoul-public-wedding.jpg` | https://www.pexels.com/photo/33815176/ |
+| `posts/wedding-invitation-guide.jpg` | https://www.pexels.com/photo/20074176/ |

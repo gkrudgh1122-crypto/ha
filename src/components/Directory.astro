@@ -11,24 +11,30 @@ interface Props {
   hideNav?: boolean;
   // 예상 비용 장바구니에 담기 버튼: 항목 이름(hall, hanbok 등). 'group' 이면 그룹 id 를 항목으로 써요 (스드메)
   cart?: string;
+  // true 면 그룹 제목 없이 카드만 한 줄로 모아 보여요 (첫 화면 미리보기용)
+  flat?: boolean;
 }
-const { groups, priceNote, detailBase, hideNav, cart } = Astro.props;
+const { groups, priceNote, detailBase, hideNav, cart, flat } = Astro.props;
+type Entry = { g: Group; p: Group['items'][number]; i: number };
+const sections: { id: string; title: string; note?: string; empty: boolean; entries: Entry[] }[] = flat
+  ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => g.items.map((p, i) => ({ g, p, i }))) }]
+  : groups.map((g) => ({ id: g.id, title: g.title, note: g.note, empty: g.items.length === 0, entries: g.items.map((p, i) => ({ g, p, i })) }));
 const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
 ---
 <div class="directory">
-  {groups.length > 1 && !hideNav && (
+  {groups.length > 1 && !hideNav && !flat && (
     <nav class="region-nav" aria-label="지역 바로가기">
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
     </nav>
   )}
-  <p class="price-note">{priceNote}</p>
-  {groups.map((g) => (
-    <section class="dir-group" id={g.id}>
-      <h2>{g.title}</h2>
-      {g.note && <p class="dir-note">{g.note}</p>}
-      {g.items.length === 0 && <p class="empty">업체 정보를 준비하고 있어요.</p>}
+  {priceNote && <p class="price-note">{priceNote}</p>}
+  {sections.map((sec) => (
+    <section class={flat ? 'dir-group dir-flat' : 'dir-group'} id={flat ? undefined : sec.id}>
+      {sec.title && <h2>{sec.title}</h2>}
+      {sec.note && <p class="dir-note">{sec.note}</p>}
+      {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
-        {g.items.map((p, i) => (
+        {sec.entries.map(({ g, p, i }) => (
           <div class={detailBase || p.image ? 'dir-card has-photo' : 'dir-card'}>
             {!detailBase && p.image && (
               <div class="dir-photo">
@@ -133,6 +139,7 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
   .region-nav a { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
   .price-note { margin: 0 0 8px; padding: 14px 18px; border-radius: 10px; background: #fbf6f2; border: 1px solid var(--wedding-tint); color: var(--wedding); font-weight: 700; font-size: 15px; }
   .dir-group { padding-top: 32px; scroll-margin-top: 16px; }
+  .dir-flat { padding-top: 0; }
   .dir-group h2 { margin: 0 0 6px; font-size: 22px; }
   .dir-note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
   .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import FlightBanner from '../components/FlightBanner.astro';
 import AdSlot from '../components/AdSlot.astro';
+import Directory from '../components/Directory.astro';
+import { allHalls, hallGroups } from '../data/directory';
 import { categories, weddingSubs, url } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
@@ -10,10 +12,25 @@ const posts = await publishedPosts();
 // 결혼 준비 글은 메뉴 순서(결혼식장 → 스드메 → 혼주한복 → 답례품 → 예상 비용)대로 보여 줘요
 const subOrder = Object.keys(weddingSubs);
 const rank = (p: (typeof posts)[number]) => (p.data.sub ? subOrder.indexOf(p.data.sub) : subOrder.length);
+// 신혼여행은 신혼여행 페이지와 같은 지역 순서(유럽 → 호주 → 미국 …)로, 지역마다 하나씩 먼저 보여 줘요
+const regionOrder = ['유럽', '호주', '미국', '동남아', '태평양', '인도양', '중동', '중남미'];
+const tripPick = (list: typeof posts) => {
+  const r = (p: (typeof posts)[number]) => { const k = regionOrder.indexOf(p.data.region ?? ''); return k < 0 ? 99 : k; };
+  // 같은 지역 안에서는 먼저 올라온 대표 코스(예: 서유럽, 하와이)를 앞에
+  const sorted = [...list].sort((a, b) => r(a) - r(b) || a.data.date.getTime() - b.data.date.getTime());
+  const firsts = sorted.filter((p, i) => i === 0 || r(sorted[i - 1]) !== r(p));
+  return [...firsts, ...sorted.filter((p) => !firsts.includes(p))];
+};
 const by = (c: string) => {
   const list = posts.filter((p) => p.data.category === c);
-  return (c === 'wedding' ? [...list].sort((a, b) => rank(a) - rank(b)) : list).slice(0, 4);
+  if (c === 'wedding') return [...list].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
+  if (c === 'honeymoon') return tripPick(list).slice(0, 4);
+  return list.slice(0, 4);
 };
+// 첫 화면 웨딩홀 미리보기: 지역마다 첫 번째 식장 (상세 페이지·장바구니 번호가 그대로 맞도록 0번만 잘라요)
+const featuredIds = ['seoul-gangnam', 'seoul-central', 'gyeonggi-suwon', 'gyeonggi-seongnam'];
+const featuredHalls = hallGroups.filter((g) => featuredIds.includes(g.id) && g.items.length).map((g) => ({ ...g, items: g.items.slice(0, 1) }));
+const hallCount = allHalls().length;
 const icons = {
   wedding: { bg: 'var(--wedding-tint)', fg: 'var(--wedding)', d: '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 3h-3z"/>' },
   home: { bg: '#d7e3ee', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },
@@ -71,6 +88,17 @@ const sections = [
               {Object.entries(weddingSubs).map(([k, label]) => <a class="tab" href={url(`wedding/${k}/`)}>{label}</a>)}
             </nav>
           )}
+          {s.key === 'wedding' && (
+            <div class="home-halls">
+              <div class="home-halls-head">
+                <h3>웨딩홀 {hallCount}곳 · 마음에 들면 바로 담아 보세요</h3>
+                <a class="more" href={url('wedding/hall/')}>웨딩홀 전체 보기 →</a>
+              </div>
+              <p class="home-halls-note">"예상 비용에 담기"를 누르면 오른쪽 위 <b>결혼준비하기</b>에서 식장·스드메·예복·반지 비용을 한 번에 계산해 줘요.</p>
+              <Directory groups={featuredHalls} priceNote="" detailBase="wedding/hall/" cart="hall" flat />
+              <h3 class="home-halls-sub">결혼 준비 가이드</h3>
+            </div>
+          )}
           {s.key === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
           {list.length ? (
             <div class="grid">{list.map((p) => <PostCard post={p} />)}</div>
@@ -82,3 +110,11 @@ const sections = [
     })}
   </div>
 </Base>
+
+<style>
+  .home-halls { margin-bottom: 8px; }
+  .home-halls-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .home-halls h3 { margin: 0; font-size: 19px; }
+  .home-halls-note { margin: 6px 0 12px; color: var(--muted); font-size: 14px; }
+  .home-halls-sub { margin-top: 28px !important; margin-bottom: 12px !important; }
+</style>
