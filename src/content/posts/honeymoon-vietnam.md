@@ -34,13 +34,13 @@ stays:
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "다낭"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=16440&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "호이안"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=16552&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "푸꾸옥"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=17188&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 

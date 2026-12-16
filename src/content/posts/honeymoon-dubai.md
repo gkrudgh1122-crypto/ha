@@ -27,10 +27,10 @@ stays:
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "두바이"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=2994&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "아부다비"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=10182&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 

@@ -1,6 +1,6 @@
 # 대표 이미지 출처 (public/images/catalog)
 
-라이프노트 상품·숙소·나라 카드에 쓰는 대표 이미지 65장(신혼여행 숙소 48장 + 답례품 5장 + 신혼여행 나라 대표 12장)의 출처 목록이에요. 혼수 가전·가구는 스튜디오 제품 사진으로 교체되어 이 표에서 빠졌어요.
+라이프노트 상품·숙소·나라 카드에 쓰는 대표 이미지 72장(신혼여행 숙소 53장 + 답례품 5장 + 신혼여행 나라 대표 14장)의 출처 목록이에요. 혼수 가전·가구는 스튜디오 제품 사진으로 교체되어 이 표에서 빠졌어요.
 거의 모두 [Pexels License](https://www.pexels.com/license/) 로 배포되는 사진이라 상업적 이용·수정이 가능하고 출처 표기는 의무가 아니에요. 그래도 나중에 확인할 수 있게 남겨 둡니다. (나라 대표 사진 중 괌 1장은 퍼블릭 도메인, 사이판 1장은 위키미디어 커먼즈 CC BY-SA 4.0 이에요.)
 
 제품 사진은 실제 판매 상품이 아니라 품목 분위기를 보여주는 예시 이미지이고, 숙소 사진도 해당 지역·객실 분위기의 예시 이미지예요. 쿠팡 Open API·아고다 공식 이미지가 확보되면 같은 파일명으로 교체하면 마크다운은 그대로 둘 수 있어요.
@@ -61,6 +61,11 @@
 | `goldcoast-sheraton.jpg` | 호주 | 쉐라톤 그랜드 미라지 골드코스트 | Parth Patel | https://www.pexels.com/photo/37845990/ |
 | `dubai-atlantis.jpg` | 두바이 | 아틀란티스 더 팜 | Lloyd Alozie | https://www.pexels.com/photo/33710116/ |
 | `dubai-burjalarab.jpg` | 두바이 | 부르즈 알 아랍 주메이라 | Mo Eid | https://www.pexels.com/photo/19790158/ |
+| `losangeles-beverlywilshire.jpg` | 미국 서부 | 비벌리 윌셔 비벌리 힐스 | Vincent Rivaud | https://www.pexels.com/photo/17568098/ |
+| `lasvegas-bellagio.jpg` | 미국 서부 | 벨라지오 라스베이거스 | Abhishek Navlakha | https://www.pexels.com/photo/33464935/ |
+| `sanfrancisco-fairmont.jpg` | 미국 서부 | 페어몬트 샌프란시스코 | Clément Proust | https://www.pexels.com/photo/36137104/ |
+| `newyork-parkhyatt.jpg` | 뉴욕 | 파크 하얏트 뉴욕 | Faheem Ahamad | https://www.pexels.com/photo/40756993/ |
+| `brooklyn-1hotel.jpg` | 뉴욕 | 1 호텔 브루클린 브리지 | Chandan Agents | https://www.pexels.com/photo/15088502/ |
 
 ## 신혼여행 나라 대표 사진 12장 (글 `image`, 나라 카드·글 표지)
 
@@ -78,11 +83,13 @@
 | `tahiti-cover.jpg` | 타히티 | 보라보라 오테마누 산 | Narno Beats | https://www.pexels.com/photo/34418275/ |
 | `australia-cover.jpg` | 호주 | 시드니 오페라하우스 | Chiara Holzhaeuser | https://www.pexels.com/photo/41279599/ |
 | `dubai-cover.jpg` | 두바이 | 두바이 스카이라인(부르즈 칼리파) | Dreamer Dude | https://www.pexels.com/photo/18341554/ |
+| `usa-west-cover.jpg` | 미국 서부 | 로스앤젤레스 할리우드 사인 노을 | Soly Moses | https://www.pexels.com/photo/29951468/ |
+| `newyork-cover.jpg` | 미국 · 뉴욕 | 브루클린 브리지와 맨해튼 스카이라인 | Sergey Guk | https://www.pexels.com/photo/28448970/ |
 
-- 위 12장 중 10장은 Pexels License, 괌 1장은 퍼블릭 도메인, 사이판 1장은 CC BY-SA 4.0이에요. CC BY-SA 사진은 출처(작성자·원본 링크·라이선스)를 이 표에 남기는 조건으로 써요.
+- 위 14장 중 12장은 Pexels License, 괌 1장은 퍼블릭 도메인, 사이판 1장은 CC BY-SA 4.0이에요. CC BY-SA 사진은 출처(작성자·원본 링크·라이선스)를 이 표에 남기는 조건으로 써요.
 - 나라 대표 사진은 그 나라 풍경을 보여주는 예시 사진이고, 실제 여행지·숙소 사진과는 달라요.
 
 ## 파일 규격
 
-- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 31~320KB로 맞췄어(65장 합계 약 9.5MB).
+- 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 31~320KB로 맞췄어(72장 합계 약 10.0MB).
 - 카드 썸네일은 CSS에서 4:3 비율로 잘라 보여 주기 때문에 세로 사진도 함께 써도 돼.

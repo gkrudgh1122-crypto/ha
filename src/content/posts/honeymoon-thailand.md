@@ -34,13 +34,13 @@ stays:
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "푸껫"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=16056&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "코사무이"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=17198&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "방콕"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=9395&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 

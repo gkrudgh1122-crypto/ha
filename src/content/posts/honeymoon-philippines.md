@@ -34,13 +34,13 @@ stays:
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "세부"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=4001&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "보홀"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=16429&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "보라카이"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=15903&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 

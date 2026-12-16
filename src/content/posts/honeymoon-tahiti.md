@@ -34,13 +34,13 @@ stays:
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "파페에테"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?area=378498&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "보라보라"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=16974&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "모레아"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?city=4792&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 

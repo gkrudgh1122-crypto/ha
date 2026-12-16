@@ -7,25 +7,30 @@ region: "미국"
 places: "맨해튼 · 브루클린 · 나이아가라(선택)"
 flight: "뉴욕 직항 약 14시간"
 date: 2026-12-16
+image: images/catalog/newyork-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "파크 하얏트 뉴욕"
+    image: "images/catalog/newyork-parkhyatt.jpg"
+    rating: "5성급 · 구글 4.6 (리뷰 1,812개)"
     area: "맨해튼 미드타운"
-    point: "센트럴파크와 카네기홀이 가까운 호텔"
-    agoda: ""
+    point: "카네기홀 맞은편·센트럴파크 도보 2블록 거리의 5성급 호텔로, 25층 실내 수영장과 북쪽 객실의 센트럴파크 뷰가 호평받아요. 조식은 평이하다는 후기가 있고 거리 소음이 완벽히 차단되진 않아 민감하면 귀마개를 챙기세요."
+    agoda: "https://www.agoda.com/ko-kr/park-hyatt-new-york/hotel/new-york-ny-us.html?cid=1952352"
     tripcom: ""
   - name: "1 호텔 브루클린 브리지"
+    image: "images/catalog/brooklyn-1hotel.jpg"
+    rating: "5성급 · 구글 4.3 (리뷰 2,941개)"
     area: "브루클린 덤보"
-    point: "맨해튼 스카이라인이 보이는 강변 호텔"
-    agoda: ""
+    point: "브루클린 브리지와 맨해튼 스카이라인을 정면으로 보는 이스트리버 변 호텔로, 루프탑 인피니티 풀과 브리지 뷰 객실이 대표 명소예요. 루프탑은 행사 때 일부가 막히기도 하고 욕실이 오픈형·일부 객실은 뷰가 제한적이라 참고하세요."
+    agoda: "https://www.agoda.com/ko-kr/1-hotel-brooklyn-bridge/hotel/new-york-ny-us.html?cid=1952352"
     tripcom: ""
 # 도시를 옮길 때 구간마다 숙소를 더 찾아보는 버튼. agoda / tripcom 에 그 도시 숙소 목록 제휴 링크를 넣어요.
 legs:
   - city: "맨해튼"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?region=419&cid=1952352&sort=reviewAll"
     tripcom: ""
   - city: "브루클린"
-    agoda: ""
+    agoda: "https://www.agoda.com/ko-kr/search?area=481365&cid=1952352&sort=reviewAll"
     tripcom: ""
 ---
 
