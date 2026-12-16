@@ -4,8 +4,9 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
-import { hallGroups, sdmGroups, sdmParts, giftGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
+import { hallGroups, sdmGroups, sdmParts, giftGroups, suitGroups, ringGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
 import CostBox from './CostBox.astro';
+import CostCart from './CostCart.astro';
 import HoneymoonCountries from './HoneymoonCountries.astro';
 import HomeShop from './HomeShop.astro';
 import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
@@ -20,6 +21,10 @@ const dir = sub === 'hall'
   ? { groups: hallGroups, note: '대관료 및 식대는 식장 상담을 통해 알 수 있습니다.' }
   : sub === 'sdm'
   ? { groups: part ? sdmGroups.filter((g) => g.id === part) : sdmGroups, note: '스튜디오·드레스·메이크업·스냅 비용은 업체 상담을 통해 알 수 있습니다.' }
+  : sub === 'suit'
+  ? { groups: suitGroups, note: '예복 맞춤·대여 비용은 원단·브랜드·대여 기간에 따라 달라요. 업체 상담으로 확인하세요.' }
+  : sub === 'ring'
+  ? { groups: ringGroups, note: '웨딩링 가격은 금 시세·모델·각인에 따라 달라요. 매장이나 공식 사이트에서 확인하세요.' }
   : sub === 'gift'
   ? { groups: giftGroups, note: '답례품 가격은 수량·포장·문구 인쇄에 따라 달라요. 업체 상담이나 공식 몰에서 확인하세요.' }
   : sub === 'hanbok'
@@ -61,6 +66,8 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
       )}
       {sub === 'cost' && (
         <>
+          <CostCart />
+          <h2 class="cost-h" style="margin-top:8px">항목별 공개 통계</h2>
           <p class="cost-intro">결혼 준비 항목별로 공개된 통계를 바탕으로 한 대략적인 비용이에요. 실제 금액은 업체·연도·시즌마다 다르니 꼭 상담으로 확인하세요.</p>
           <h2 class="cost-h">결혼식장</h2>
           <CostBox title="결혼식장 예상 비용" rows={hallCost.rows} example={hallCost.example} />
@@ -72,7 +79,7 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
           <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
         </>
       )}
-      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} />}
+      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} />}
       {dir && !part && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {category === 'home' && <HomeShop />}
       {category === 'home' && posts.length > 0 && <h2 style="margin:40px 0 16px;font-size:22px">혼수 가이드</h2>}

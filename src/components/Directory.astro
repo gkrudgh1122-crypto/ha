@@ -9,8 +9,11 @@ interface Props {
   detailBase?: string;
   // true 면 위쪽 지역 바로가기 버튼을 숨겨요 (스드메처럼 세부 탭이 따로 있을 때)
   hideNav?: boolean;
+  // 예상 비용 장바구니에 담기 버튼: 항목 이름(hall, hanbok 등). 'group' 이면 그룹 id 를 항목으로 써요 (스드메)
+  cart?: string;
 }
-const { groups, priceNote, detailBase, hideNav } = Astro.props;
+const { groups, priceNote, detailBase, hideNav, cart } = Astro.props;
+const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
 ---
 <div class="directory">
   {groups.length > 1 && !hideNav && (
@@ -64,6 +67,11 @@ const { groups, priceNote, detailBase, hideNav } = Astro.props;
                 </div>
               </dl>
             )}
+            {cart && (
+              <button type="button" class="cart-btn" data-cart-key={cartKey(g.id, i)} data-cart-name={p.name}>
+                <span class="cart-off">＋ 예상 비용에 담기</span><span class="cart-on">✓ 담겼어요 · 빼기</span>
+              </button>
+            )}
             <div class="dir-links">
               {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 상담 예약 {p.phone}</a>}
               {detailBase && <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>}
@@ -77,7 +85,50 @@ const { groups, priceNote, detailBase, hideNav } = Astro.props;
   ))}
 </div>
 
+{cart && (
+  <>
+    <p class="cart-toast" role="status" aria-live="polite" hidden></p>
+  </>
+)}
+
+<script>
+  import { readCart, writeCart } from '../scripts/cartStore';
+  const btns = document.querySelectorAll<HTMLButtonElement>('.cart-btn');
+  const toast = document.querySelector<HTMLElement>('.cart-toast');
+  let timer = 0;
+  const say = (msg: string) => {
+    if (!toast) return;
+    toast.textContent = msg; toast.hidden = false;
+    clearTimeout(timer); timer = window.setTimeout(() => (toast.hidden = true), 2400);
+  };
+  const paint = () => {
+    const cart = readCart();
+    const keys = Object.values(cart).map((v) => v.key);
+    btns.forEach((b) => b.classList.toggle('is-on', keys.includes(b.dataset.cartKey!)));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.cartKey!; const name = b.dataset.cartName!;
+    const cat = key.split(':')[0];
+    const cart = readCart();
+    if (cart[cat]?.key === key) { delete cart[cat]; say(`${name}을(를) 뺐어요`); }
+    else {
+      const before = cart[cat]?.name;
+      cart[cat] = { key, name };
+      say(before ? `${before} 대신 ${name}(으)로 바꿨어요 · 항목마다 하나만 담겨요` : `${name}을(를) 예상 비용에 담았어요`);
+    }
+    writeCart(cart); paint();
+  }));
+  paint();
+</script>
+
 <style>
+  .cart-btn { margin-top: 8px; width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--wedding); background: #fff; color: var(--wedding); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .cart-btn .cart-on { display: none; }
+  .cart-btn.is-on { background: var(--wedding); color: #fff; }
+  .cart-btn.is-on .cart-on { display: inline; }
+  .cart-btn.is-on .cart-off { display: none; }
+  .cart-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 31; margin: 0; padding: 10px 16px; border-radius: 10px; background: rgba(30,30,30,.9); color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
+  .cart-toast[hidden] { display: none; }
   .region-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .region-nav a { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
   .price-note { margin: 0 0 8px; padding: 14px 18px; border-radius: 10px; background: #fbf6f2; border: 1px solid var(--wedding-tint); color: var(--wedding); font-weight: 700; font-size: 15px; }

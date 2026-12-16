@@ -31,6 +31,8 @@ export interface Place {
   site?: string;
   // true 면 매장 없이 온라인으로만 파는 곳이라 네이버 지도 링크를 숨겨요
   online?: boolean;
+  // 예상 비용 계산에 쓰는 업체별 금액 (공식 안내나 후기에서 확인한 값만). per: person(1인당) / total(총액) / item(1개당)
+  estimate?: { amount: number; per: 'person' | 'total' | 'item'; source: string; at: string };
 }
 
 export interface ReviewNote {
@@ -345,6 +347,32 @@ export const giftGroups: Group[] = [
   { id: 'coffee-tea', title: '커피·차', note: '드립백 커피, 티백 세트를 답례용으로 포장해 주는 곳이에요.', items: [] },
   { id: 'honey-health', title: '꿀·건강식품', note: '꿀스틱, 견과, 홍삼 등 건강식품 답례품이에요.', items: [] },
   { id: 'living', title: '생활용품', note: '핸드워시, 디퓨저, 캔들 같은 생활용품 답례품이에요.', items: [] },
+];
+
+// 예복·옷대여: 신랑 예복(맞춤·대여), 혼주 정장 대여 (공식 사이트로 확인된 곳만)
+export const suitGroups: Group[] = [
+  { id: 'luxury', title: '명품·맞춤 예복', note: '수입 원단·브랜드 맞춤 예복을 하는 곳이에요.', items: [] },
+  { id: 'cheongdam', title: '청담 예복', note: '청담·압구정의 예복 맞춤·대여 샵이에요.', items: [] },
+  { id: 'jongno', title: '종로·도심 대여', note: '종로·도심의 정장·턱시도 대여 샵이에요.', items: [] },
+];
+
+// 웨딩링
+export const ringGroups: Group[] = [
+  {
+    id: 'luxury',
+    title: '명품 브랜드',
+    note: '백화점·브랜드 부티크에서 웨딩링 컬렉션을 파는 해외 주얼리 브랜드예요. 가격은 모델·사이즈·시기마다 달라 매장에서 확인하세요.',
+    items: [
+      { name: '까르띠에', type: '명품 주얼리', desc: '러브, 트리니티 같은 대표 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.cartier.com' },
+      { name: '티파니앤코', type: '명품 주얼리', desc: '밀그레인·티파니 트루 등 웨딩 밴드 컬렉션이 있어요', online: true, site: 'https://www.tiffany.com' },
+      { name: '불가리', type: '명품 주얼리', desc: '비제로원 라인을 커플링·웨딩링으로 많이 골라요', online: true, site: 'https://www.bulgari.com' },
+      { name: '쇼메', type: '명품 주얼리', desc: '조세핀 등 브라이덜 컬렉션을 운영해요', online: true, site: 'https://www.chaumet.com' },
+      { name: '부쉐론', type: '명품 주얼리', desc: '콰트로 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.boucheron.com' },
+      { name: '반클리프 아펠', type: '명품 주얼리', desc: '웨딩 밴드와 브라이덜 링 컬렉션이 있어요', online: true, site: 'https://www.vancleefarpels.com' },
+    ],
+  },
+  { id: 'cheongdam', title: '청담 주얼리', note: '청담·압구정의 웨딩 주얼리 브랜드·공방이에요. 디자인 맞춤이 많아요.', items: [] },
+  { id: 'jongno', title: '종로 귀금속', note: '종로 귀금속 거리의 웨딩링 매장이에요. 같은 디자인도 금 시세에 따라 가격이 바뀌어요.', items: [] },
 ];
 
 export const hanbokGroups: Group[] = [

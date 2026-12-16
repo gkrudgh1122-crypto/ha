@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostCart from '../../components/CostCart.astro';
+import { url, weddingSubs } from '../../data/site';
+const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
+---
+<Base title="결혼준비하기 · 내가 고른 업체와 예상 비용" description="결혼식장, 스드메, 예복, 웨딩링, 혼주한복, 답례품 중 내가 고른 업체를 한곳에 모아 예상 비용을 한 번에 봐요." current="plan">
+  <div class="wrap">
+    <div class="page">
+      <h1>결혼준비하기</h1>
+      <p class="plan-lead">각 탭에서 <b>＋ 예상 비용에 담기</b>로 고른 업체가 여기에 모여요. 항목마다 한 곳만 담기고, 같은 항목에서 다른 업체를 담으면 바뀌어요. 고른 내용은 이 기기 브라우저에만 저장돼요.</p>
+      <nav class="plan-links" aria-label="업체 고르러 가기">
+        {picks.map(([id, label]) => <a href={url(`wedding/${id}/`)}>{label}</a>)}
+      </nav>
+      <CostCart />
+    </div>
+  </div>
+</Base>
+<style>
+  .plan-lead { color: var(--muted, #666); margin: 0 0 14px; }
+  .plan-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 18px; font-size: 14px; text-decoration: none; }
+</style>

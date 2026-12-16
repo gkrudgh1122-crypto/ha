@@ -51,8 +51,23 @@ const ogImage = new URL(url(image ?? 'images/hero.jpg'), Astro.site);
             <a href={url(c.path)} aria-current={current === key ? 'page' : undefined}>{c.label}</a>
           ))}
         </nav>
+        <a class="plan-btn" href={url('plan/')} aria-current={current === 'plan' ? 'page' : undefined}>
+          결혼준비하기 <b data-plan-count hidden>0</b>
+        </a>
       </div>
     </header>
+    <script is:inline>
+      (() => {
+        const paint = () => {
+          let n = 0;
+          try { n = Object.keys(JSON.parse(localStorage.getItem('lifenote-cost-cart') || '{}')).length; } catch {}
+          document.querySelectorAll('[data-plan-count]').forEach((el) => { el.textContent = String(n); el.hidden = n === 0; });
+        };
+        paint();
+        window.addEventListener('lifenote-cart', paint);
+        window.addEventListener('storage', paint);
+      })();
+    </script>
     <main>
       <slot />
     </main>
