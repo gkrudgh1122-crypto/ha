@@ -123,7 +123,7 @@
 | `vendors/sdm-studio-7.jpg` | 더브라이드 | Jin Wedding | https://www.pexels.com/photo/5729154/ |
 | `vendors/sdm-studio-8.jpg` | 가을스튜디오 | Kokyo K | https://www.pexels.com/photo/12845901/ |
 | `vendors/sdm-studio-9.jpg` | 어반스튜디오 | Ngoc Anh Nguyen | https://www.pexels.com/photo/38415426/ |
-| `vendors/sdm-dress-3.jpg` | 제이스포사 | Lisa Dumaria | https://www.pexels.com/photo/36019025/ |
+| `vendors/sdm-dress-3.jpg` | 제이스포사 | Thang Cao | https://www.pexels.com/photo/12403947/ |
 | `vendors/sdm-dress-4.jpg` | 위드브라이드 | Trần Long | https://www.pexels.com/photo/14358523/ |
 | `vendors/sdm-dress-5.jpg` | 브라이드벨라 | Toàn Văn | https://www.pexels.com/photo/35211715/ |
 | `vendors/sdm-dress-6.jpg` | 케이트린 | YI REN | https://www.pexels.com/photo/19059149/ |
