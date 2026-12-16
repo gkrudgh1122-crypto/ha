@@ -37,3 +37,36 @@
 | `knife-stainless.jpg` | 스테인리스 식도 | 키친아트 스텐 식도 |
 | `cutting-board-set.jpg` | 색깔 도마 4개+거치대 | 쿠킨 인덱스 도마 세트 |
 | `cutting-board-5.jpg` | 원목 도마 3개+거치대 | 도블레 도마 5종 세트 |
+
+2026-12-17 추가(2): `budget-large-appliances` 글의 대형가전 카드 28개에 쓸 품목 이미지를 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음)으로 만들었어요. 900×900 정사각으로 잘라 저장했고, 실제 판매 상품 사진이 아니라 품목만 보여 주는 예시 이미지예요. 글 대표 사진 `images/posts/budget-large-appliances.jpg`(신혼집 거실·주방)도 같은 방식으로 만들었습니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `tv-65-uhd-floorstand.jpg` | 스탠드에 올린 65인치 TV | LG전자 65UA7500ENA |
+| `tv-65-qned-wall.jpg` | 벽면 패널에 건 65인치 TV | LG전자 65QNED65ABA |
+| `tv-55-nanocell-console.jpg` | 거실장 위 55인치 TV | LG전자 55NANO80AEA |
+| `washer-topload-19kg.jpg` | 뚜껑 연 통돌이 세탁기 | LG전자 통돌이 19kg T19MX8A |
+| `washer-drum-21kg.jpg` | 흰색 드럼세탁기 | LG전자 트롬 21kg F21WDSP |
+| `washer-drum-beige-25kg.jpg` | 베이지 드럼세탁기 | LG전자 트롬 오브제 25kg FX25EF |
+| `dryer-9kg-white.jpg` | 흰색 소형 히트펌프 건조기 | 삼성전자 9kg DV90T5540BV |
+| `dryer-10kg-white.jpg` | 문 살짝 열린 흰색 건조기 | LG전자 트롬 10kg RH10WTA |
+| `dryer-20kg-graphite.jpg` | 흑연색 대용량 건조기 | 삼성전자 비스포크 AI 20kg DV20CB8600BW |
+| `dryer-20kg-beige.jpg` | 베이지 대용량 건조기 | LG전자 트롬 오브제 20kg RD20WSQ |
+| `fridge-2door-large.jpg` | 흰색 2도어 일반형 냉장고 | 삼성전자 615L RT62A7049S9 |
+| `fridge-side-by-side-metal.jpg` | 정수기 달린 스테인리스 양문형 | 삼성전자 852L RS84DG5022B4 |
+| `fridge-side-by-side-gray.jpg` | 회색 양문형 냉장고 | LG전자 디오스 832L S836MQQ012 |
+| `fridge-4door-white.jpg` | 흰색 4도어 냉장고 | 삼성전자 비스포크 AI 905L RM70F90R2ZD |
+| `fridge-side-by-side-tall.jpg` | 어두운 양문형 냉장고(주방) | 삼성전자 비스포크 651L RS70F65Q2Y |
+| `fridge-4door-gray.jpg` | 유리 패널 4도어 냉장고 | LG전자 디오스 AI 870L T876MQQ1H1 |
+| `fridge-4door-beige.jpg` | 베이지 4도어 냉장고 | LG전자 디오스 매직스페이스 870L T875MHH111 |
+| `fridge-built-in-4door.jpg` | 빌트인형 4도어 냉장고(주방) | 삼성전자 비스포크 키친핏 RM70F63R2ZG |
+| `kimchi-small-lid.jpg` | 소형 뚜껑형 김치냉장고 | 삼성전자 김치플러스 126L RP13C1022S9 |
+| `kimchi-lid-lg.jpg` | 뚜껑 연 흰색 김치냉장고 | LG전자 디오스 김치톡톡 128L K132LW123 |
+| `kimchi-lid-221.jpg` | 스테인리스 2칸 뚜껑형 | 삼성전자 김치플러스 221L RP22C3111Z1 |
+| `kimchi-lid-217.jpg` | 흰색 2도어 뚜껑형 | LG전자 디오스 김치톡톡 217L K228S111 |
+| `kimchi-convertible-metal.jpg` | 메탈 컨버터블 김치냉장고 | LG전자 오브제 324L Z323MEF |
+| `kimchi-stand-3door.jpg` | 스테인리스 3도어 스탠드형 | 삼성전자 김치플러스 328L RQ33DG71J3S9 |
+| `kimchi-stand-4door-large.jpg` | 베이지 4도어 스탠드형 | 삼성전자 비스포크 490L RQ49DG90X2EW |
+| `kimchi-stand-4door-metal.jpg` | 어두운 메탈 4도어 스탠드형 | LG전자 오브제컬렉션 402L Z403MEEF53 |
+| `aircon-wall-6py.jpg` | 벽걸이 에어컨 실내기 | 삼성전자 무풍 6평형 AR06D1150HZT |
+| `aircon-wall-7py.jpg` | 플랩 열린 벽걸이 실내기 | 캐리어 인버터 7평형 ARC07VCA |
