@@ -7,7 +7,7 @@ region: "중남미"
 places: "칸쿤 호텔존 · 플라야 델 카르멘 · 미국 도시"
 flight: "미국 경유"
 date: 2026-12-15
-image: images/catalog/cancun-hyatt-ziva.jpg
+image: images/catalog/cancun-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "하얏트 지바 칸쿤"

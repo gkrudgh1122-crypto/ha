@@ -7,7 +7,7 @@ region: "유럽"
 places: "파리 · 인터라켄 · 아말피 · 로마"
 flight: "직항 약 13~15시간"
 date: 2026-12-15
-image: images/catalog/europe-santacaterina.jpg
+image: images/catalog/europe-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "풀만 파리 투르 에펠"

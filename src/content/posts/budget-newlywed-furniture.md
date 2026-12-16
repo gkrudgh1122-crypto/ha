@@ -3,7 +3,7 @@ title: "신혼집 가성비 가구 고르는 법: 침대 프레임, 소파, 식�
 description: "신혼집에 꼭 필요한 가구 7가지를 가성비 기준으로 정리하고, 품목마다 바로 가격을 볼 수 있게 모았어요."
 category: home
 date: 2026-12-15
-image: images/products/sofa-fabric.jpg
+image: images/posts/budget-newlywed-furniture.jpg
 # 품목마다 coupang 에 쿠팡 파트너스 링크를 넣으면 버튼이 켜져요.
 products:
   - name: "저상형 원목 침대 프레임 (퀸)"

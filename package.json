@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-images.mjs && astro build",
+    "check:images": "node scripts/check-images.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

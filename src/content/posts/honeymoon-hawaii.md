@@ -7,7 +7,7 @@ region: "미국"
 places: "오아후 · 마우이"
 flight: "직항 약 8~9시간"
 date: 2026-12-15
-image: images/catalog/hawaii-halekulani.jpg
+image: images/catalog/hawaii-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "할레쿨라니"

@@ -19,9 +19,9 @@ export interface HomeItem {
 
 export const homeItems: HomeItem[] = [
   // 대형가전
-  { id: 'tv', label: 'TV', group: 'big', kinds: ['TV'], image: 'images/products/tv.jpg', desc: '거실 크기에 맞는 화면 크기와 패널 고르기' },
-  { id: 'washer', label: '세탁기·건조기', group: 'big', kinds: ['세탁·건조', '세탁기', '건조기'], image: 'images/products/washer-combo.jpg', desc: '일체형 콤보와 세탁기·건조기 세트' },
-  { id: 'fridge', label: '냉장고', group: 'big', kinds: ['냉장고'], image: 'images/products/fridge-french-door.jpg', desc: '양문형·4도어 용량과 설치 공간' },
+  { id: 'tv', label: 'TV', group: 'big', kinds: ['TV'], desc: '거실 크기에 맞는 화면 크기와 패널 고르기' },
+  { id: 'washer', label: '세탁기·건조기', group: 'big', kinds: ['세탁·건조', '세탁기', '건조기'], desc: '일체형 콤보와 세탁기·건조기 세트' },
+  { id: 'fridge', label: '냉장고', group: 'big', kinds: ['냉장고'], desc: '양문형·4도어 용량과 설치 공간' },
   { id: 'kimchi', label: '김치냉장고', group: 'big', kinds: ['김치냉장고'], desc: '스탠드형·뚜껑형 김치냉장고' },
   { id: 'aircon', label: '에어컨', group: 'big', kinds: ['에어컨'], desc: '스탠드·벽걸이, 2in1 세트' },
   // 주방가전
@@ -34,7 +34,7 @@ export const homeItems: HomeItem[] = [
   { id: 'waterpurifier', label: '정수기', group: 'kitchen', kinds: ['정수기'], desc: '직수형 냉온정수기' },
   { id: 'blender', label: '믹서기·토스터', group: 'kitchen', kinds: ['믹서기', '블렌더', '토스터'], desc: '블렌더와 토스터 등 소형 주방가전' },
   // 생활가전
-  { id: 'robot', label: '로봇청소기', group: 'life', kinds: ['로봇청소기'], image: 'images/products/robot-vacuum-white.jpg', desc: '물걸레·자동 먼지 비움 올인원' },
+  { id: 'robot', label: '로봇청소기', group: 'life', kinds: ['로봇청소기'], desc: '물걸레·자동 먼지 비움 올인원' },
   { id: 'vacuum', label: '무선청소기', group: 'life', kinds: ['무선청소기', '청소기'], desc: '스틱형 무선청소기' },
   { id: 'airpurifier', label: '공기청정기', group: 'life', kinds: ['공기청정기'], desc: '거실용 공기청정기' },
   { id: 'styler', label: '의류관리기·스팀다리미', group: 'life', kinds: ['의류관리기', '스팀다리미', '다리미'], desc: '의류관리기와 스팀다리미' },
@@ -42,10 +42,10 @@ export const homeItems: HomeItem[] = [
   { id: 'fan', label: '선풍기·서큘레이터', group: 'life', kinds: ['선풍기', '서큘레이터'], desc: 'BLDC 선풍기와 서큘레이터' },
   // 가구
   { id: 'bed', label: '침대·매트리스', group: 'furniture', kinds: ['매트리스', '침대 프레임', '침대'], image: 'images/products/mattress-bedroom.jpg', desc: '매트리스와 프레임, 퀸·킹 사이즈' },
-  { id: 'sofa', label: '소파', group: 'furniture', kinds: ['소파'], image: 'images/products/sofa-fabric.jpg', desc: '생활방수 패브릭·가죽 3인용' },
-  { id: 'table', label: '식탁', group: 'furniture', kinds: ['식탁'], image: 'images/products/dining-table-ceramic.jpg', desc: '2~4인용 세라믹·원목 식탁' },
-  { id: 'storage', label: '옷장·드레스룸', group: 'furniture', kinds: ['수납', '드레스룸'], image: 'images/products/wardrobe-sliding.jpg', desc: '슬라이딩 옷장과 시스템 행거' },
-  { id: 'living', label: '거실장', group: 'furniture', kinds: ['거실장'], image: 'images/products/tv-stand.jpg', desc: 'TV 거실장·수납장' },
+  { id: 'sofa', label: '소파', group: 'furniture', kinds: ['소파'], desc: '생활방수 패브릭·가죽 3인용' },
+  { id: 'table', label: '식탁', group: 'furniture', kinds: ['식탁'], desc: '2~4인용 세라믹·원목 식탁' },
+  { id: 'storage', label: '옷장·드레스룸', group: 'furniture', kinds: ['수납', '드레스룸'], desc: '슬라이딩 옷장과 시스템 행거' },
+  { id: 'living', label: '거실장', group: 'furniture', kinds: ['거실장'], desc: 'TV 거실장·수납장' },
   { id: 'nightstand', label: '협탁', group: 'furniture', kinds: ['협탁'], desc: '침대 옆 협탁·사이드테이블' },
   { id: 'vanity', label: '화장대', group: 'furniture', kinds: ['화장대'], desc: '수납형·스툴 포함 화장대' },
   { id: 'desk', label: '책상·의자', group: 'furniture', kinds: ['책상', '의자'], desc: '홈오피스 책상과 의자' },

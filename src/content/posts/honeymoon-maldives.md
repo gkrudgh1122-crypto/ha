@@ -7,7 +7,7 @@ region: "인도양"
 places: "말레 · 남아리 아톨 · 수상 리조트"
 flight: "경유 약 10~14시간"
 date: 2026-12-15
-image: images/catalog/maldives-conrad.jpg
+image: images/catalog/maldives-cover.jpg
 # 숙소마다 agoda / tripcom 에 제휴 링크를 넣으면 버튼이 켜져요.
 stays:
   - name: "콘래드 몰디브 랑갈리 아일랜드"

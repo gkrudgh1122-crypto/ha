@@ -93,3 +93,13 @@
 
 - 가로 900px 기준으로 줄이고 JPEG 품질을 조정해 한 장당 31~320KB로 맞췄어(72장 합계 약 10.0MB).
 - 카드 썸네일은 CSS에서 4:3 비율로 잘라 보여 주기 때문에 세로 사진도 함께 써도 돼.
+
+## 2026-12-16 신혼여행 글 표지 (숙소 사진과 겹치지 않게 새로, Pexels License)
+
+| 파일 | 원본 |
+|---|---|
+| `bali-cover.jpg` | https://www.pexels.com/photo/29655839/ |
+| `maldives-cover.jpg` | https://www.pexels.com/photo/28843928/ |
+| `cancun-cover.jpg` | https://www.pexels.com/photo/20210498/ |
+| `hawaii-cover.jpg` | https://www.pexels.com/photo/28134951/ |
+| `europe-cover.jpg` | https://www.pexels.com/photo/28937070/ |

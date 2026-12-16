@@ -3,7 +3,7 @@ title: "신혼집 가성비 혼수 가전·가구 추천: TV, 세탁·건조, �
 description: "신혼부부가 가장 먼저 장만하는 다섯 가지 품목을 가성비 기준으로 정리했어요."
 category: home
 date: 2026-12-15
-image: images/products/washer-combo.jpg
+image: images/posts/budget-wedding-appliances.jpg
 # coupang 에 쿠팡 파트너스 링크를 넣으면 버튼이 켜져요. (오늘의집 링크는 ohou)
 products:
   - name: "삼성전자 25년형 65인치 슬림형 4K UHD LED 스마트 TV 65U8000F"

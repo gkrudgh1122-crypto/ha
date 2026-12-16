@@ -341,11 +341,17 @@ export const sdmGroups: Group[] = [
     ],
   },
 ];
-// 사진이 없는 스드메 업체 카드에 분위기 예시 사진(Pexels)을 순서대로 붙여요. 업체 실제 사진이 아니라는 배지가 자동으로 나와요
-const sdmPhotoCount: Record<string, number> = { studio: 4, dress: 3, makeup: 2, snap: 3 };
+// 스드메 업체 카드 분위기 예시 사진(Pexels). 사진 한 장은 사이트 전체에서 한 곳에만 써요(중복 금지, scripts/check-images.mjs가 빌드 때 검사).
+// 사진이 모자란 업체는 사진 없이 글 카드로 보여요. 업체 실제 사진이 아니라는 배지가 자동으로 나와요
+const sdmPhotos: Record<string, string[]> = {
+  studio: ['images/vendors/sdm-studio-1.jpg', 'images/vendors/sdm-studio-2.jpg'],
+  dress: ['images/vendors/sdm-dress-1.jpg', 'images/vendors/sdm-dress-2.jpg'],
+  makeup: ['images/vendors/sdm-makeup-1.jpg', 'images/vendors/sdm-makeup-2.jpg'],
+  snap: ['images/vendors/sdm-snap-1.jpg'],
+};
 for (const g of sdmGroups) {
-  const n = sdmPhotoCount[g.id];
-  if (n) g.items.forEach((p, i) => { if (!p.image) p.image = `images/vendors/sdm-${g.id}-${(i % n) + 1}.jpg`; });
+  const list = sdmPhotos[g.id] ?? [];
+  g.items.forEach((p, i) => { if (!p.image && list[i]) p.image = list[i]; });
 }
 
 
@@ -651,8 +657,9 @@ export const hanbokGroups: Group[] = [
     ],
   },
 ];
-// 혼주한복 업체: 한복 분위기 사진 3장을 돌려 써요
-for (const g of hanbokGroups) g.items.forEach((p, i) => { if (!p.image) p.image = `images/vendors/hanbok-${(i % 3) + 1}.jpg`; });
+// 혼주한복 업체: 한복 분위기 사진을 업체마다 한 장씩(돌려 쓰지 않아요)
+const hanbokPhotos = ['images/vendors/hanbok-1.jpg', 'images/vendors/hanbok-2.jpg', 'images/vendors/hanbok-3.jpg'];
+for (const g of hanbokGroups) g.items.forEach((p, i) => { if (!p.image && hanbokPhotos[i]) p.image = hanbokPhotos[i]; });
 
 export interface HallEntry { slug: string; group: Group; place: Place }
 

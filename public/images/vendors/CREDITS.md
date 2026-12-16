@@ -71,3 +71,23 @@
 | `posts/sdm-guide.jpg` | https://www.pexels.com/photo/5729053/ |
 | `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/14938770/ |
 | `posts/seoul-public-wedding.jpg` | https://www.pexels.com/photo/12176008/ |
+
+## 2026-12-16 중복 사진 정리 (현재 기준, Pexels License)
+
+같은 사진은 사이트 전체에서 한 곳에만 써요. `npm run build` 전에 `scripts/check-images.mjs`가 경로 중복·내용 중복·거의 같은 사진을 검사하고, 걸리면 빌드가 멈춰요. 위 표에서 지운 파일(studio-3·4, dress-3, snap-2·3)은 더 이상 없어요.
+
+| 파일 | 원본 |
+|---|---|
+| `vendors/sdm-studio-1.jpg` | https://www.pexels.com/photo/2835315/ |
+| `vendors/sdm-studio-2.jpg` | https://www.pexels.com/photo/15970688/ |
+| `vendors/sdm-dress-1.jpg` | https://www.pexels.com/photo/20370001/ |
+| `vendors/sdm-dress-2.jpg` | https://www.pexels.com/photo/27910023/ |
+| `vendors/sdm-makeup-1.jpg` | https://www.pexels.com/photo/5729222/ |
+| `vendors/sdm-makeup-2.jpg` | https://www.pexels.com/photo/16799888/ |
+| `vendors/sdm-snap-1.jpg` | https://www.pexels.com/photo/9061879/ |
+| `vendors/hanbok-1.jpg` | https://www.pexels.com/photo/14938770/ |
+| `vendors/hanbok-2.jpg` | https://www.pexels.com/photo/31743256/ |
+| `vendors/hanbok-3.jpg` | https://www.pexels.com/photo/15053734/ |
+| `posts/hanbok-guide.jpg` | https://www.pexels.com/photo/19751380/ |
+| `posts/budget-newlywed-furniture.jpg` | https://www.pexels.com/photo/19399818/ |
+| `posts/budget-wedding-appliances.jpg` | https://www.pexels.com/photo/32913099/ |
