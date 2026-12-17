@@ -1,5 +1,5 @@
 ---
-title: "신혼집 가구 가성비 비교: 침대·소파·식탁·거실장·화장대·조명 51개"
+title: "신혼집 가구 가성비 비교: 침대·소파·식탁·거실장·화장대·조명 37개"
 description: "신혼집에 들어가는 침대·매트리스, 소파, 식탁, 거실장, 협탁, 화장대, 책상·의자, 침구·커튼, 드레스룸 가구를 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -55,20 +55,6 @@ products:
     price: 267300
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw9VTQKvFk"
-  - name: "퍼리든 뮤즈 패브릭 2인용 소파 + 쿠션 2p + 스툴 (그레이)"
-    image: "images/products/sofa-2seat-with-stool.jpg"
-    kind: "소파"
-    point: "2인+스툴 · 좁은 거실용"
-    price: 185000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9XbC19Eq"
-  - name: "레이디가구 반달 기능성 패브릭 소파 3인용 (쿠션 증정)"
-    image: "images/products/sofa-curved-3seat-cream.jpg"
-    kind: "소파"
-    point: "3인 · 생활방수 기능성 패브릭"
-    price: 794000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw97eqNqDY"
   - name: "퍼리든 도프트 타원 세라믹 식탁 1400"
     image: "images/products/table-oval-ceramic-1400.jpg"
     kind: "식탁"
@@ -139,13 +125,6 @@ products:
     price: 224050
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxaQ2WiLK0"
-  - name: "웰퍼니쳐 시트린 템바보드 2000 거실장"
-    image: "images/products/console-temba-2000.jpg"
-    kind: "거실장"
-    point: "2000 · 템바보드 · 4서랍 · 방문설치"
-    price: 185000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxaSpVywMK"
   - name: "이케아 KNARREVIK 크나레비크 침대협탁"
     image: "images/products/nightstand-light-steel.jpg"
     kind: "협탁"
@@ -202,27 +181,6 @@ products:
     price: 189000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxbfnCoZ88"
-  - name: "파로마 코니2 라운드 거울 틈새화장대 스툴세트"
-    image: "images/products/vanity-round-mirror-stool.jpg"
-    kind: "화장대"
-    point: "틈새 수납 · 라운드 거울 · 스툴 포함"
-    price: 181000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbidulSEe"
-  - name: "보루네오 마르체 헤이 밀리 콘솔 수납 화장대 거울세트 800"
-    image: "images/products/vanity-console-mirror-800.jpg"
-    kind: "화장대"
-    point: "800mm 콘솔형 · 수납+거울세트"
-    price: 129000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbjwl2K7M"
-  - name: "원마인드 비비 화장대 와이드체스트 서랍장 + 입식 ㄱ자 받침대"
-    image: "images/products/vanity-wide-chest-set.jpg"
-    kind: "화장대"
-    point: "와이드 서랍장 · 입식 ㄱ자 · 프리미엄 수납"
-    price: 159000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbmiI6imO"
   - name: "코멧 공간을 활용하는 철제 접이식 스틸 테이블 책상 800 (화이트)"
     image: "images/products/desk-folding-steel-800.jpg"
     kind: "책상"
@@ -265,27 +223,6 @@ products:
     price: 117960
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxbNas7rjg"
-  - name: "파르페by알레르망 알러지케어 페이드 다운필 차렵이불 세트 (Q)"
-    image: "images/products/bedding-quilt-beige.jpg"
-    kind: "이불"
-    point: "가성비 다운필 차렵이불 · 베개커버 포함"
-    price: 88330
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbPUPBj2q"
-  - name: "파르페by알레르망 알러지케어 빈스 차렵이불 침구세트 (Q)"
-    image: "images/products/bedding-quilt-navy.jpg"
-    kind: "이불"
-    point: "먼지·진드기 케어 · 사계절 차렵이불"
-    price: 65900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbRbDkKKy"
-  - name: "파르페by알레르망 플러피 모달 무봉제 간절기 차렵이불세트 (Q)"
-    image: "images/products/bedding-quilt-modal-ivory.jpg"
-    kind: "이불"
-    point: "모달 무봉제 · 부드러운 간절기용"
-    price: 106450
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbSCbNQgm"
   - name: "코멧 홈 단열 아일렛 암막 커튼 2개입"
     image: "images/products/curtain-blackout-2panel.jpg"
     kind: "커튼"
@@ -300,13 +237,6 @@ products:
     price: 49460
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxbVDlJZee"
-  - name: "지나송 트윌 형상기억 아일렛형 암막커튼 2p + 볼로프 2p 세트"
-    image: "images/products/curtain-blackout-twirl.jpg"
-    kind: "커튼"
-    point: "형상기억 아일렛 · 2p 세트 · 프리미엄"
-    price: 93470
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxbW5DYoi4"
   - name: "꽃잎 스탠드 조명 무드등 거실 독서등 플로어"
     image: "images/products/lamp-flower-petal-floor.jpg"
     kind: "스탠드"
@@ -335,34 +265,6 @@ products:
     price: 58050
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxWbiwxJcq"
-  - name: "루네 테이블 LED 무드등 침실 인테리어 탁상 수면등"
-    image: "images/products/lamp-rune-table-red.jpg"
-    kind: "조명"
-    point: "밝기·컬러 조절 가능한 탁상 수면등"
-    price: 29900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWcET647w"
-  - name: "도르리 머쉬룸 버섯조명 플라워팟 무드등 감성 조명 LED조명 테이블램프 단스탠드"
-    image: "images/products/lamp-dorri-mushroom-pot.jpg"
-    kind: "스탠드"
-    point: "머쉬룸 디자인 단스탠드 · 협탁 위 포인트 조명"
-    price: 14900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWeciVSNw"
-  - name: "레토 무선 갓 LED 스탠드 무드등"
-    image: "images/products/lamp-reto-cordless-white.jpg"
-    kind: "스탠드"
-    point: "무선·리모컨·밝기조절 · 침대 옆 조작"
-    price: 9950
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWlRLIrT2"
-  - name: "히즈엔 무선 수면 무드등 led 테이블 조명"
-    image: "images/products/lamp-hizn-round-mood.jpg"
-    kind: "조명"
-    point: "리모컨 포함 무선 테이블 조명 · KC인증"
-    price: 7990
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWnperZvg"
 ---
 
 가구는 한 번 사면 이사할 때까지 쓰는 경우가 많아요. 그래서 **비싼 브랜드보다 사이즈와 소재**를 먼저 정하는 게 가성비의 핵심이에요. 침대와 소파는 하루에 오래 닿는 물건이라 쿠션감과 관리 방법을, 식탁은 상판 소재를, 거실장·화장대는 벽 길이와 수납량을 먼저 보면 실패가 적어요. 침구와 커튼은 재질과 차단율이 가격 차이를 가장 크게 만들어요.

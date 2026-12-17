@@ -11,6 +11,8 @@ const keys = Object.keys(factLabels) as FactKey[];
 const TBD = '상담 시 확인';
 const hp = p.hallPrice;
 const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
+const lightTone = (t: string) => (t.includes('어두운') ? 'dark' : t.includes('야외') ? 'out' : 'bright');
+const lights = p.light ? p.light.split('·').map((t: string) => t.trim()).filter(Boolean) : [];
 const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
 const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 분위기, 식사, 단독홀 여부, 폐백실, 주차 등.`;
 ---
@@ -22,6 +24,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       </p>
       <p class="v-top">{p.type && <span>{p.type}</span>}{p.area && <span class="v-area">{p.area}</span>}</p>
       <h1>{p.name}</h1>
+      {lights.length > 0 && <p class="light-chips v-lights">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</p>}
       {p.desc && <p class="v-desc">{p.desc}</p>}
       {p.halls?.length ? <p class="v-halls">세부 홀: <b>{p.halls.join(' · ')}</b></p> : null}
       <table class="v-table">
@@ -32,7 +35,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
             : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
-          <tr><th>홀 분위기</th><td>{p.light ?? <span class="tbd">{TBD}</span>}</td></tr>
+          <tr><th>홀 분위기</th><td>{lights.length ? <span class="light-chips">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</span> : <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
             <td>{p.meal
@@ -85,10 +88,21 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }
   .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
   .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }
-  .v-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .v-table th, .v-table td { border-top: 1px solid var(--line); padding: 13px 10px; text-align: left; vertical-align: top; }
-  .v-table tr:last-child th, .v-table tr:last-child td { border-bottom: 1px solid var(--line); }
-  .v-table th { width: 150px; color: var(--muted); font-weight: 500; background: #faf8f6; }
+  .venue h1 { background: linear-gradient(120deg, #1d2a24 0%, #2f4a3e 60%, #5b7a5f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .v-lights { margin: 0 0 14px; }
+  .light-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .lc-bright { background: linear-gradient(135deg, #fffaf0 0%, #fde9c4 100%); color: #8a5a12; border: 1px solid #f1d9a8; }
+  .lc-bright::before { content: '☀'; }
+  .lc-dark { background: linear-gradient(135deg, #3d3a5c 0%, #1e2638 100%); color: #f3eefc; border: 1px solid #2c2f48; }
+  .lc-dark::before { content: '✦'; color: #d8c38a; }
+  .lc-out { background: linear-gradient(135deg, #eef8ea 0%, #cfe8c6 100%); color: #2f5b2a; border: 1px solid #bcdcb1; }
+  .lc-out::before { content: '❀'; }
+  .v-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; border: 1px solid #e4ddcf; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #ffffff 0%, #fbf8f2 60%, #f1f4ee 100%); box-shadow: 0 10px 28px -18px rgba(47,74,62,.35); }
+  .v-table th, .v-table td { border-top: 1px solid rgba(47,74,62,.09); padding: 14px 14px; text-align: left; vertical-align: top; }
+  .v-table tr:first-child th, .v-table tr:first-child td { border-top: 0; }
+  .v-table th { width: 150px; color: #4f6357; font-weight: 700; font-size: 14px; background: linear-gradient(90deg, rgba(227,232,224,.85) 0%, rgba(227,232,224,.25) 100%); }
+  .v-tel { background: linear-gradient(135deg, #2f4a3e 0%, #456b58 100%) !important; }
   .v-table small { color: var(--faint); margin-left: 6px; }
   .stars { color: #d49a2a; letter-spacing: 1px; }
   .tbd { color: var(--faint); }

@@ -24,6 +24,9 @@ const sections: { id: string; title: string; note?: string; empty: boolean; entr
 const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
 // 출처 시기 '2026-12' → '2026년 12월' 로 보여 줘요
 const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
+// 홀 분위기 배지: '밝은 홀·야외' → 칩 두 개
+const lightTone = (t: string) => (t.includes('어두운') ? 'dark' : t.includes('야외') ? 'out' : 'bright');
+const lights = (l?: string) => (l ? l.split('·').map((t) => t.trim()).filter(Boolean) : []);
 const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
 ---
 <div class="directory">
@@ -40,7 +43,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {sec.entries.map(({ g, p, i }) => (
-          <div class="dir-card" data-snap={p.snapType}>
+          <div class={detailBase ? 'dir-card is-hall' : 'dir-card'} data-snap={p.snapType}>
             <div class="dir-top">
               {p.type && <span class="dir-type">{p.type}</span>}
               {p.area && <span class="dir-area">{p.area}</span>}
@@ -48,12 +51,16 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
             {detailBase
               ? <strong><a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a></strong>
               : <strong>{p.name}</strong>}
+            {lights(p.light).length > 0 && (
+              <div class="light-chips" aria-label="홀 분위기">
+                {lights(p.light).map((t) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}
+              </div>
+            )}
             {p.desc && <p>{p.desc}</p>}
             {g.rated && (() => {
               // 확인된 정보만 보여 줘요. 없는 칸은 "확인 중" 대신 아예 숨겨요
               const hp = p.hallPrice;
               const rows: [string, string][] = [];
-              if (p.light) rows.push(['홀', p.light]);
               if (hp) rows.push(['대관비', hp.rental === 0 ? '무료' : `정가 ${won(hp.rental)}~`]);
               if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
               else if (hp) rows.push(['식대', '대관비에 포함']);
@@ -150,6 +157,27 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
   .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
   .dir-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .dir-card.is-hall { position: relative; overflow: hidden; border: 1px solid #e4ddcf; border-radius: 16px; padding: 20px 20px 18px; background: linear-gradient(160deg, #ffffff 0%, #fbf8f2 55%, #f1f4ee 100%); box-shadow: 0 1px 2px rgba(47,74,62,.06), 0 8px 24px -14px rgba(47,74,62,.28); transition: transform .18s ease, box-shadow .18s ease; }
+  .dir-card.is-hall::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #2f4a3e 0%, #6f8f6a 50%, #c9a96a 100%); }
+  .dir-card.is-hall:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(47,74,62,.08), 0 16px 32px -16px rgba(47,74,62,.38); }
+  .is-hall .dir-type { padding: 2px 9px; border-radius: 999px; background: linear-gradient(135deg, #2f4a3e, #4d6d5c); color: #fff; font-weight: 700; }
+  .is-hall .dir-area { padding: 2px 0; }
+  .is-hall strong { font-size: 22px; background: linear-gradient(120deg, #1d2a24 0%, #2f4a3e 60%, #5b7a5f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .is-hall .dir-name:hover { color: transparent; text-decoration: underline; text-decoration-color: #c9a96a; }
+  .light-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: -.1px; }
+  .light-chip::before { font-size: 12px; }
+  .lc-bright { background: linear-gradient(135deg, #fffaf0 0%, #fde9c4 100%); color: #8a5a12; border: 1px solid #f1d9a8; }
+  .lc-bright::before { content: '☀'; }
+  .lc-dark { background: linear-gradient(135deg, #3d3a5c 0%, #1e2638 100%); color: #f3eefc; border: 1px solid #2c2f48; }
+  .lc-dark::before { content: '✦'; color: #d8c38a; }
+  .lc-out { background: linear-gradient(135deg, #eef8ea 0%, #cfe8c6 100%); color: #2f5b2a; border: 1px solid #bcdcb1; }
+  .lc-out::before { content: '❀'; }
+  .is-hall .dir-facts { margin-top: 8px; padding: 12px 14px; gap: 7px; border-radius: 12px; background: linear-gradient(135deg, rgba(227,232,224,.65) 0%, rgba(251,246,236,.9) 100%); border: 1px solid rgba(47,74,62,.10); }
+  .is-hall .dir-facts dt { width: 62px; font-size: 13px; color: #6f7a70; }
+  .is-hall .dir-facts dd { font-weight: 700; color: #22322a; }
+  .is-hall .dir-tel { background: linear-gradient(135deg, #2f4a3e 0%, #456b58 100%); box-shadow: 0 6px 14px -8px rgba(47,74,62,.6); }
+  .is-hall .cart-btn { border-radius: 10px; }
   .dir-card.has-photo { padding-top: 0; overflow: hidden; }
   .dir-photo { position: relative; display: block; margin: 0 -18px 6px; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, #f6ece6, #efe3f0); }
   .dir-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

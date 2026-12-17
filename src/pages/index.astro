@@ -28,7 +28,7 @@ const by = (c: string) => {
   return list.slice(0, 4);
 };
 // 첫 화면 웨딩홀 미리보기: 지역마다 첫 번째 식장 (상세 페이지·장바구니 번호가 그대로 맞도록 0번만 잘라요)
-const featuredIds = ['seoul-gangnam', 'seoul-central', 'gyeonggi-suwon', 'gyeonggi-seongnam'];
+const featuredIds = ['seoul', 'suwon', 'seongnam', 'incheon'];
 const featuredHalls = hallGroups.filter((g) => featuredIds.includes(g.id) && g.items.length);
 // 지역마다 확인된 정보(정가·보증인원·홀 분위기)가 가장 많은 식장을 첫 화면에 보여 줘요
 const infoScore = (p: (typeof hallGroups)[number]['items'][number]) => (p.hallPrice ? 2 : 0) + (p.hallPrice?.minGuests ? 1 : 0) + (p.light ? 1 : 0) + (p.meal ? 1 : 0);

@@ -1,5 +1,5 @@
 ---
-title: "신혼집 대형가전 가성비 비교: TV·세탁기·건조기·냉장고·김치냉장고·에어컨 36개"
+title: "신혼집 대형가전 가성비 비교: TV·세탁기·건조기·냉장고·김치냉장고·에어컨 20개"
 description: "신혼집에 먼저 들어가는 대형가전을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -20,13 +20,6 @@ products:
     price: 1299950
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw6PEQP3rU"
-  - name: "LG전자 25년형 55인치 나노셀 4K UHD 55NANO80AEA (방문설치, 스탠드형)"
-    image: "images/products/tv-55-nanocell-console.jpg"
-    kind: "TV"
-    point: "55인치 나노셀 · 색 표현력 강화"
-    price: 1739000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw6M0YB1CC"
   - name: "삼성전자 55인치 QLED 4K 스마트 TV KQ55QD70AFXKR"
     image: "images/products/tv-55-qled-qd70.jpg"
     kind: "TV"
@@ -41,13 +34,6 @@ products:
     price: 906720
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw9svm4a4q"
-  - name: "LG전자 65인치 QNED 4K 스마트 TV 65QNED80TKA"
-    image: "images/products/tv-65-qned-edge.jpg"
-    kind: "TV"
-    point: "65인치 QNED 4K 프리미엄"
-    price: 886770
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9tOBvdxA"
   - name: "LG전자 통돌이 세탁기 19kg T19MX8A (방문설치)"
     image: "images/products/washer-topload-19kg.jpg"
     kind: "세탁기"
@@ -62,13 +48,6 @@ products:
     price: 931660
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw6WdbFBGC"
-  - name: "LG전자 트롬 오브제컬렉션 드럼세탁기 25kg FX25EF (방문설치)"
-    image: "images/products/washer-drum-beige-25kg.jpg"
-    kind: "세탁기"
-    point: "25kg 대용량 · 스팀살균·세제자동투입"
-    price: 2290000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw640xrUl2"
   - name: "삼성전자 인버터 건조기 9kg DV90T5540BV (방문설치)"
     image: "images/products/dryer-9kg-white.jpg"
     kind: "건조기"
@@ -76,13 +55,6 @@ products:
     price: 703880
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw6U0xpKgf"
-  - name: "LG전자 트롬 건조기 10kg RH10WTA (방문설치)"
-    image: "images/products/dryer-10kg-white.jpg"
-    kind: "건조기"
-    point: "10kg 히트펌프 · 실속형 건조기"
-    price: 1146070
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw6Xtu3LmC"
   - name: "삼성전자 비스포크 AI 건조기 20kg DV20CB8600BW (방문설치)"
     image: "images/products/dryer-20kg-graphite.jpg"
     kind: "건조기"
@@ -90,13 +62,6 @@ products:
     price: 1225500
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw6Y0QzSge"
-  - name: "LG전자 트롬 오브제컬렉션 건조기 20kg RD20WSQ (방문설치)"
-    image: "images/products/dryer-20kg-beige.jpg"
-    kind: "건조기"
-    point: "20kg 듀얼 인버터 히트펌프 · 트루스팀"
-    price: 1469800
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw672Z7MqW"
   - name: "삼성전자 일반형 2도어 냉장고 615L RT62A7049S9 (방문설치)"
     image: "images/products/fridge-2door-large.jpg"
     kind: "냉장고"
@@ -118,20 +83,6 @@ products:
     price: 1389990
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7b1mwGMC"
-  - name: "삼성전자 비스포크 AI 4도어 냉장고 905L RM70F90R2ZD (방문설치)"
-    image: "images/products/fridge-4door-white.jpg"
-    kind: "냉장고"
-    point: "905L 4도어 · 트리플 독립냉각 · AI 절약모드"
-    price: 1696700
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7iWEfVTM"
-  - name: "삼성전자 비스포크 양문형 냉장고 651L RS70F65Q2Y (방문설치)"
-    image: "images/products/fridge-side-by-side-tall.jpg"
-    kind: "냉장고"
-    point: "651L 양문형 · AI 인버터 컴프레서"
-    price: 1737000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7aHa4Jye"
   - name: "LG전자 디오스 AI 오브제컬렉션 4도어 냉장고 870L T876MQQ1H1 (방문설치)"
     image: "images/products/fridge-4door-gray.jpg"
     kind: "냉장고"
@@ -139,20 +90,6 @@ products:
     price: 2179000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7hvqzXVc"
-  - name: "LG전자 디오스 오브제컬렉션 매직스페이스 4도어 냉장고 T875MHH111 (방문설치)"
-    image: "images/products/fridge-4door-beige.jpg"
-    kind: "냉장고"
-    point: "870L 4도어 · 매직스페이스 도어"
-    price: 2281900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7f9C1EQK"
-  - name: "삼성전자 비스포크 키친핏 4도어 냉장고 RM70F63R2ZG (방문설치)"
-    image: "images/products/fridge-built-in-4door.jpg"
-    kind: "냉장고"
-    point: "키친핏 맥스 4도어 · 좌우 틈새 최소화"
-    price: 2499000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7eMPm2YC"
   - name: "삼성전자 김치플러스 뚜껑형 김치냉장고 126L RP13C1022S9 (방문설치)"
     image: "images/products/kimchi-small-lid.jpg"
     kind: "김치냉장고"
@@ -181,41 +118,6 @@ products:
     price: 826340
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7sEthtwO"
-  - name: "LG전자 오브제 324L 컨버터블 세트 메탈 김치냉장고 Z323MEF (방문설치)"
-    image: "images/products/kimchi-convertible-metal.jpg"
-    kind: "김치냉장고"
-    point: "324L 스탠드형 · 컨버터블 수납"
-    price: 996930
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7wIYS4gS"
-  - name: "삼성전자 김치플러스 스탠드형 김치냉장고 328L RQ33DG71J3S9 (방문설치)"
-    image: "images/products/kimchi-stand-3door.jpg"
-    kind: "김치냉장고"
-    point: "328L 스탠드형 · 메탈쿨링"
-    price: 1660000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7x6K0eQK"
-  - name: "삼성전자 비스포크 스탠드형 김치냉장고 490L RQ49DG90X2EW (방문설치)"
-    image: "images/products/kimchi-stand-4door-large.jpg"
-    kind: "김치냉장고"
-    point: "490L 4도어 스탠드형 · 비스포크 패널"
-    price: 1748440
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7APDceIu"
-  - name: "LG전자 오브제컬렉션 스탠드형 김치냉장고 402L Z403MEEF53 (방문설치)"
-    image: "images/products/kimchi-stand-4door-metal.jpg"
-    kind: "김치냉장고"
-    point: "402L 스탠드형 · 칸별 온도조절"
-    price: 1915000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7zltq5Ho"
-  - name: "삼성전자 비스포크 김치플러스 스탠드형 313L RQ33C74A1AP"
-    image: "images/products/kimchi-stand-313l.jpg"
-    kind: "김치냉장고"
-    point: "313L 3도어 메탈쿨링"
-    price: 1397410
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9xHnBvcy"
   - name: "삼성전자 무풍 벽걸이 에어컨 6평형 AR06D1150HZT"
     image: "images/products/aircon-wall-6py.jpg"
     kind: "에어컨"
@@ -237,13 +139,6 @@ products:
     price: 1040000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7Med3FoO"
-  - name: "삼성전자 비스포크 AI 무풍갤러리 2in1 에어컨 17평형+6평형 AF80F17D22WN"
-    image: "images/products/aircon-stand-gallery-charcoal.jpg"
-    kind: "에어컨"
-    point: "17+6평형 2in1 · 무풍 갤러리 디자인"
-    price: 1150000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7Rt1RBtI"
   - name: "LG전자 휘센 오브제컬렉션 쿨 스탠드 에어컨 17평형 FQ17FC1EC1 (기본설치 포함)"
     image: "images/products/aircon-stand-17-white.jpg"
     kind: "에어컨"
@@ -251,13 +146,6 @@ products:
     price: 1625000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw7KSet9MW"
-  - name: "LG전자 휘센 오브제컬렉션 쿨 사계절 에어컨 2in1 FW16FC1EA2 (16평형+6평형, 실외기 포함)"
-    image: "images/products/aircon-2in1-set.jpg"
-    kind: "에어컨"
-    point: "16+6평형 2in1 · 사계절 냉난방"
-    price: 2560000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw7Qc11UXc"
 ---
 
 결혼식장과 스드메 계약이 끝나면 다음은 혼수예요. 그중에서도 TV·세탁기·건조기·냉장고·김치냉장고·에어컨은 금액이 크고 설치 조건이 까다로워서, 한 번에 몰아 사기보다 품목마다 기준을 정해 두는 게 좋아요.

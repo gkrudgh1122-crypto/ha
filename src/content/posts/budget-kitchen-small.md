@@ -1,5 +1,5 @@
 ---
-title: "신혼 주방 소형가전·용기·컵 가성비 비교: 인덕션·정수기·블렌더·착즙기·제빵기·밀폐용기·머그·텀블러 65개"
+title: "신혼 주방 소형가전·용기·컵 가성비 비교: 인덕션·정수기·블렌더·착즙기·제빵기·밀폐용기·머그·텀블러 32개"
 description: "신혼 주방에 필요한 인덕션·전기레인지, 정수기, 블렌더·믹서기·토스터, 착즙기·제빵기, 밀폐용기, 컵·머그·유리잔, 조리도구·주방소품을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -20,13 +20,6 @@ products:
     price: 380640
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxd2R6vuPQ"
-  - name: "웰치 인덕션 빌트인 하이라이트 3구 전기레인지 KR-307TC"
-    image: "images/products/electric-range-hybrid-3.jpg"
-    kind: "전기레인지"
-    point: "인덕션·하이라이트 하이브리드 3구 빌트인"
-    price: 295000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxd4fyHTqu"
   - name: "쿠쿠 프리존 인덕션 레인지 2구 CIR-G301FHS"
     image: "images/products/induction-2burner-freezone.jpg"
     kind: "인덕션"
@@ -41,41 +34,6 @@ products:
     price: 81990
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxd67neGrs"
-  - name: "한샘 MSYS 3구 인덕션 전기레인지"
-    image: "images/products/induction-3burner-hanssem.jpg"
-    kind: "인덕션"
-    point: "3구 터치식, 타공 560x480, 안전잠금"
-    price: 265000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxd8yEVS7E"
-  - name: "쿠킨 터보3 인덕션 전기레인지 1구 KEP-IH5000SKCP"
-    image: "images/products/induction-1burner-portable.jpg"
-    kind: "전기레인지"
-    point: "1구 최대출력 2,000W 탁상형"
-    price: 37810
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxd97jDhdI"
-  - name: "린나이 전기레인지 인덕션 3구 블랙 IHSG36BM 방문설치"
-    image: "images/products/induction-3burner-builtin-black.jpg"
-    kind: "인덕션"
-    point: "3구 3,400W, 에너지소비효율 1등급"
-    price: 339000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxebsZ7pVk"
-  - name: "나비엔매직 전기레인지 인덕션 3구 베이지 ERI-5053AF"
-    image: "images/products/induction-3burner-beige.jpg"
-    kind: "인덕션"
-    point: "3구 빌트인, 에너지소비효율 1등급, 어린이잠금"
-    price: 559000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxec4aEAqO"
-  - name: "린나이 인덕션 레인지 1구 IA12PS"
-    image: "images/products/induction-1burner-white.jpg"
-    kind: "인덕션"
-    point: "1구 최대출력 2,100W, 어린이잠금"
-    price: 62130
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxeenvxTIy"
   - name: "퓨어발란스 무전원 직수 정수기 카운터탑 9단계 필터링"
     image: "images/products/water-purifier-countertop-white.jpg"
     kind: "정수기"
@@ -104,20 +62,6 @@ products:
     price: 38500
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxesNwr9NI"
-  - name: "교원웰스 슈퍼쿨링 직수 냉정수기 WQ652NWR + 36개월 관리서비스 방문설치"
-    image: "images/products/water-purifier-cool-white.jpg"
-    kind: "정수기"
-    point: "직수 냉수·정수, 나노여과, 36개월 관리서비스 포함 구매형"
-    price: 696000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxeudjRVka"
-  - name: "청호나이스 OMNI plus 얼음 냉온정수기 WI-53C9600M 방문설치"
-    image: "images/products/water-purifier-ice-beige.jpg"
-    kind: "정수기"
-    point: "직수 냉·온·정수+얼음, 3년 무상케어 안내"
-    price: 1089000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxexpz3rem"
   - name: "테팔 블렌데오 플러스 블렌더 1.5L"
     image: "images/products/blender-1-5l-clear.jpg"
     kind: "블렌더"
@@ -132,13 +76,6 @@ products:
     price: 73920
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxeBAvq6hw"
-  - name: "닌자 프로페셔널 초퍼 핸드블렌더 NJ1001KR"
-    image: "images/products/chopper-hand-blender.jpg"
-    kind: "믹서기"
-    point: "200W 500ml 분리형, 다지기 용기 포함"
-    price: 49500
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxeC15iDhQ"
   - name: "발뮤다 더 토스터 K11B-BK"
     image: "images/products/toaster-oven-black.jpg"
     kind: "토스터"
@@ -153,13 +90,6 @@ products:
     price: 29600
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxeOFZKbx6"
-  - name: "필립스 토스터기 비바 컬렉션 HD2651/80 티타늄 블랙"
-    image: "images/products/toaster-2slot-black.jpg"
-    kind: "토스터"
-    point: "2구 팝업, 굽기조절 6단 이상"
-    price: 47690
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxeP25EMjA"
   - name: "prepara 브루클린 트라이탄 밀폐용기 베이지 17p 세트"
     image: "images/products/container-tritan-17p-beige.jpg"
     kind: "밀폐용기"
@@ -174,13 +104,6 @@ products:
     price: 39800
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxeUjoy7cy"
-  - name: "원터치 진공 밀폐용기 3종 세트"
-    image: "images/products/container-vacuum-3p.jpg"
-    kind: "밀폐용기"
-    point: "원터치 진공 방식으로 신선 보관에 유리"
-    price: 19900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxeVCoLXz2"
   - name: "락앤락 탑클라스 직사각 밀폐용기 2L 2개"
     image: "images/products/container-glass-2l-2p.jpg"
     kind: "밀폐용기"
@@ -195,27 +118,6 @@ products:
     price: 22440
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxeYvxeVHw"
-  - name: "락앤락 레트로마켓 스팀톡 유리용기 355ml 9P 냉동밥용기"
-    image: "images/products/container-glass-355ml-9p.jpg"
-    kind: "밀폐용기"
-    point: "355ml 유리용기 9개로 한 끼씩 냉동밥 소분"
-    price: 54400
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxe6aekhEW"
-  - name: "실리콘 냉동밥 보관용기 300ml 6팩"
-    image: "images/products/container-silicone-rice-pack-300ml-6p.jpg"
-    kind: "밀폐용기"
-    point: "실리콘 6팩으로 밥 한 공기씩 냉동 보관"
-    price: 34900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxe7AFO6h2"
-  - name: "국산 전자레인지 냉동밥 보관용기 300ml 12개"
-    image: "images/products/container-rice-300ml-12p-white.jpg"
-    kind: "밀폐용기"
-    point: "300ml 12개로 대량 소분, 전자레인지에 바로 사용"
-    price: 9900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxe8YNzDrg"
   - name: "로코홈 컬러 핸들 내열유리 머그컵 480ml 4종 세트"
     image: "images/products/mug-glass-colorful-handle-4p.jpg"
     kind: "머그"
@@ -244,41 +146,6 @@ products:
     price: 11900
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxfeFDCXFQ"
-  - name: "유리 텀블러 밀폐뚜껑·빨대 포함 400ml 2개"
-    image: "images/products/tumbler-square-lid-straw-400ml-2p.jpg"
-    kind: "컵"
-    point: "뚜껑과 빨대까지 있는 사각 유리컵 2개 구성"
-    price: 9390
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxff8WpOV2"
-  - name: "캐릭터 내열 이중머그컵 200ml 곰 2개"
-    image: "images/products/mug-double-wall-bear-200ml-2p.jpg"
-    kind: "머그"
-    point: "이중 유리 구조라 뜨거운 음료도 잡기 편함"
-    price: 9160
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfhF152rI"
-  - name: "국산 레트로 머그컵 2종 세트"
-    image: "images/products/mug-retro-2types.jpg"
-    kind: "머그"
-    point: "레트로 컬러 2종 구성, 집들이 선물용"
-    price: 30900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfi1pEvds"
-  - name: "크리스마스 산타 이중 유리컵 내열 홈카페 머그컵"
-    image: "images/products/mug-glass-santa-christmas.jpg"
-    kind: "머그"
-    point: "이중 내열 유리 시즌 디자인, 연말 홈카페용"
-    price: 8700
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfkvOQGPc"
-  - name: "오션글라스 얼루어 보르도 레드 와인잔 620ml 6개"
-    image: "images/products/wine-glass-bordeaux-620ml-6p.jpg"
-    kind: "유리잔"
-    point: "620ml 보르도 와인잔 6개, 손님 초대까지"
-    price: 37750
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfrYAo5sq"
   - name: "라쿠친 블랑 실리콘 조리도구 5p 세트 딥그린"
     image: "images/products/utensil-silicone-5p-green.jpg"
     kind: "조리도구"
@@ -286,13 +153,6 @@ products:
     price: 41250
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxftp0Xu4i"
-  - name: "퍼기 실리콘 이유식 조리도구 2종 멀티스푼·스파출라 세트"
-    image: "images/products/utensil-baby-spoon-spatula-2p.jpg"
-    kind: "조리도구"
-    point: "멀티스푼과 스파출라로 소량 조리·이유식에"
-    price: 16100
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfuHHDPdA"
   - name: "일상쏙 실리콘 조리도구 세트 국자·뒤집개"
     image: "images/products/utensil-ladle-turner-set.jpg"
     kind: "조리도구"
@@ -314,27 +174,6 @@ products:
     price: 4800
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxfyHgu5qC"
-  - name: "피킷업 주방 양념통 정리대 360도 2단 회전 트레이"
-    image: "images/products/spice-rack-rotating-2tier.jpg"
-    kind: "주방소품"
-    point: "2단 회전형이라 양념통을 한눈에 꺼냄"
-    price: 13600
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfz7qOs0a"
-  - name: "BestStar 냉장고·조리대 회전 수납 트레이"
-    image: "images/products/fridge-rotating-tray.jpg"
-    kind: "주방소품"
-    point: "냉장고와 조리대에 함께 쓰는 회전 트레이"
-    price: 9000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfBww60DA"
-  - name: "냉장고 슬라이딩 수납함 선반걸이 정리 트레이 JD001"
-    image: "images/products/fridge-sliding-bin.jpg"
-    kind: "주방소품"
-    point: "선반 아래 빈 공간을 슬라이딩 수납으로 활용"
-    price: 23800
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxfEAVxpds"
   - name: "휴롬 전동 퀵스퀴저 착즙기 CJ-B03FWH 웜화이트"
     image: "images/products/juicer-hurom-quicksqueezer-white.jpg"
     kind: "착즙기"
@@ -349,11 +188,6 @@ products:
     price: 159210
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVhiAbAB2"
-  - name: "쿠빙스 AUTO6 원액기 착즙기 KHS-650SK"
-    image: "images/products/juicer-cubings-auto6.jpg"
-    kind: "착즙기"
-    point: "자동 투입 오토 호퍼형 원액기"
-    coupang: "https://link.coupang.com/a/jxViNHyWEm"
   - name: "엔유씨 에볼루션 콜드프레스 주서 원액기 WSJ-12GMM3KC"
     image: "images/products/juicer-nuc-evo820.jpg"
     kind: "착즙기"
@@ -361,20 +195,6 @@ products:
     price: 798000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVkdrPhJc"
-  - name: "코휀하임 올스텐304 가정용 스퀴저 과일 수동 착즙기"
-    image: "images/products/juicer-cofenheim-manual-steel.jpg"
-    kind: "착즙기"
-    point: "스테인리스304 수동 스퀴저 · 조립 불필요"
-    price: 10900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVmRP7ZfM"
-  - name: "드림팜 접이식 이지 스퀴저 라임 레몬 오렌지 착즙기"
-    image: "images/products/juicer-dreampalm-foldable-green.jpg"
-    kind: "착즙기"
-    point: "접이식 수동 스퀴저 · 보관 간편"
-    price: 11200
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVoxTdiPA"
   - name: "쿠쿠 제빵기 세트 CBM-AB101S"
     image: "images/products/breadmaker-cuckoo-white.jpg"
     kind: "제빵기"
@@ -382,20 +202,6 @@ products:
     price: 110500
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVpUvnEPY"
-  - name: "위즈웰 듀얼 반죽 제빵기 WSB8000"
-    image: "images/products/breadmaker-wizwell-silver.jpg"
-    kind: "제빵기"
-    point: "듀얼 반죽형 가정용 제빵기"
-    price: 108360
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVrnQI9bE"
-  - name: "마이어 떡 브레드 메이커 제빵기 BM8111"
-    image: "images/products/breadmaker-mayer-black.jpg"
-    kind: "제빵기"
-    point: "떡·빵 겸용 떡빵제조기"
-    price: 177510
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVsBfkPF6"
   - name: "스탠리 에어로라이트 진공 텀블러"
     image: "images/products/tumbler-stanley-aerolight-green.jpg"
     kind: "텀블러"
@@ -410,20 +216,6 @@ products:
     price: 39000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxWteuLrbM"
-  - name: "스탠리 휴대용 손잡이 보온 텀블러"
-    image: "images/products/tumbler-stanley-handled-473.jpg"
-    kind: "보온병"
-    point: "손잡이형 보온 텀블러 · 473ml"
-    price: 31280
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWuzacnqC"
-  - name: "스탠리 스테인리스 진공 쉐이크 에너지 텀블러 591ml"
-    image: "images/products/tumbler-shaker-591-container.jpg"
-    kind: "텀블러"
-    point: "591ml 진공 텀블러 · 쉐이크 구성 · 운동·출근용"
-    price: 50430
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWv0L8ZPw"
   - name: "써모스 이나피스퀘어 더 콤팩트 스트로 컵앤텀블러 TKHA-720KC"
     image: "images/products/tumbler-thermos-compact-straw.jpg"
     kind: "텀블러"
@@ -438,27 +230,6 @@ products:
     price: 24410
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxWyYdWHu0"
-  - name: "써모스 이나피스퀘어 캐리 핸들 텀블러 JOW-600KC"
-    image: "images/products/tumbler-thermos-carry-handle-beige.jpg"
-    kind: "텀블러"
-    point: "캐리 핸들형 진공 텀블러 · 이동에 편한 구성"
-    price: 34200
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWAsAFWIC"
-  - name: "락앤락 메트로 머그 475ml 텀블러"
-    image: "images/products/tumbler-locknlock-mug-blue.jpg"
-    kind: "텀블러"
-    point: "475ml 머그형 · 사무실용"
-    price: 20110
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWGuaTLY4"
-  - name: "네오플램 보온 보냉 스텐 텀블러 900ml 손잡이 빨대 1+1"
-    image: "images/products/tumbler-neoflam-900-two.jpg"
-    kind: "텀블러"
-    point: "900ml 스텐 텀블러 1+1 · 손잡이·빨대 구성"
-    price: 17910
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxWHSdYdBk"
 ---
 
 신혼 주방을 채우다 보면 밥솥·냉장고 같은 큰 가전 다음으로 고민되는 게 인덕션과 정수기, 그리고 매일 꺼내 쓰는 블렌더·토스터·착즙기·제빵기와 밀폐용기, 컵과 텀블러, 조리도구예요. 작아 보여도 하나씩 사다 보면 금액이 꽤 되니, 품목별로 무엇을 먼저 봐야 하는지 정리하고 가격대별로 골라 봤어요.

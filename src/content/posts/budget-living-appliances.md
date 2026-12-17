@@ -1,5 +1,5 @@
 ---
-title: "신혼집 생활가전 가성비 비교: 로봇청소기·무선청소기·공기청정기·제습·가습·선풍기·사운드바·난방기 54개"
+title: "신혼집 생활가전 가성비 비교: 로봇청소기·무선청소기·공기청정기·제습·가습·선풍기·사운드바·난방기 30개"
 description: "신혼집에서 매일 쓰는 생활가전을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -34,20 +34,6 @@ products:
     price: 1840000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw76HtxufI"
-  - name: "미홀 무선청소기 M22 (화이트에디션)"
-    image: "images/products/cordless-vac-white-stick.jpg"
-    kind: "무선청소기"
-    point: "가성비 경량 무선청소기"
-    price: 141550
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw77Xk1voW"
-  - name: "샤크 에보 파워 시스템 NEO+ 무선청소기"
-    image: "images/products/cordless-vac-silver-stick.jpg"
-    kind: "무선청소기"
-    point: "자동 먼지비움 스테이션 · 강력 흡입"
-    price: 647000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8aMcGYKG"
   - name: "LG전자 코드제로 오브제컬렉션 A9S 무선청소기 AX958AWE"
     image: "images/products/cordless-vac-beige-stick.jpg"
     kind: "무선청소기"
@@ -76,13 +62,6 @@ products:
     price: 1444000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw8kqESA8q"
-  - name: "삼성전자 비스포크 제트 AI Lite 무선청소기 (280W)"
-    image: "images/products/cordless-vac-burgundy-stick.jpg"
-    kind: "무선청소기"
-    point: "경량 프리미엄 · AI 청소 모드"
-    price: 1455470
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8e7WYFVs"
   - name: "삼성전자 블루스카이 3100 공기청정기 33.1㎡ AX033B310GBD"
     image: "images/products/airpurifier-slim-white.jpg"
     kind: "공기청정기"
@@ -111,34 +90,6 @@ products:
     price: 259000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw8rTp3WQ8"
-  - name: "LG전자 퓨리케어 360 플러스 공기청정기 100㎡ AS305DWWA"
-    image: "images/products/airpurifier-premium-dark-panel.jpg"
-    kind: "공기청정기"
-    point: "100㎡ 거실용 · 클린부스터 · AI 운전"
-    price: 849000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8Brh4ob6"
-  - name: "쿠쿠 ULTRA 12000 타워형 공기청정기 115.5㎡ AC-35U20FCG"
-    image: "images/products/airpurifier-large-silver.jpg"
-    kind: "공기청정기"
-    point: "115.5㎡ 초대형 타워형 · 필터 교체 저렴"
-    price: 365000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8uvTnRZY"
-  - name: "LG전자 퓨리케어 360도 Hit 공기청정기 AS153HWWC"
-    image: "images/products/airpurifier-white-tall-round.jpg"
-    kind: "공기청정기"
-    point: "360도 청정 · Hit 실속형"
-    price: 319000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8w8nJJ4S"
-  - name: "삼성전자 비스포크 큐브 Air 인피니트 라인 공기청정기 AX100DB990EDD"
-    image: "images/products/airpurifier-cube-charcoal.jpg"
-    kind: "공기청정기"
-    point: "100㎡ 프리미엄 · 맞춤 청정 AI+"
-    price: 2001880
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw8COZHPno"
   - name: "필립스 1000시리즈 스팀다리미 DST1040/30"
     image: "images/products/steam-iron-white-blue.jpg"
     kind: "스팀다리미"
@@ -181,34 +132,6 @@ products:
     price: 170400
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw87NmYAJo"
-  - name: "쿠쿠 스팀 100 가열식 가습기 CH-MS301FW"
-    image: "images/products/humidifier-steam-mist.jpg"
-    kind: "가습기"
-    point: "가열식 스팀 · 100℃ 살균 가습"
-    price: 215420
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw888UrdaD"
-  - name: "조지루시 가열식 가습기 4L EE-DVH35K"
-    image: "images/products/humidifier-ivory-tall.jpg"
-    kind: "가습기"
-    point: "4L 대용량 · 가열식 스팀"
-    price: 399000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9ayUQSMm"
-  - name: "LG전자 퓨리케어 오브제컬렉션 하이드로에센셜 HY505RWLAH"
-    image: "images/products/humidifier-tower-white.jpg"
-    kind: "가습기"
-    point: "가습+공기청정 겸용 · 오브제 디자인"
-    price: 700000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9bWJlhYW"
-  - name: "LG전자 퓨리케어 오브제컬렉션 하이드로타워 HY705RSUA"
-    image: "images/products/humidifier-tower-beige.jpg"
-    kind: "가습기"
-    point: "하이드로타워 · 대용량 가습"
-    price: 1260180
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9dbED8Lc"
   - name: "신일 가정용 스탠드 선풍기 14인치 SIF-14T178BZ"
     image: "images/products/fan-pedestal-black.jpg"
     kind: "선풍기"
@@ -216,13 +139,6 @@ products:
     price: 62030
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw9jNiMwwK"
-  - name: "르젠 스마트 BLDC 선풍기 14인치 LZEF-DC260"
-    image: "images/products/fan-smart-white-remote.jpg"
-    kind: "선풍기"
-    point: "앱 연동 · BLDC 22단 풍량"
-    price: 159000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9fER3ZMi"
   - name: "샤오미 스마트 스탠딩 BLDC 선풍기 2 BPLDS02DM"
     image: "images/products/fan-silver-pedestal.jpg"
     kind: "선풍기"
@@ -244,27 +160,6 @@ products:
     price: 245000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw9gY9MMai"
-  - name: "신일 BLDC 무소음 에어서큘레이터 SIF-CO09BK"
-    image: "images/products/circulator-shinil-black.jpg"
-    kind: "서큘레이터"
-    point: "BLDC 무소음 · 90도 회전"
-    price: 113000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9BkKdJrU"
-  - name: "신일 BLDC 3D 입체회전 무소음 에어서큘레이터 SIF-T09GRC"
-    image: "images/products/circulator-shinil-white-3d.jpg"
-    kind: "서큘레이터"
-    point: "3D 입체회전 · BLDC 저소음"
-    price: 158000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9CwVcETc"
-  - name: "르젠 BLDC 앱연동 써큘레이터 선풍기 LZEF-DC290"
-    image: "images/products/circulator-lezen-white.jpg"
-    kind: "서큘레이터"
-    point: "4가지 바람 모드 · 24단 · 앱 연동"
-    price: 102100
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jw9DOm1ApE"
   - name: "아이리버 슬림 2채널 멀티미디어 USB 사운드바 스피커 IBS-200"
     image: "images/products/soundbar-iriver-slim-usb.jpg"
     kind: "사운드바"
@@ -286,27 +181,6 @@ products:
     price: 19700
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVBW9NjTE"
-  - name: "브리츠 Solo 사운드바 BA-K9"
-    image: "images/products/soundbar-britz-ba-k9-solo.jpg"
-    kind: "사운드바"
-    point: "올인원 사운드바 · 벽걸이·스탠드 겸용 · 소비전력 10W"
-    price: 33900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVDcza3au"
-  - name: "브리츠 블루투스 올인원 사운드바 BZ-SP20BT"
-    image: "images/products/soundbar-britz-bz-sp20bt-silver.jpg"
-    kind: "사운드바"
-    point: "블루투스·AUX 연결 · 음향 출력 10W · TV·PC 겸용"
-    price: 117000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVEKzLM3V"
-  - name: "TCL 무선 서브우퍼 2.1채널 돌비 애트모스 사운드바 S55H"
-    image: "images/products/soundbar-tcl-s55h-subwoofer.jpg"
-    kind: "사운드바"
-    point: "2.1채널 돌비 애트모스 · 무선 서브우퍼 포함 · HDMI eARC"
-    price: 141550
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVGgw7iRU"
   - name: "LG전자 사운드바 S70TR 방문설치"
     image: "images/products/soundbar-lg-s70tr.jpg"
     kind: "사운드바"
@@ -314,20 +188,6 @@ products:
     price: 691000
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVI535HK8"
-  - name: "JBL GO4 DUO 휴대용 블루투스 스피커 2대 세트"
-    image: "images/products/speaker-jbl-go4-duo-pair.jpg"
-    kind: "스피커"
-    point: "GO4 2대 커플 세트 · IP67 방수·방진 · 최대 7시간 재생"
-    price: 79900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVKzzsmwC"
-  - name: "JBL FLIP7 휴대용 무선 블루투스 스피커 JBLFLIP7"
-    image: "images/products/speaker-jbl-flip7-cylinder.jpg"
-    kind: "스피커"
-    point: "원통형 휴대용 스피커 · 다중 스피커 연결 · 삼성공식파트너 정식 유통"
-    price: 139900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVL13lmV2"
   - name: "포첸 2단 쿼츠 히터 LM-FH700"
     image: "images/products/heater-pochen-quartz-2tier.jpg"
     kind: "전기히터"
@@ -349,13 +209,6 @@ products:
     price: 39900
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVP9ZEkge"
-  - name: "한경희생활과학 PTC 타워형 온풍기 전기히터"
-    image: "images/products/heater-hankyunghee-ptc-tower.jpg"
-    kind: "온풍기"
-    point: "PTC 타워형 · 소비전력 2000W · 헤드 회전 가능"
-    price: 59900
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxVRD4de9I"
   - name: "신일 컨벡터 히터 SEH-CH2000CE"
     image: "images/products/heater-shinil-convector-white.jpg"
     kind: "전기히터"
@@ -363,27 +216,6 @@ products:
     price: 112900
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVZqGABm8"
-  - name: "니코 5방향 입체난방 전기난로 WH-T55WS"
-    image: "images/products/heater-nico-round-stove.jpg"
-    kind: "전기히터"
-    point: "5방향 입체난방 · 여럿이 둘러앉는 공간용"
-    price: 54000
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxV15h0uMm"
-  - name: "캐로스 PTC 욕실온풍기 CEH-BP2KWB"
-    image: "images/products/heater-carus-bathroom-wall.jpg"
-    kind: "온풍기"
-    point: "PTC 욕실용 · 소비전력 1800W · 벽걸이 설치형"
-    price: 61750
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxV3tda1Dw"
-  - name: "홈플래닛 슬림 앤 디지털 LED 디스플레이 컨벡션 히터 HD973E"
-    image: "images/products/heater-homeplanet-convector-led.jpg"
-    kind: "전기히터"
-    point: "슬림형 컨벡션 · LED 디스플레이 · 조용한 자연대류"
-    price: 44990
-    priceAt: 2026-12-17
-    coupang: "https://link.coupang.com/a/jxV5fyXQD6"
 ---
 
 혼수 가전은 대형가전만 사면 끝이 아니에요. 청소기와 공기청정기, 제습기·가습기, 선풍기·서큘레이터, 사운드바·스피커, 겨울 난방기처럼 매일 돌아가는 생활가전이 오히려 신혼집 살림의 손과 발이 돼요. 값이 큰 품목은 아니지만 한 번 사면 5년 넘게 쓰는 물건이라, 어떤 기준으로 고르면 되는지 먼저 정리해 두면 비교가 쉬워져요.
