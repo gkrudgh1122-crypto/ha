@@ -246,8 +246,8 @@ export const sdmGroups: Group[] = [
     title: '스튜디오 촬영',
     note: '다이렉트결혼준비가 2026년 6~7월 실제 계약 데이터를 기준으로 발표한 BEST 목록에 오른 곳이에요.',
     items: [
-      { name: '루미에스튜디오', phone: '02-511-5491', phoneSource: 'http://lumierestudio.co.kr/about', area: '강남 역삼', estimate: { amount: 1300000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '메리드하우스', phone: '02-548-7774', phoneSource: 'https://www.instagram.com/marriedhaus/', area: '강남 역삼', estimate: { amount: 1300000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '어바웃제인', area: '서초 내곡', estimate: { amount: 1080000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '에밀리스튜디오', phone: '02-552-2024', phoneSource: 'https://www.instagram.com/studio___emily/', area: '강남 역삼', estimate: { amount: 1320000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } },
-      { name: '피아 스튜디오', phone: '070-4944-1235', phoneSource: 'http://studiofia.com/', area: '강남 논현', estimate: { amount: 1200000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '더청담 스튜디오', phone: '0507-1471-2350', phoneSource: 'https://thefirstwedding.com/studio/?idx=291', area: '강남 청담', estimate: { amount: 1070000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '더브라이드', phone: '0507-1344-4377', phoneSource: 'https://blog.naver.com/yes_shoong/224144845806', area: '송파 오금로', estimate: { amount: 1140000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '가을스튜디오', phone: '02-417-4321', phoneSource: 'https://blog.naver.com/soo-manager/223927389544?viewType=pc', area: '송파', estimate: { amount: 1010000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '어반스튜디오', phone: '02-547-3570', phoneSource: 'https://www.instagram.com/p/BOgv2IigmNU/', area: '강남 신사', estimate: { amount: 1040000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } },
+      { name: '루미에스튜디오', desc: '강남 역삼에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 130만 원부터예요.', phone: '02-511-5491', phoneSource: 'http://lumierestudio.co.kr/about', area: '강남 역삼', estimate: { amount: 1300000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '메리드하우스', desc: '강남 역삼에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 130만 원부터예요.', phone: '02-548-7774', phoneSource: 'https://www.instagram.com/marriedhaus/', area: '강남 역삼', estimate: { amount: 1300000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '어바웃제인', desc: '서초 내곡에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 108만 원부터예요. 프라이빗한 단독 공간에서 촬영하는 스튜디오로 알려져 있어요.', area: '서초 내곡', estimate: { amount: 1080000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '에밀리스튜디오', desc: '강남 역삼에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 132만 원부터예요.', phone: '02-552-2024', phoneSource: 'https://www.instagram.com/studio___emily/', area: '강남 역삼', estimate: { amount: 1320000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } },
+      { name: '피아 스튜디오', desc: '강남 논현에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 120만 원부터예요.', phone: '070-4944-1235', phoneSource: 'http://studiofia.com/', area: '강남 논현', estimate: { amount: 1200000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '더청담 스튜디오', desc: '강남 청담에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 107만 원부터예요.', phone: '0507-1471-2350', phoneSource: 'https://thefirstwedding.com/studio/?idx=291', area: '강남 청담', estimate: { amount: 1070000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '더브라이드', desc: '송파 오금로에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 114만 원부터예요.', phone: '0507-1344-4377', phoneSource: 'https://blog.naver.com/yes_shoong/224144845806', area: '송파 오금로', estimate: { amount: 1140000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '가을스튜디오', desc: '송파에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 101만 원부터예요.', phone: '02-417-4321', phoneSource: 'https://blog.naver.com/soo-manager/223927389544?viewType=pc', area: '송파', estimate: { amount: 1010000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } }, { name: '어반스튜디오', desc: '강남 신사에 있는 웨딩 촬영 스튜디오예요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 104만 원부터예요.', phone: '02-547-3570', phoneSource: 'https://www.instagram.com/p/BOgv2IigmNU/', area: '강남 신사', estimate: { amount: 1040000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true } },
     ].map((p) => ({ ...p, type: '웨딩 스튜디오' })),
   },
   {
@@ -255,7 +255,7 @@ export const sdmGroups: Group[] = [
     title: '드레스',
     note: '다이렉트결혼준비가 발표한 BEST 목록의 드레스 부문(BEST 13)에 오른 곳이에요. 상담 전화는 업체 공식 홈페이지·공식 채널에 적힌 번호만 넣었어요.',
     items: [
-      { name: '메라키웨딩', phone: '0507-1331-4774', phoneSource: 'https://blog.naver.com/s__ui-n/223424022443', area: '강남 논현', type: '웨딩드레스', estimate: { amount: 970000, per: 'total', how: '드레스 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/dress', at: '2026-12', min: true } },
+      { name: '메라키웨딩', desc: '강남 논현에 있는 웨딩드레스 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 97만 원부터예요.', phone: '0507-1331-4774', phoneSource: 'https://blog.naver.com/s__ui-n/223424022443', area: '강남 논현', type: '웨딩드레스', estimate: { amount: 970000, per: 'total', how: '드레스 기본 상품 공개가부터', source: '웨딩톡 참가격·아이웨딩 공개가 https://weddingtalk.kr/wiki/c/dress', at: '2026-12', min: true } },
       {
         name: '모니카블랑쉬', area: '강남 청담',
         type: '웨딩드레스',
@@ -311,8 +311,8 @@ export const sdmGroups: Group[] = [
     title: '메이크업',
     note: '같은 BEST 목록의 메이크업 부문(BEST 8)이에요.',
     items: [
-      { name: '겐그레아', phone: '02-511-0177', phoneSource: 'https://www.instagram.com/cenchrea_official/', area: '강남 청담 (선릉로 727)', estimate: { amount: 585000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '로나', estimate: { amount: 570000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '메이븐', estimate: { amount: 715000, per: 'total', how: '본식+촬영 헤어메이크업 공개가부터 (71.5만~82.5만 원)', source: '웨딩톡 베리굿웨딩컴퍼니 공개가 https://weddingtalk.kr/', at: '2026-12', min: true } }, { name: '앤드뮤', estimate: { amount: 720000, per: 'total', how: '본식+촬영 헤어메이크업 공개가부터 (72만~82만 원)', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/', at: '2026-12', min: true } },
-      { name: '제이와이', phone: '0507-1383-3764', phoneSource: 'https://blog.naver.com/now_youseeme_/223437146745', area: '강남 청담 (압구정로60길)', estimate: { amount: 585000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '치치라보', estimate: { amount: 920000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 단일 공개가', source: '웨딩톡 다이렉트컴즈 공개가 https://weddingtalk.kr/', at: '2026-12' } }, { name: '헤움', estimate: { amount: 580000, per: 'total', how: '본식+촬영 헤어메이크업 실장 등급 공개가부터', source: '웨딩톡 신부야 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12', min: true } }, { name: '히엘', estimate: { amount: 565000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } },
+      { name: '겐그레아', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 59만 원부터예요.', phone: '02-511-0177', phoneSource: 'https://www.instagram.com/cenchrea_official/', area: '강남 청담 (선릉로 727)', estimate: { amount: 585000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '로나', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 57만 원부터예요.', phone: '02-545-1707', phoneSource: 'https://blog.naver.com/lyj9699/224350356198', area: '강남 청담', estimate: { amount: 570000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '메이븐', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 72만 원부터예요.', phone: '02-542-1122', phoneSource: 'https://www.instagram.com/mavenwedding/', area: '강남 청담', estimate: { amount: 715000, per: 'total', how: '본식+촬영 헤어메이크업 공개가부터 (71.5만~82.5만 원)', source: '웨딩톡 베리굿웨딩컴퍼니 공개가 https://weddingtalk.kr/', at: '2026-12', min: true } }, { name: '앤드뮤', desc: '웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 72만 원부터예요.', estimate: { amount: 720000, per: 'total', how: '본식+촬영 헤어메이크업 공개가부터 (72만~82만 원)', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/', at: '2026-12', min: true } },
+      { name: '제이와이', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 59만 원부터예요.', phone: '0507-1383-3764', phoneSource: 'https://blog.naver.com/now_youseeme_/223437146745', area: '강남 청담 (압구정로60길)', estimate: { amount: 585000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } }, { name: '치치라보', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 92만 원부터예요.', phone: '02-543-7707', phoneSource: 'https://www.instagram.com/chichilabo_official/', area: '강남 청담 (도산대로75길)', estimate: { amount: 920000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 단일 공개가', source: '웨딩톡 다이렉트컴즈 공개가 https://weddingtalk.kr/', at: '2026-12' } }, { name: '헤움', desc: '강남에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 58만 원부터예요.', phone: '02-511-3882', phoneSource: 'https://www.instagram.com/reel/DHFQmY_SWaE/', area: '강남 (언주로)', estimate: { amount: 580000, per: 'total', how: '본식+촬영 헤어메이크업 실장 등급 공개가부터', source: '웨딩톡 신부야 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12', min: true } }, { name: '히엘', desc: '강남 청담에 있는 웨딩 헤어·메이크업 샵이에요. 다이렉트결혼준비 BEST 목록에 올랐어요. 기본 상품 공개가는 57만 원부터예요.', phone: '02-3446-2571', phoneSource: 'https://www.instagram.com/p/CuTCg1IvK88/', area: '강남 청담 (삼성로 766)', estimate: { amount: 565000, per: 'total', how: '본식+촬영 신랑·신부 헤어메이크업 실장 등급 정가', source: '웨딩톡 아이웨딩 공개가 https://weddingtalk.kr/wiki/웨딩메이크업-가격표-전체', at: '2026-12' } },
     ].map((p) => ({ ...p, type: '웨딩 메이크업' })),
   },
   {
@@ -370,12 +370,12 @@ export const sdmGroups: Group[] = [
         estimate: { amount: 1180000, per: 'total', how: '스튜디오 촬영 기본 상품 공개가부터 (스냅 상품 아님 주의)', source: '웨딩톡 참가격 공개가 https://weddingtalk.kr/wiki/c/studio', at: '2026-12', min: true },
       },
       {
-        name: '프롬딜라이트', snapType: 'wedding', site: 'https://www.instagram.com/_from.delight_/',
+        name: '프롬딜라이트', area: '서울·인천', snapType: 'wedding', site: 'https://www.instagram.com/_from.delight_/',
         type: '웨딩스냅',
         desc: '모카(MOCA)가 서울 웨딩 스튜디오·스냅 추천 10팀으로 소개한 부부 작가 팀. 야외스냅과 본식스냅을 함께 하고 한강·바다·숲 코스를 짜 줘요.',
       },
       {
-        name: '사뭇', snapType: 'wedding', site: 'https://www.instagram.com/_4moot',
+        name: '사뭇', area: '서울', snapType: 'wedding', site: 'https://www.instagram.com/_4moot',
         type: '웨딩스냅',
         desc: '모카 추천 10팀과 만삭 스냅 추천 기사에 함께 소개된 서울 기반 스냅 작가. 노을공원·한강 같은 서울 야외와 제주에서 디지털·필름을 함께 찍어요.',
       },
@@ -399,7 +399,7 @@ export const giftGroups: Group[] = [
         site: 'https://www.dcake.co.kr',
       },
       {
-        name: '행떡',
+        name: '행떡', phone: '010-8313-0369', phoneSource: 'https://hangdduk.com/',
         area: '경기 김포',
         type: '답례떡',
         desc: '김포의 떡집으로 공식 홈페이지에 개업·답례·조문·선물용 떡 구성이 따로 있어요. 원하는 문구와 그림으로 커스텀 스티커를 만들어 주고 답례떡 포장 종류가 수십 가지라고 안내해요.',
@@ -407,7 +407,7 @@ export const giftGroups: Group[] = [
         estimate: { amount: 3500, per: 'item', source: 'https://www.hangdduk.com/gift', at: '2026-12' },
       },
       {
-        name: '압구정공주떡',
+        name: '압구정공주떡', phone: '02-516-3643', phoneSource: 'https://m.kongjudduk.co.kr/',
         area: '서울 강남 압구정',
         type: '답례떡',
         desc: '공식 홈페이지에 답례떡 카테고리(답례 2호·4호·6호·8호 등 깨인절미·영양떡·두텁떡 구성)가 있고, 기념일이나 행사에 맞춘 맞춤 제작 서비스를 제공한다고 안내해요.',
@@ -424,7 +424,7 @@ export const giftGroups: Group[] = [
         site: 'https://kricecake.com/category/전국택배/52/',
       },
       {
-        name: '강릉은정한과',
+        name: '강릉은정한과', phone: '033-647-0327', phoneSource: 'https://jhankwa.com/',
         area: '강원 강릉',
         type: '한과 세트',
         desc: '강릉 한과마을의 유과 전문점으로, 우체국쇼핑 입점몰에 결혼식·웨딩용으로 표기된 은정답례2호 세트와 보자기 포장 은정답례3호 세트가 올라와 있어요. 문구 인쇄 가능 여부는 상담으로 확인해 주세요.',
@@ -439,7 +439,7 @@ export const giftGroups: Group[] = [
     note: '이름·날짜 자수나 맞춤 띠지를 넣어 주는 수건 업체예요.',
     items: [
       {
-        name: '땡스샵', area: '온라인 주문',
+        name: '땡스샵', phone: '031-701-3713', phoneSource: 'https://thankshop.co.kr/', area: '온라인 주문',
         type: '웨딩 자수 답례수건',
         desc: '공식 몰 상품 페이지에서 결혼 자수 디자인(로맨틱웨딩·해피웨딩 등)과 맞춤자수 옵션을 확인했고, 주문 시 행사주인공·행사종류(결혼)·행사날짜를 입력하게 돼 있어요. 최소 주문은 20개예요.',
         site: 'https://thankshop.co.kr',
@@ -553,7 +553,7 @@ export const giftGroups: Group[] = [
         online: true,
       },
       {
-        name: '땡스샵', area: '온라인 주문',
+        name: '땡스샵', phone: '031-701-3713', phoneSource: 'https://thankshop.co.kr/', area: '온라인 주문',
         type: '꿀스틱 세트',
         desc: '공식 몰 상품 페이지에서 확인했어요. 국내산 사양벌꿀 꿀스틱에 세면타올·머그를 묶은 세트를 손잡이 케이스에 포장해 보내고, 결혼 행사용 자수 디자인과 맞춤자수 옵션이 있어요. 최소 주문수량은 20개예요.',
         site: 'https://thankshop.co.kr/product/세면타올-꿀스틱-모래머그-1p/2588/',
@@ -586,7 +586,7 @@ export const giftGroups: Group[] = [
         online: true,
       },
       {
-        name: '수향', area: '온라인 주문',
+        name: '수향', phone: '02-516-5618', phoneSource: 'https://en.soohyang.co.kr/', area: '온라인 주문',
         type: '캔들·디퓨저',
         desc: '공식몰 상품페이지에서 캔들과 디퓨저 라벨에 원하는 문구를 20자 이내로 인쇄하는 라벨링 서비스를 확인했어요. 신랑신부 이름이나 결혼 날짜를 넣는 웨딩 답례용으로 쓸 수 있는 맞춤 방식이에요.',
         site: 'https://en.soohyang.co.kr/product/soohyang-candle-200g-champagne-rose/89/',
@@ -771,12 +771,12 @@ export const ringGroups: Group[] = [
     title: '명품 브랜드',
     note: '백화점·브랜드 부티크에서 웨딩링 컬렉션을 파는 해외 주얼리 브랜드예요. 가격은 모델·사이즈·시기마다 달라 매장에서 확인하세요.',
     items: [
-      { name: '까르띠에', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '러브, 트리니티 같은 대표 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.cartier.com', estimate: { amount: 2880000, per: 'total', how: '1895 웨딩 밴드 옐로우 골드 2.5mm 1개 144만 원 × 2개', source: '까르띠에 공식 사이트', at: '2026', min: true } },
-      { name: '티파니앤코', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '밀그레인·티파니 트루 등 웨딩 밴드 컬렉션이 있어요', online: true, site: 'https://www.tiffany.com', estimate: { amount: 3700000, per: 'total', how: '투게더 밀그레인 웨딩 밴드 플래티넘 1개 185만 원 × 2개 (매장 견적 후기, 공식 원화가 미확인)', source: '블로그 후기 https://disenadora.tistory.com/217', at: '2026', min: true } },
-      { name: '불가리', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '비제로원 라인을 커플링·웨딩링으로 많이 골라요', online: true, site: 'https://www.bulgari.com', estimate: { amount: 7820000, per: 'total', how: '비제로원 링 로즈 골드 1개 391만 원 × 2개', source: '불가리 공식 사이트', at: '2026', min: true } },
+      { name: '까르띠에', phone: '1877-4326', phoneSource: 'https://www.cartier.com/ko-kr/contact-customer-care', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '러브, 트리니티 같은 대표 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.cartier.com', estimate: { amount: 2880000, per: 'total', how: '1895 웨딩 밴드 옐로우 골드 2.5mm 1개 144만 원 × 2개', source: '까르띠에 공식 사이트', at: '2026', min: true } },
+      { name: '티파니앤코', phone: '1670-1837', phoneSource: 'https://www.tiffany.kr/contact-us.html', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '밀그레인·티파니 트루 등 웨딩 밴드 컬렉션이 있어요', online: true, site: 'https://www.tiffany.com', estimate: { amount: 3700000, per: 'total', how: '투게더 밀그레인 웨딩 밴드 플래티넘 1개 185만 원 × 2개 (매장 견적 후기, 공식 원화가 미확인)', source: '블로그 후기 https://disenadora.tistory.com/217', at: '2026', min: true } },
+      { name: '불가리', phone: '02-6105-2120', phoneSource: 'https://www.bulgari.com/ko-kr/', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '비제로원 라인을 커플링·웨딩링으로 많이 골라요', online: true, site: 'https://www.bulgari.com', estimate: { amount: 7820000, per: 'total', how: '비제로원 링 로즈 골드 1개 391만 원 × 2개', source: '불가리 공식 사이트', at: '2026', min: true } },
       { name: '쇼메', area: '주요 백화점 부티크', type: '명품 주얼리', desc: '조세핀 등 브라이덜 컬렉션을 운영해요', online: true, site: 'https://www.chaumet.com', estimate: { amount: 3480000, per: 'total', how: '비 드 쇼메 골드 1개 174만 원 × 2개 (가격 정리 글, 공식가 미확인)', source: '가격 정리 글 https://nivewon.tistory.com/entry/5-111', at: '2026', min: true } },
-      { name: '부쉐론', area: '주요 백화점 부티크', type: '명품 주얼리', desc: '콰트로 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.boucheron.com', estimate: { amount: 6500000, per: 'total', how: '콰트로 클래식 웨딩 밴드 1개 325만 원 × 2개', source: '구구스 신품가 https://www.gugus.co.kr/goods/viewGoods?goodsNo=10660085', at: '2026', min: true } },
-      { name: '반클리프 아펠', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '웨딩 밴드와 브라이덜 링 컬렉션이 있어요', online: true, site: 'https://www.vancleefarpels.com', estimate: { amount: 5530000, per: 'total', how: '뚜쥬르 시그니처 에또왈 웨딩 밴드 2개 합계 (2024년 후기, 공식가 미확인)', source: '블로그 후기 https://thelovediary.tistory.com/28', at: '2026', min: true } },
+      { name: '부쉐론', phone: '080-822-0250', phoneSource: 'https://www.boucheron.com/ko', area: '주요 백화점 부티크', type: '명품 주얼리', desc: '콰트로 라인을 웨딩링으로 많이 찾아요', online: true, site: 'https://www.boucheron.com', estimate: { amount: 6500000, per: 'total', how: '콰트로 클래식 웨딩 밴드 1개 325만 원 × 2개', source: '구구스 신품가 https://www.gugus.co.kr/goods/viewGoods?goodsNo=10660085', at: '2026', min: true } },
+      { name: '반클리프 아펠', phone: '02-3442-6690', phoneSource: 'https://sg.trip.com/travel-guide/shops/seoul/van-cleef-and-arpels-seoul-maison-149389201/', area: '주요 백화점·청담 부티크', type: '명품 주얼리', desc: '웨딩 밴드와 브라이덜 링 컬렉션이 있어요', online: true, site: 'https://www.vancleefarpels.com', estimate: { amount: 5530000, per: 'total', how: '뚜쥬르 시그니처 에또왈 웨딩 밴드 2개 합계 (2024년 후기, 공식가 미확인)', source: '블로그 후기 https://thelovediary.tistory.com/28', at: '2026', min: true } },
     ],
   },
   {
@@ -897,7 +897,7 @@ export const hanbokGroups: Group[] = [
     id: 'hanbok',
     title: '혼주한복 대여·맞춤',
     items: [
-      { name: '베틀한복', area: '강남·영등포·분당판교·수원·인천 등 지점', type: '대여·맞춤', desc: '지점이 여러 곳(강남, 영등포, 분당 판교, 수원, 안양평촌 등)이라 지점 간 대여·반납이 가능하다는 후기가 있음' },
+      { name: '베틀한복', phone: '02-548-7311', phoneSource: 'https://www.instagram.com/reel/CnaeHLVKq7W/', area: '강남·영등포·분당판교·수원·인천 등 지점', type: '대여·맞춤', desc: '지점이 여러 곳(강남, 영등포, 분당 판교, 수원, 안양평촌 등)이라 지점 간 대여·반납이 가능하다는 후기가 있음' },
       { name: '테힐라한복', phone: '1577-8423', phoneSource: 'https://teahillashop.com/hanbok-rental', area: '강남·송파 등 전국 직영점', type: '대여·맞춤', desc: '전국 16개 지점, 자체 제작 본견 원단으로 혼주·신부 한복을 맞춤·대여', estimate: { amount: 700000, per: 'total', how: '혼주한복 대여 1인 35만 원부터 × 어머님 2분 (공식 범위 1인 35~55만 원)', source: '테힐라한복 공식 홈페이지 https://teahillashop.com/hanbok-rental', at: '2026-12', min: true } },
       { name: '새미한복', phone: '010-8506-0595', phoneSource: 'https://m.blog.naver.com/pinkberry_16/222805475076', area: '대구 본점, 서울 송파 직영점', type: '맞춤', desc: '20년 넘게 운영, 천연염색과 손누비 전문' },
     ],
