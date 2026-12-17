@@ -72,7 +72,6 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
               if (p.light) rows.push(['홀', p.light]);
               if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
               if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`]);
-              if (p.reviews?.length) rows.push(['후기', `${p.reviews.length}건 정리 (공식 금액 아님)`]);
               return (p.meal || rows.length > 0) && (
                 <>
                   <dl class="dir-facts">

@@ -218,3 +218,4 @@ img { max-width: 100%; display: block; }
 .section-head .eyebrow { font-family: var(--script); font-weight: 400; font-size: 26px; letter-spacing: 0; text-transform: none; color: var(--gold) !important; }
 .section-head .eyebrow { text-transform: lowercase; }
 .section-head .eyebrow::first-letter { text-transform: uppercase; }
+.img-wait { padding: 8px; font-size: 13px; color: var(--faint); text-align: center; line-height: 1.4; word-break: keep-all; }

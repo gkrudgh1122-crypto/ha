@@ -17,7 +17,7 @@ const { items, homeCart } = Astro.props;
     return (
       <li class="pcard">
         <a class="pcard-img" href={detail} aria-label={`${p.name} 상세 보기`}>
-          {img.src ? <img src={img.src} alt={p.name} loading="lazy" referrerpolicy="no-referrer" /> : <span>{p.kind}</span>}
+          {img.src ? <img src={img.src} alt={p.name} loading="lazy" referrerpolicy="no-referrer" /> : <span class="img-wait">물품 준비중입니다</span>}
         </a>
         <div class="pcard-body">
           {p.kind && <span class="pcard-kind">{p.kind}</span>}

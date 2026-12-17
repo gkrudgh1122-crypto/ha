@@ -34,7 +34,7 @@ const others = post.data.products.map((o, j) => ({ o, j })).filter(({ j }) => j 
 
       <div class="prod-top">
         <div class="prod-img">
-          {img.src ? <img src={img.src} alt={p.name} referrerpolicy="no-referrer" /> : <span>{p.kind}</span>}
+          {img.src ? <img src={img.src} alt={p.name} referrerpolicy="no-referrer" /> : <span class="img-wait">물품 준비중입니다</span>}
         </div>
         <div class="prod-buy">
           {p.kind && <span class="prod-kind">{p.kind}</span>}

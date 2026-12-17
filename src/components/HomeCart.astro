@@ -47,7 +47,7 @@ const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.ma
       const p = cat[s];
       if (p.price) total += p.price; else unknown++;
       return `<li class="hc-row">
-        <a class="hc-img" href="${safe(p.detail)}">${p.image ? `<img src="${safe(p.image)}" alt="" loading="lazy">` : ''}</a>
+        <a class="hc-img" href="${safe(p.detail)}">${p.image ? `<img src="${safe(p.image)}" alt="" loading="lazy">` : '<span class="img-wait">물품 준비중입니다</span>'}</a>
         <span class="hc-info"><small>${esc(p.kind)}</small><a href="${safe(p.detail)}">${esc(p.name)}</a>
           <b>${p.price ? `${p.price.toLocaleString('ko-KR')}원` : '가격은 쿠팡에서 확인'}</b></span>
         <span class="hc-acts">${aff(p.coupang, '쿠팡에서 보기', 'btn-home')}${aff(p.ohou, '오늘의집', 'btn-home-line')}</span>
