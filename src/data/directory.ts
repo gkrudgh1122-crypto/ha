@@ -32,8 +32,6 @@ export interface Place {
   // 상담 예약 전화번호 (식장 공식 홈페이지 등에서 확인한 대표번호만)
   phone?: string;
   phoneSource?: string;
-  // 하객·계약 후기에서 찾은 정보 (공식 금액 아님). 출처 주소와 후기 시기를 꼭 함께 적어요
-  // 예: { label: '식대', value: '1인 7만 원대', source: '네이버 블로그 계약 후기', url: 'https://...', at: '2026년 5월' }
   // 공식 홈페이지·공식 몰 주소 (답례품 업체처럼 온라인 위주인 곳)
   site?: string;
   // 스냅 촬영 업체 분류 (본식스냅·웨딩스냅·아이폰스냅). 비워 두면 분류 필터의 '전체'에만 보여요
@@ -70,7 +68,7 @@ export const hallGroups: Group[] = [
   {
     id: 'seoul-gangnam',
     rated: true,
-    title: '서울 강남·서초·송파',
+    title: '서울 강남·서초·송파·강동',
     items: [
       { name: '상록아트홀', site: 'https://srwedding.co.kr/', area: '강남', type: '컨벤션', desc: '아이웨딩 강남/서초 지역 인기 웨딩홀 1위로 소개된 곳', image: 'images/halls/seoul-gangnam-1.jpg', imageCredit: 'Pexels · Shalika Akalanka', phone: '02-564-5757', phoneSource: 'https://srwedding.co.kr/' },
       { name: '엘타워', site: 'https://eltower.com/', area: '서초 양재', type: '대규모 컨벤션', desc: '대규모 호텔식 예식장으로 자주 소개되는 곳', image: 'images/halls/seoul-gangnam-2.jpg', imageCredit: 'Pexels · Denys Gromov', phone: '02-526-8600', phoneSource: 'https://eltower.com/', hallPrice: { meal: 130000, rental: 11000000, minGuests: 250, how: '홀별 식대 13만~15만 원부터', source: '요즘웨딩 정가 안내', url: 'https://yozmwedding.co.kr/venue/?bmode=view&idx=150881960', at: '2026-12' } },
@@ -81,6 +79,17 @@ export const hallGroups: Group[] = [
       { name: '그랜드힐컨벤션', site: 'https://www.grandhill.co.kr/', area: '강남', type: '컨벤션', desc: '강남 지역 컨벤션 웨딩홀로 자주 언급되는 곳', image: 'images/halls/seoul-gangnam-7.jpg', imageCredit: 'Pexels · Raj', phone: '02-6964-7889', phoneSource: 'https://www.grandhill.co.kr/location', hallPrice: { meal: 99000, rental: 12000000, minGuests: 250, how: '식대 9.9만~13만 원, 대관료 꽃장식 포함 1,200만~1,600만 원부터', source: '다이렉트결혼준비 공개정보', url: 'https://app.notion.com/p/roomy-wedding-c816ec25206a83cea38b01a512f705a4', at: '2026-12' } },
       { name: '더컨벤션', site: 'https://banpo.theconvention.co.kr/', area: '반포·신사·잠실', type: '컨벤션', desc: '강남권에 여러 지점을 둔 컨벤션 웨딩홀(상담 번호는 반포점 기준)', image: 'images/halls/seoul-gangnam-8.jpg', imageCredit: 'Pexels · Huy Nguyễn', phone: '02-6243-6000', phoneSource: 'https://banpo.theconvention.co.kr/' },
       { name: 'JW 메리어트 호텔 서울', site: 'https://www.marriott.com/ko/hotels/seljw-jw-marriott-hotel-seoul/weddings/', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔', halls: ['그랜드 볼룸'], image: 'images/halls/seoul-gangnam-9.jpg', imageCredit: 'Pexels · Mehmed Lukavackic', phone: '02-6282-6692', phoneSource: 'https://modules.marriott.com/weddings/seljw-jw-marriott-hotel-seoul/weddings' },
+      { name: '아펠가모 반포', site: 'https://apelgamo.com/home/wedding2', area: '서초 반포', type: '채플 웨딩', desc: '아펠가모 브랜드의 반포 지점, 고속터미널 인근', phone: '02-3431-0230', phoneSource: 'https://apelgamo.com/home/index' },
+      { name: '아펠가모 선릉', site: 'https://apelgamo.com/home/wedding4', area: '강남 선릉', type: '채플 웨딩', desc: '아펠가모 브랜드의 선릉 지점, 테헤란로', phone: '02-2183-0230', phoneSource: 'https://apelgamo.com/home/index' },
+      { name: '아펠가모 잠실', site: 'https://apelgamo.com/home/wedding1', area: '송파 잠실', type: '채플 웨딩', desc: '아펠가모 브랜드의 잠실 지점', phone: '02-2144-0230', phoneSource: 'https://apelgamo.com/home/index' },
+      { name: '더채플앳청담', site: 'https://thechapel.co.kr/home/wedding1', area: '강남 청담', type: '채플 웨딩', desc: '더채플 브랜드의 청담 지점, 채플홀·커티지홀 운영', phone: '02-421-1121', phoneSource: 'https://thechapel.co.kr/home/index' },
+      { name: '노블발렌티 삼성', site: 'http://noblevalenti.co.kr/', area: '강남 삼성', type: '채플 웨딩', desc: '유럽 채플 분위기의 단독홀, 2시간 단독 예식 안내', phone: '02-540-0711', phoneSource: 'http://noblevalenti.co.kr/', facts: { exclusive: '단독홀 (2시간 단독 예식, 공식 안내)' }, factSource: '노블발렌티 삼성 공식 홈페이지' },
+      { name: '노블발렌티 대치', site: 'http://noblevalentidaechi.co.kr/', area: '강남 대치', type: '채플 웨딩', desc: '유럽 대저택 콘셉트의 채플 웨딩홀, 삼성역 인근', phone: '02-539-0400', phoneSource: 'http://noblevalentidaechi.co.kr/' },
+      { name: '빌라드지디 청담', site: 'http://chungdamvilladegd.com/', area: '강남 청담', type: '하우스 웨딩', desc: '빌라드지디 브랜드의 청담 지점, 청담역 인근 하우스 웨딩', phone: '02-542-7513', phoneSource: 'http://chungdamvilladegd.com/' },
+      { name: '라움아트센터', site: 'https://www.theraum.co.kr/', area: '강남 역삼', type: '하우스·컨벤션', desc: '마제스틱 볼룸 등 여러 베뉴를 운영하는 역삼동 웨딩 공간', phone: '02-538-3366', phoneSource: 'https://www.theraum.co.kr/' },
+      { name: '루클라비 더화이트', area: '강남 논현', type: '채플 웨딩', desc: '2025년 문을 연 밝은 분위기의 단독홀, 학동역 인근', hallPrice: { meal: 130000, rental: 16000000, minGuests: 250, how: '꽃장식 대관료 포함, 출처별 대관료 1,050만~1,600만 원', source: '웨딩프렌즈 공개정보', url: 'https://app.myweddingfriendz.com/weddinghall/weddinghall_view.asp?PartnerNo=1125', at: '2026-12' } },
+      { name: '서울웨딩타워', site: 'http://swtower.com/', area: '송파 가락', type: '단독홀 컨벤션', desc: '아이웨딩 송파/잠실 인기 웨딩홀 1위로 소개된 곳, 가락몰 업무동', facts: { parking: '약 2,000대 규모 주차장 (공식 안내)' }, factSource: '서울웨딩타워 공식 홈페이지' },
+      { name: '루벨 강동', site: 'https://luvel.com/home/wedding1', area: '강동 천호', type: '가든 웨딩', desc: '천호역 인근 35층에 있는 로맨틱 가든 콘셉트 웨딩홀', phone: '02-6956-0230', phoneSource: 'https://luvel.com/' },
     ],
   },
   {
@@ -90,6 +99,19 @@ export const hallGroups: Group[] = [
     items: [
       { name: '아펠가모 공덕', site: 'https://www.apelgamo.com/home/wedding5', area: '마포 공덕', type: '채플 웨딩', desc: '채플 웨딩을 원할 때 많이 찾는 아펠가모의 지점', image: 'images/halls/seoul-central-1.jpg', imageCredit: 'Pexels · Donna', phone: '02-2197-0230', phoneSource: 'https://www.apelgamo.com/home/wedding5', hallPrice: { meal: 58300, rental: 2420000, minGuests: 150, how: '출처별 식대 5.83만~10만 원, 대관료 242만~1,000만 원', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/seoul/apelgamo-gongdeok', at: '2026-12' } },
       { name: 'JW 메리어트 동대문 스퀘어 서울', site: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', area: '종로 동대문', type: '호텔 웨딩', desc: '도심 접근성이 좋은 호텔 웨딩 연회장', image: 'images/halls/seoul-central-2.jpg', imageCredit: 'Pexels · Raj', phone: '02-2276-3000', phoneSource: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', hallPrice: { meal: 140000, rental: 5000000, minGuests: 150, how: '식대 14만~23만 원, 대관료 500만~1,800만 원부터', source: 'Aisle 공개 정가', url: 'http://aisle.wedding/venues/jw-marriott-dongdaemun-square-seoul-south-korea', at: '2026-12' } },
+      { name: '아펠가모 광화문', site: 'https://apelgamo.com/home/wedding3', area: '종로 광화문', type: '채플 웨딩', desc: '아펠가모 브랜드의 광화문 지점, 더케이트윈타워', phone: '02-730-0230', phoneSource: 'https://apelgamo.com/home/index' },
+      { name: '더 플라자 호텔', site: 'https://www.hoteltheplaza.com/m/kr/', area: '중구 시청', type: '호텔 웨딩', desc: '서울시청 앞 호텔 웨딩, 웨딩 라운지 5층', phone: '02-310-7720', phoneSource: 'https://www.instagram.com/theplaza_wedding/' },
+    ],
+  },
+  {
+    id: 'seoul-west',
+    rated: true,
+    title: '서울 여의도·영등포·구로·강서',
+    items: [
+      { name: '더파티움 여의도', site: 'https://www.thepartyum.com/', area: '영등포 여의도', type: '컨벤션', desc: '중소기업중앙회 건물의 여의도 웨딩홀, 그랜드컨벤션홀·파티움홀', phone: '02-784-0000', phoneSource: 'https://www.instagram.com/all_new_thepartyum/' },
+      { name: 'JK아트컨벤션', site: 'http://www.jkart.co.kr/', area: '영등포 문래', type: '컨벤션', desc: '아이웨딩 신도림/영등포 인기 웨딩홀 1위로 소개된 곳, 문래역 인근', phone: '02-2628-9100', phoneSource: 'https://www.facebook.com/JK.ART.KR/', facts: { parking: '대·외부 약 600대, 6시간 무료 (공식 SNS 안내)' }, factSource: 'JK아트컨벤션 공식 SNS' },
+      { name: '더링크호텔서울', site: 'https://www.thelinkseoul.com/', area: '구로 신도림', type: '호텔 웨딩', desc: '메리어트 트리뷰트 포트폴리오 호텔, 링크홀·베일리홀 등 여러 홀 운영', phone: '02-852-5000', phoneSource: 'https://www.instagram.com/p/DFMwRTCzRiJ/' },
+      { name: '보타닉파크웨딩', site: 'http://botanicparkwedding.com/', area: '강서 마곡', type: '컨벤션', desc: '아이웨딩 마포/강서 인기 웨딩홀 1위로 소개된 곳, 마곡나루역 인근', phone: '02-2662-8300', phoneSource: 'https://www.facebook.com/BotanicPark.Wedding.Convention/' },
     ],
   },
   {
