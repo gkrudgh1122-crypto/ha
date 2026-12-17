@@ -38,8 +38,8 @@ export type WeddingSubKey = keyof typeof weddingSubs;
 // 결혼 준비 하위 페이지마다 제목 아래 부제와 메타 설명을 따로 둬요 (전부 같은 문구가 되지 않도록)
 export const weddingSubMeta: Record<WeddingSubKey, { desc: string; meta: string }> = {
   hall: {
-    desc: '서울·경기 웨딩홀의 위치, 상담 전화, 공개 정가 정보를 한눈에 비교하세요.',
-    meta: '서울·경기 웨딩홀의 위치, 상담 예약 전화, 공개 정가 식대·대관료 정보를 비교해 보세요.',
+    desc: '서울·경기·인천 웨딩홀의 위치, 상담 전화, 공개 정가 정보를 한눈에 비교하세요.',
+    meta: '서울·경기·인천 웨딩홀의 위치, 상담 예약 전화, 공개 정가 식대·대관료 정보를 비교해 보세요.',
   },
   sdm: {
     desc: '스튜디오·드레스·메이크업·스냅 업체의 공개 가격과 상담 정보를 모았어요.',
