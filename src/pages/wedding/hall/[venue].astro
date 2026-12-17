@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { allHalls, factLabels, mapLink, type FactKey } from '../../../data/directory';
+import { allHalls, factLabels, mapLink, instaOf, type FactKey } from '../../../data/directory';
 import { url } from '../../../data/site';
 
 export function getStaticPaths() {
@@ -10,6 +10,7 @@ const { group, place: p } = Astro.props;
 const keys = Object.keys(factLabels) as FactKey[];
 const TBD = '상담 시 확인';
 const hp = p.hallPrice;
+const ig = instaOf(p);
 const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
 const lightTone = (t: string) => (t.includes('어두운') ? 'dark' : t.includes('야외') ? 'out' : 'bright');
 const lights = p.light ? p.light.split('·').map((t: string) => t.trim()).filter(Boolean) : [];
@@ -35,6 +36,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
             : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
+          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer">📷 @{ig}</a></td></tr>}
           <tr><th>홀 분위기</th><td>{lights.length ? <span class="light-chips">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</span> : <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
@@ -83,6 +85,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
   .v-tel { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; }
+  .v-insta { color: #c13584; font-weight: 700; text-decoration: none; }
   .v-photo-box { position: relative; }
   .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.88); color: #7a6255; font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }

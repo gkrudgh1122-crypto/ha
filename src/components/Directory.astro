@@ -1,5 +1,5 @@
 ---
-import { mapLink, type Group } from '../data/directory';
+import { mapLink, instaOf, type Group } from '../data/directory';
 import { url } from '../data/site';
 
 interface Props {
@@ -95,10 +95,12 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
             )}
             <div class="dir-links">
               {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 상담 예약 {p.phone}</a>}
+              {!p.phone && instaOf(p) && <a class="dir-tel dir-insta-main" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer">📷 인스타그램 DM 상담 @{instaOf(p)}</a>}
+              {p.phone && instaOf(p) && <a class="dir-insta" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer">인스타그램 →</a>}
               {detailBase
                 ? <a class="dir-detail" href={p.site ?? mapLink(p.name)} target="_blank" rel="noopener noreferrer">상세 정보 보기 →</a>
                 : <>
-                    {p.site && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">{p.site.includes('instagram.com') ? '인스타그램 →' : '공식 사이트 →'}</a>}
+                    {p.site && !p.site.includes('instagram.com') && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">공식 사이트 →</a>}
                     {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도 →</a>}
                   </>}
             </div>
@@ -222,4 +224,6 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-detail { color: var(--wedding); }
   .dir-tel { flex-basis: 100%; color: #fff; background: var(--wedding); padding: 8px 12px; border-radius: 8px; text-align: center; }
   .dir-map { color: var(--trip); }
+  .dir-insta { color: #c13584; }
+  .dir-insta-main { background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%); }
 </style>
