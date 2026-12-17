@@ -4,12 +4,12 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
-import { hallGroups, sdmGroups, sdmParts, giftGroups, suitGroups, ringGroups, hanbokGroups, hallCost, sdmCost } from '../data/directory';
+import { hallGroups, sdmGroups, sdmParts, giftGroups, suitGroups, ringGroups, hanbokGroups, hallCost, sdmCost, suitCost, ringCost, snapTypes } from '../data/directory';
 import CostBox from './CostBox.astro';
 import CostCart from './CostCart.astro';
 import HoneymoonCountries from './HoneymoonCountries.astro';
 import HomeShop from './HomeShop.astro';
-import { categories, weddingSubs, url, type CategoryKey, type WeddingSubKey } from '../data/site';
+import { categories, weddingSubs, weddingSubMeta, sdmPartMeta, url, type CategoryKey, type WeddingSubKey } from '../data/site';
 import { publishedPosts } from '../data/posts';
 
 interface Props { category: CategoryKey; sub?: WeddingSubKey; part?: string }
@@ -31,15 +31,20 @@ const dir = sub === 'hall'
   ? { groups: hanbokGroups, note: '대여료와 맞춤 비용은 매장 상담을 통해 알 수 있습니다.' }
   : null;
 const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]} - ${c.label}` : c.label;
+// 페이지마다 제목 아래 부제와 메타 설명을 그 페이지 내용에 맞게 따로 둬요
+const subTitle = part ? (sdmPartMeta[part]?.desc ?? c.desc) : sub ? weddingSubMeta[sub].desc : c.desc;
+const metaDesc = part ? (sdmPartMeta[part]?.meta ?? `${c.label}: ${c.desc}`) : sub ? weddingSubMeta[sub].meta : `${c.label}: ${c.desc}`;
+const snapGroup = sub === 'sdm' && part === 'snap' ? sdmGroups.find((g) => g.id === 'snap') : undefined;
+const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) => [t.id, snapGroup?.items.filter((p) => p.snapType === t.id).length ?? 0]));
 ---
-<Base title={title} description={`${c.label}: ${c.desc}`} current={category}>
+<Base title={title} description={metaDesc} current={category}>
   <div class="wrap">
     <section class={category === 'home' ? 'section shop-section' : 'section'}>
       {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
           <h1 style="margin:4px 0 0;font-size:32px">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
-          <p>{c.desc}</p>
+          <p>{subTitle}</p>
         </div>
       </div>}
       {category === 'wedding' && (
@@ -57,6 +62,17 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
           ))}
         </nav>
       )}
+      {part === 'snap' && snapGroup && (
+        <>
+          <nav class="tabs snap-filter" aria-label="스냅 분류">
+            <button type="button" class="tab is-on" data-snap-filter="all" aria-pressed="true">전체 {snapGroup.items.length}</button>
+            {snapTypes.map((t) => (
+              <button type="button" class="tab" data-snap-filter={t.id} aria-pressed="false">{t.label} {snapCounts[t.id]}</button>
+            ))}
+          </nav>
+          <p class="snap-empty" data-snap-empty hidden>이 분류의 업체를 준비하고 있어요. 업체 분류는 계속 채워지고 있어요.</p>
+        </>
+      )}
       {category === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
       {sub === 'hall' && (
         <div class="hall-alert">
@@ -73,6 +89,12 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
           <CostBox title="결혼식장 예상 비용" rows={hallCost.rows} example={hallCost.example} />
           <h2 class="cost-h">스드메</h2>
           <CostBox title="스드메 예상 비용" rows={sdmCost.rows} example={sdmCost.example} />
+          <h2 class="cost-h">예복·옷대여</h2>
+          <CostBox title="예복·옷대여 예상 비용" rows={suitCost.rows} example={suitCost.example} source={suitCost.source} />
+          <p class="cost-more"><a href={url('wedding/suit/')}>예복·옷대여 업체 보기 →</a></p>
+          <h2 class="cost-h">웨딩링</h2>
+          <CostBox title="웨딩링 예상 비용" rows={ringCost.rows} example={ringCost.example} source={ringCost.source} />
+          <p class="cost-more"><a href={url('wedding/ring/')}>웨딩링 업체 보기 →</a></p>
           <h2 class="cost-h">혼주한복</h2>
           <div class="cost-plain">공개된 공식 통계가 없어 금액은 적지 않았어요. 대여와 맞춤에 따라 차이가 크니 매장 상담으로 확인하세요. <a href={url('wedding/hanbok/')}>혼주한복 매장 보기 →</a></div>
           <h2 class="cost-h">답례품</h2>
@@ -93,6 +115,30 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
       <AdSlot />
     </section>
   </div>
+
+<script>
+  // 스냅 분류(전체·본식스냅·웨딩스냅·아이폰스냅) 필터
+  const snapBtns = document.querySelectorAll<HTMLButtonElement>('[data-snap-filter]');
+  if (snapBtns.length) {
+    const cards = document.querySelectorAll<HTMLElement>('.dir-card[data-snap]');
+    const empty = document.querySelector<HTMLElement>('[data-snap-empty]');
+    const apply = (f: string) => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const on = f === 'all' || card.dataset.snap === f;
+        card.hidden = !on;
+        if (on) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      snapBtns.forEach((b) => {
+        const on = b.dataset.snapFilter === f;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    };
+    snapBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.snapFilter!)));
+  }
+</script>
 </Base>
 
 <style>
@@ -102,6 +148,13 @@ const title = partLabel ? `${partLabel} - 스드메` : sub ? `${weddingSubs[sub]
   .sdm-tabs { margin-top: -12px; }
   .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: #faf6f2; }
   .sdm-tabs .tab[aria-current='page'] { background: #fff; border-color: var(--wedding); color: var(--wedding); }
+  .snap-filter { margin-top: -14px; }
+  .snap-filter .tab { cursor: pointer; font: inherit; font-size: 15px; background: #faf6f2; }
+  .snap-filter .tab.is-on { background: var(--wedding); border-color: var(--wedding); color: #fff; font-weight: 700; }
+  .snap-empty { margin: 0 0 16px; }
+  :global(.dir-card[hidden]) { display: none !important; }
+  .cost-more { margin: -14px 0 4px; text-align: right; font-size: 14px; font-weight: 700; }
+  .cost-more a { color: var(--wedding); }
   .cost-intro { margin: 0 0 8px; color: var(--muted); }
   .cost-h { font-size: 22px; margin: 28px 0 10px; }
   .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 15px; line-height: 1.6; }

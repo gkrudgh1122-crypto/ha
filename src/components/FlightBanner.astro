@@ -7,9 +7,7 @@ import { flightLinks } from '../data/site';
     <p>출발지와 날짜만 정하면 바로 비교해 볼 수 있어요.</p>
   </div>
   <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px">
-    {flightLinks.tripcom
-      ? <a class="btn btn-white" href={flightLinks.tripcom} target="_blank" rel="sponsored nofollow noopener">트립닷컴 항공권</a>
-      : <span class="btn btn-off">트립닷컴 항공권 (링크 준비 중)</span>}
+    {flightLinks.tripcom && <a class="btn btn-white" href={flightLinks.tripcom} target="_blank" rel="sponsored nofollow noopener">트립닷컴 항공권</a>}
     {flightLinks.agoda
       ? <a class="btn btn-ghost" href={flightLinks.agoda} target="_blank" rel="sponsored nofollow noopener">아고다 항공권</a>
       : <span class="btn btn-off">아고다 항공권 (링크 준비 중)</span>}

@@ -1,14 +1,16 @@
 ---
 // 제휴 링크 버튼. 링크가 비어 있으면 누를 수 없는 "링크 준비 중" 표시가 돼요.
+// hideEmpty 를 true 로 주면 링크가 비었을 때 버튼을 아예 숨겨요 (제휴 승인 전 트립닷컴처럼)
 interface Props {
   href?: string;
   label: string;
   variant: string;
+  hideEmpty?: boolean;
 }
-const { href, label, variant } = Astro.props;
+const { href, label, variant, hideEmpty } = Astro.props;
 ---
 {href ? (
   <a class={`btn ${variant}`} href={href} target="_blank" rel="sponsored nofollow noopener">{label}</a>
-) : (
+) : !hideEmpty && (
   <span class="btn btn-off" title="제휴 링크를 아직 넣지 않았어요">{label} (링크 준비 중)</span>
 )}

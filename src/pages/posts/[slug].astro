@@ -58,8 +58,8 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
                   {l.note && <span>{l.note}</span>}
                 </div>
                 <div class="actions">
-                  <AffLink href={l.agoda} label="아고다 숙소 추가 확인" variant="btn-trip" />
-                  <AffLink href={l.tripcom} label="트립닷컴 숙소 추가 확인" variant="btn-trip-line" />
+                  <AffLink href={l.agoda} label="아고다 숙소 추가 확인" variant="btn-trip" hideEmpty />
+                  <AffLink href={l.tripcom} label="트립닷컴 숙소 추가 확인" variant="btn-trip-line" hideEmpty />
                 </div>
               </li>
             ))}
@@ -93,8 +93,8 @@ const fmt = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', d
                     {s.point && <span class="point">{s.point}</span>}
                   </div>
                   <div class="actions">
-                    <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" />
-                    <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" />
+                    <AffLink href={s.agoda} label="아고다 가격" variant="btn-trip" hideEmpty />
+                    <AffLink href={s.tripcom} label="트립닷컴 가격" variant="btn-trip-line" hideEmpty />
                     <TripCartBtn kind="stay" id={`${post.id}:${si}`} name={s.name} />
                   </div>
                 </div>

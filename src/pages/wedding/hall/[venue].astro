@@ -9,6 +9,9 @@ export function getStaticPaths() {
 const { group, place: p } = Astro.props;
 const keys = Object.keys(factLabels) as FactKey[];
 const TBD = '상담 시 확인';
+const hp = p.hallPrice;
+const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
+const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
 const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 분위기, 식사, 단독홀 여부, 폐백실, 주차 등.`;
 ---
 <Base title={`${p.name} 결혼식장 정보`} description={desc} current="wedding">
@@ -25,12 +28,12 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
         <figure class="v-photo">
           <div class="v-photo-box">
             <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} />
-            {!p.imageOfficial && <span class="v-badge">분위기 예시 · 실제 {p.name} 사진 아님</span>}
+            {!p.imageOfficial && <span class="v-badge">분위기 참고 사진</span>}
           </div>
           <figcaption>
             {p.imageOfficial
               ? `사진: ${p.imageCredit ?? p.name}`
-              : `분위기 예시 사진이에요. 실제 ${p.name} 홀 사진이 아니니 실제 모습은 식장 공식 채널이나 투어에서 확인하세요.`}
+              : `분위기 참고용 사진이에요. 실제 ${p.name} 홀 사진은 식장 공식 채널이나 투어에서 확인하세요.`}
             {!p.imageOfficial && p.imageCredit && ` (${p.imageCredit})`}
           </figcaption>
         </figure>
@@ -38,7 +41,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
       <table class="v-table">
         <tbody>
-          <tr><th>대관료·식대</th><td>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></td></tr>
+          <tr><th>대관료·식대</th><td>{hp
+            ? <><b>정가 기준</b> 식대 {won(hp.meal)}~{hp.minGuests ? ` · 보증 ${hp.minGuests}명~` : ''} · 대관료 {hp.rental === 0 ? '무료' : `${won(hp.rental)}~`}{hp.how && <small>{hp.how}</small>}</>
+            : <>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></>}</td></tr>
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
             : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
@@ -55,6 +60,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
         </tbody>
       </table>
       <p class="v-note">
+        {hp && <>대관료·식대 출처: {hp.source} · {fmtAt(hp.at)}. </>}
         {p.factSource ? `출처: ${p.factSource}. ` : ''}
         "상담 시 확인"은 아직 공식 자료로 확인하지 못한 항목이에요. 확인되는 대로 채워 넣어요.
       </p>
@@ -91,7 +97,8 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       </ul>
 
       <p class="v-links">
-        <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 위치·후기 보기 →</a>
+        {p.site && <a class="btn btn-trip-line" href={p.site} target="_blank" rel="noopener noreferrer">공식 홈페이지 보기 →</a>}
+        <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도에서 위치·후기 보기 →</a>
         <a href={url('wedding/hall/')}>← 결혼식장 목록으로</a>
       </p>
     </div>
@@ -109,7 +116,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .v-rev-src { display: block; margin-top: 2px; color: var(--faint); }
   .v-tel { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; }
   .v-photo-box { position: relative; }
-  .v-badge { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.93); color: #6b4a3a; font-size: 13px; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.88); color: #7a6255; font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }
   .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
   .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }

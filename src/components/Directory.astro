@@ -22,6 +22,9 @@ const sections: { id: string; title: string; note?: string; empty: boolean; entr
   ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => (picks && g.id in picks ? [{ g, p: g.items[picks[g.id]], i: picks[g.id] }] : g.items.map((p, i) => ({ g, p, i })))) }]
   : groups.map((g) => ({ id: g.id, title: g.title, note: g.note, empty: g.items.length === 0, entries: g.items.map((p, i) => ({ g, p, i })) }));
 const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
+// 출처 시기 '2026-12' → '2026년 12월' 로 보여 줘요
+const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
+const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
 ---
 <div class="directory">
   {groups.length > 1 && !hideNav && !flat && (
@@ -37,11 +40,11 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
       {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {sec.entries.map(({ g, p, i }) => (
-          <div class={detailBase || p.image ? 'dir-card has-photo' : 'dir-card'}>
+          <div class={detailBase || p.image ? 'dir-card has-photo' : 'dir-card'} data-snap={p.snapType}>
             {!detailBase && p.image && (
               <div class="dir-photo">
                 <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 사진` : ''} loading="lazy" />
-                {!p.imageOfficial && <span class="dir-badge">분위기 예시 · 실제 업체 사진 아님</span>}
+                {!p.imageOfficial && <span class="dir-badge">분위기 참고 사진</span>}
                 <span class="dir-cap"><b>{p.name}</b>{p.type && <small>{p.type}</small>}</span>
               </div>
             )}
@@ -50,7 +53,7 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
                 {p.image
                   ? <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} loading="lazy" />
                   : <span class="dir-ph"><b>{p.name}</b>{p.type && <small>{p.type}</small>}</span>}
-                {p.image && !p.imageOfficial && <span class="dir-badge">분위기 예시 · 실제 홀 사진 아님</span>}
+                {p.image && !p.imageOfficial && <span class="dir-badge">분위기 참고 사진</span>}
                 {p.image && <span class="dir-cap"><b>{p.name}</b>{p.halls?.length ? <small>{p.halls.join(' · ')}</small> : null}</span>}
               </a>
             )}
@@ -64,20 +67,28 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
             {p.desc && <p>{p.desc}</p>}
             {g.rated && (() => {
               // 확인된 정보만 보여 줘요. 없는 칸은 "확인 중" 대신 아예 숨겨요
-              const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
               const hp = p.hallPrice;
-              const rows: [string, string, string?][] = [];
+              const rows: [string, string][] = [];
               if (p.light) rows.push(['홀', p.light]);
-              if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`, `${hp.source} · ${hp.at}`]);
-              if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`, `${hp.source} · ${hp.at}`]);
-              if (p.reviews?.length) rows.push(['후기', `${p.reviews.length}건 정리`, '하객·계약 후기 (공식 금액 아님)']);
+              if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
+              if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`]);
+              if (p.reviews?.length) rows.push(['후기', `${p.reviews.length}건 정리 (공식 금액 아님)`]);
               return (p.meal || rows.length > 0) && (
-                <dl class="dir-facts">
-                  {p.meal && (
-                    <div><dt>식사</dt><dd><span title={`근거: ${p.meal.source}`}><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</span></dd></div>
+                <>
+                  <dl class="dir-facts">
+                    {p.meal && (
+                      <div><dt>식사</dt><dd><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</dd></div>
+                    )}
+                    {rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
+                  </dl>
+                  {(hp || p.meal) && (
+                    <p class="dir-src">
+                      {hp && <>출처: {hp.source} · {fmtAt(hp.at)}</>}
+                      {hp && p.meal && ' / '}
+                      {p.meal && <>식사 평점 출처: {p.meal.source}</>}
+                    </p>
                   )}
-                  {rows.map(([dt, dd, t]) => <div><dt>{dt}</dt><dd title={t}>{dd}</dd></div>)}
-                </dl>
+                </>
               );
             })()}
             {cart && (
@@ -87,9 +98,12 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
             )}
             <div class="dir-links">
               {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 상담 예약 {p.phone}</a>}
-              {detailBase && <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>}
-              {p.site && <a class="dir-map" href={p.site} target="_blank" rel="noopener">공식 사이트 →</a>}
-              {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도 →</a>}
+              {detailBase
+                ? <a class="dir-detail" href={p.site ?? mapLink(p.name)} target="_blank" rel="noopener noreferrer">상세 정보 보기 →</a>
+                : <>
+                    {p.site && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">{p.site.includes('instagram.com') ? '인스타그램 →' : '공식 사이트 →'}</a>}
+                    {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도 →</a>}
+                  </>}
             </div>
           </div>
         ))}
@@ -157,7 +171,7 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
   .dir-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; color: var(--wedding); }
   .dir-ph b { font-size: 18px; }
   .dir-ph small { font-size: 12px; color: var(--muted); }
-  .dir-badge { position: absolute; left: 8px; top: 8px; padding: 4px 9px; border-radius: 6px; background: rgba(255,255,255,.92); color: #6b4a3a; font-size: 11.5px; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .dir-badge { position: absolute; left: 8px; top: 8px; padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,.86); color: #7a6255; font-size: 10px; font-weight: 500; letter-spacing: -.1px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
   .dir-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
   .dir-cap b { font-size: 17px; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
   .dir-cap small { font-size: 12.5px; opacity: .92; }
@@ -170,6 +184,7 @@ const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${
   .dir-facts div { display: flex; gap: 10px; }
   .dir-facts dt { width: 32px; color: var(--faint); }
   .dir-facts dd { margin: 0; font-weight: 500; }
+  .dir-src { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); }
   .stars { color: #d49a2a; letter-spacing: 1px; }
   .tbd { color: var(--faint); font-weight: 400; }
   .dir-name { color: inherit; text-decoration: none; }

@@ -5,12 +5,13 @@ interface Props {
   title: string;
   rows: { label: string; value: string; sub?: string }[];
   example?: string;
+  source?: string;
 }
-const { title, rows, example } = Astro.props;
+const { title, rows, example, source } = Astro.props;
 ---
 <section class="cost">
   <h2>{title}</h2>
-  <p class="cost-lead">인터넷에 공개된 공식 통계로 계산한 대략적인 금액이에요. 실제 금액은 업체 상담을 통해 확인하세요.</p>
+  <p class="cost-lead">{source ? '공개 자료에 확인된 금액으로 정리한 대략적인 금액이에요.' : '인터넷에 공개된 공식 통계로 계산한 대략적인 금액이에요.'} 실제 금액은 업체 상담을 통해 확인하세요.</p>
   <dl class="cost-grid">
     {rows.map((r) => (
       <div class="cost-row">
@@ -20,7 +21,7 @@ const { title, rows, example } = Astro.props;
     ))}
   </dl>
   {example && <p class="cost-example">{example}</p>}
-  <p class="cost-src">출처: {costSource}. 조사 시점과 표본에 따라 수치가 달라질 수 있어요.</p>
+  <p class="cost-src">출처: {source ?? costSource}. 조사 시점과 표본에 따라 수치가 달라질 수 있어요.</p>
 </section>
 
 <style>
