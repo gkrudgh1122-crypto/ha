@@ -1,5 +1,5 @@
 ---
-title: "신혼집 생활가전 가성비 비교: 로봇청소기·무선청소기·공기청정기·제습·가습·선풍기·서큘레이터 37개"
+title: "신혼집 생활가전 가성비 비교: 로봇청소기·무선청소기·공기청정기·제습·가습·선풍기·사운드바·난방기 50개"
 description: "신혼집에서 매일 쓰는 생활가전을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -265,11 +265,102 @@ products:
     price: 102100
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jw9DOm1ApE"
+  - name: "아이리버 슬림 2채널 멀티미디어 USB 사운드바 스피커 IBS-200"
+    image: "images/products/soundbar-iriver-slim-usb.jpg"
+    kind: "사운드바"
+    point: "2채널 슬림형 · USB 전원 · 모니터 아래 설치용"
+    price: 16900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVujWN89I"
+  - name: "브리츠 USB 사운드바 BA-R9"
+    image: "images/products/soundbar-britz-ba-r9.jpg"
+    kind: "사운드바"
+    point: "바 타입 PC 스피커 · 정격출력 6W · 3.5mm 연결"
+    price: 19700
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVvNb9ObA"
+  - name: "브리츠 2채널 사운드바 PC용 스피커 BZ-L1"
+    image: "images/products/soundbar-britz-bz-l1.jpg"
+    kind: "사운드바"
+    point: "2채널 사운드바형 PC 스피커 · 볼륨 다이얼 일체형"
+    price: 19700
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVBW9NjTE"
+  - name: "브리츠 Solo 사운드바 BA-K9"
+    image: "images/products/soundbar-britz-ba-k9-solo.jpg"
+    kind: "사운드바"
+    point: "올인원 사운드바 · 벽걸이·스탠드 겸용 · 소비전력 10W"
+    price: 33900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVDcza3au"
+  - name: "브리츠 블루투스 올인원 사운드바 BZ-SP20BT"
+    image: "images/products/soundbar-britz-bz-sp20bt-silver.jpg"
+    kind: "사운드바"
+    point: "블루투스·AUX 연결 · 음향 출력 10W · TV·PC 겸용"
+    price: 117000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVEKzLM3V"
+  - name: "TCL 무선 서브우퍼 2.1채널 돌비 애트모스 사운드바 S55H"
+    image: "images/products/soundbar-tcl-s55h-subwoofer.jpg"
+    kind: "사운드바"
+    point: "2.1채널 돌비 애트모스 · 무선 서브우퍼 포함 · HDMI eARC"
+    price: 141550
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVGgw7iRU"
+  - name: "LG전자 사운드바 S70TR 방문설치"
+    image: "images/products/soundbar-lg-s70tr.jpg"
+    kind: "사운드바"
+    point: "사운드바+서브우퍼 구성 · 블루투스 연결 · 방문설치"
+    price: 691000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVI535HK8"
+  - name: "JBL GO4 DUO 휴대용 블루투스 스피커 2대 세트"
+    image: "images/products/speaker-jbl-go4-duo-pair.jpg"
+    kind: "스피커"
+    point: "GO4 2대 커플 세트 · IP67 방수·방진 · 최대 7시간 재생"
+    price: 79900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVKzzsmwC"
+  - name: "JBL FLIP7 휴대용 무선 블루투스 스피커 JBLFLIP7"
+    image: "images/products/speaker-jbl-flip7-cylinder.jpg"
+    kind: "스피커"
+    point: "원통형 휴대용 스피커 · 다중 스피커 연결 · 삼성공식파트너 정식 유통"
+    price: 139900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVL13lmV2"
+  - name: "포첸 2단 쿼츠 히터 LM-FH700"
+    image: "images/products/heater-pochen-quartz-2tier.jpg"
+    kind: "전기히터"
+    point: "석영관 2단 조절 · 전도 시 자동 전원차단 · 분리형 받침대"
+    price: 12400
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVNp4Wa0i"
+  - name: "홈플래닛 PTC 타워 리모컨 온풍기 DQ2133R"
+    image: "images/products/heater-homeplanet-ptc-tower.jpg"
+    kind: "온풍기"
+    point: "PTC 쾌속발열 · 송풍·2단 온풍 · 좌우회전 · 리모컨·7시간 타이머"
+    price: 36990
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVOMJswUK"
+  - name: "한일전기 미니 PTC 히터 HEF-BL15"
+    image: "images/products/heater-hanil-mini-ptc-ivory.jpg"
+    kind: "온풍기"
+    point: "PTC 미니 온풍기 · 소비전력 1500W · 스탠드형"
+    price: 39900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVP9ZEkge"
+  - name: "한경희생활과학 PTC 타워형 온풍기 전기히터"
+    image: "images/products/heater-hankyunghee-ptc-tower.jpg"
+    kind: "온풍기"
+    point: "PTC 타워형 · 소비전력 2000W · 헤드 회전 가능"
+    price: 59900
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxVRD4de9I"
 ---
 
-혼수 가전은 대형가전만 사면 끝이 아니에요. 청소기와 공기청정기, 제습기·가습기, 선풍기처럼 매일 돌아가는 생활가전이 오히려 신혼집 살림의 손과 발이 돼요. 값이 큰 품목은 아니지만 한 번 사면 5년 넘게 쓰는 물건이라, 어떤 기준으로 고르면 되는지 먼저 정리해 두면 비교가 쉬워져요.
+혼수 가전은 대형가전만 사면 끝이 아니에요. 청소기와 공기청정기, 제습기·가습기, 선풍기·서큘레이터, 사운드바·스피커, 겨울 난방기처럼 매일 돌아가는 생활가전이 오히려 신혼집 살림의 손과 발이 돼요. 값이 큰 품목은 아니지만 한 번 사면 5년 넘게 쓰는 물건이라, 어떤 기준으로 고르면 되는지 먼저 정리해 두면 비교가 쉬워져요.
 
-이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 37개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
+이 글은 2026년 12월 17일 쿠팡에서 실제 판매 중인 상품 가운데 모델명과 가격을 확인한 50개를 품목별로 모은 목록이에요. 카드의 가격과 쿠팡 버튼으로 지금 파는 가격을 바로 확인할 수 있어요.
 
 > 가격은 확인한 날짜(2026년 12월 17일) 기준이고, 판매처와 시점에 따라 자주 바뀌어요. 설치·배송 조건과 구성품(스테이션·배터리·필터 개수)은 상품 페이지에서 한 번 더 확인하세요.
 
@@ -345,6 +436,32 @@ products:
 
 가장 저렴한 건 신일 14인치 SIF-14T178BZ(6만 원대)예요. 소음이 신경 쓰이면 신일 무소음 BLDC SIF-T14SIN, 앱으로 예약과 풍량을 맞추고 싶으면 르젠 LZEF-DC260·샤오미 스마트 스탠딩 2 시리즈를 보세요. 에어컨 바람을 멀리 보내는 서큘레이터는 르젠 LZEF-DC290(10만 원대), 신일 SIF-CO09BK(11만 원대), 3D 입체회전 SIF-T09GRC(15만 원대) 3종을 추가했어요.
 
+## 7. 사운드바·스피커
+
+### 고르는 기준
+
+- **쓰는 자리:** PC·모니터 아래에 두는 슬림 바는 폭 40~60cm대라 책상 앞을 가리지 않고, TV 아래에 두는 사운드바는 TV 화면 폭과 비슷한 길이를 골라야 소리가 화면에 붙어 들려요.
+- **연결 방식:** USB 전원 + 3.5mm 단자는 PC에 꺼내 쓰기 간단하고, TV에 붙일 거라면 HDMI eARC나 광 입력이 있는지 확인하세요. 블루투스가 있으면 휴대폰으로도 쓸 수 있어요.
+- **서브우퍼 유무:** 바 하나짜리는 말소리·뉴스에 강하고, 무선 서브우퍼가 붙은 2.1채널은 영화의 저음을 살려 줘요. 대신 서브우퍼를 놓을 바닥 자리가 필요해요.
+- **출력과 설치:** 출력(W)만 보지 말고 놓을 공간의 폭·높이, 벽걸이 브라켓 포함 여부를 같이 보세요. 방문설치 상품은 설치비가 가격에 포함인지 확인하세요.
+
+### 이 목록에서
+
+책상용으로 가장 부담 없는 건 아이리버 IBS-200(1만 6천 원대)이고, 브리츠 BA-R9·BZ-L1(1만 9천 원대)은 2채널 PC 스피커로 무난해요. TV 아래에 두려면 브리츠 Solo BA-K9(3만 원대)부터 시작해 블루투스까지 되는 BZ-SP20BT(11만 원대)를 보세요. 영화 소리를 제대로 내려면 TCL S55H(14만 원대, 무선 서브우퍼·돌비 애트모스)나 LG S70TR(69만 원대, 방문설치)이에요. 밖에서도 쓸 스피커는 JBL GO4 DUO 2대 세트(7만 9천 원대)와 JBL FLIP7(13만 원대)이 있는데, GO4 DUO는 같은 모델 두 대가 한 번에 오는 커플 세트예요.
+
+## 8. 전기히터·온풍기
+
+### 고르는 기준
+
+- **난방 방식:** 석영관·복사식 히터는 사람 몸에 바로 열이 닿지만 방 전체를 덥히지는 못 해요. PTC 온풍기는 바람으로 따뜻한 공기를 보내 방을 돌리기 좋고, 대신 팬 소리가 나요.
+- **전기 용량:** 1,500W·2,000W 제품은 같은 콘센트에 다른 가전을 꽂으면 차단기가 떨어질 수 있어요. 오래 켜 둘 자리에는 전용 콘센트가 있는지 보세요.
+- **안전장치:** 전도 시 자동 차단, 과열 차단, 어린이 잠금, 타이머가 있는지 확인하세요. 잠들 때 켜 둘 거라면 타이머와 자동 차단은 꼭 챙기세요.
+- **관리:** 필터·팬에 먼지가 쌓이면 냄새와 효율이 나빠져요. 필터를 빼서 씻을 수 있는지, 보관할 때 먼지 덮개가 있는지 보세요.
+
+### 이 목록에서
+
+발치만 따뜻하면 될 때는 포첸 LM-FH700 석영관 히터(1만 2천 원대)가 가장 저렴하고, 방을 돌리려면 홈플래닛 DQ2133R PTC 타워(3만 6천 원대, 리모컨·좌우회전)와 한일 HEF-BL15 미니 PTC(3만 9천 원대)가 무난해요. 넓은 거실이나 오래 켜 두는 자리에는 2,000W급 한경희 PTC 타워형(5만 9천 원대)을 보세요.
+
 ## 정리
 
 | 품목 | 예산을 아끼려면 | 조금 더 쓰면 |
@@ -357,5 +474,7 @@ products:
 | 가습기 | 샤오미 미지아 기화식 | 조지루시 가열식·LG 하이드로에센셜 |
 | 선풍기 | 신일 SIF-14T178BZ | 르젠·샤오미 스마트 선풍기 |
 | 서큘레이터 | 르젠 LZEF-DC290 | 신일 SIF-T09GRC |
+| 사운드바·스피커 | 아이리버 IBS-200·브리츠 BA-R9 | TCL S55H·JBL FLIP7 |
+| 전기히터·온풍기 | 포첸 LM-FH700·홈플래닛 DQ2133R | 한경희 PTC 타워형 |
 
 생활가전은 같은 모델이라도 구성품(스테이션·배터리·필터)에 따라 실제 가격이 달라져요. 카드의 가격은 본체 기준으로 확인한 값이니, 주문 전에 구성과 배송·설치 조건을 한 번 더 확인해 두세요.

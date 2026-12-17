@@ -230,3 +230,30 @@
 | `spice-rack-rotating-2tier.jpg` | 2단 회전 양념통 정리대 | 피킷업 주방 양념통 정리대 360도 2단 회전 트레이 |
 | `fridge-rotating-tray.jpg` | 냉장고 회전 수납 트레이 | BestStar 냉장고·조리대 회전 수납 트레이 |
 | `fridge-sliding-bin.jpg` | 선반걸이 슬라이딩 수납함 | 냉장고 슬라이딩 수납함 선반걸이 정리 트레이 JD001 |
+
+2026-12-17 추가: `budget-kitchen-small` 글의 착즙기·제빵기 9개와 `budget-living-appliances` 글의 사운드바·스피커·전기히터·온풍기 13개 카드 이미지를 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음, 900×900)으로 만들었어요. 실제 판매 상품 사진이 아닙니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `juicer-hurom-quicksqueezer-white.jpg` | 흰색 전동 레버 스퀴저 | 휴롬 전동 퀵스퀴저 착즙기 CJ-B03FWH 웜화이트 |
+| `juicer-powerguard-cream.jpg` | 크림색 저속 착즙기와 즙 컵 | 파워가드 착즙기 PG-J400 크림 |
+| `juicer-cubings-auto6.jpg` | 상단 호퍼 자동 투입 원액기 | 쿠빙스 AUTO6 원액기 착즙기 KHS-650SK |
+| `juicer-nuc-evo820.jpg` | 짙은 회색 콜드프레스 원액기 | 엔유씨 에볼루션 콜드프레스 주서 원액기 WSJ-12GMM3KC |
+| `juicer-cofenheim-manual-steel.jpg` | 스테인리스 수동 레버 스퀴저 | 코휀하임 올스텐304 가정용 스퀴저 과일 수동 착즙기 |
+| `juicer-dreampalm-foldable-green.jpg` | 초록 접이식 수동 스퀴저 | 드림팜 접이식 이지 스퀴저 라임 레몬 오렌지 착즙기 |
+| `breadmaker-cuckoo-white.jpg` | 흰색 제빵기와 식빵 | 쿠쿠 제빵기 세트 CBM-AB101S |
+| `breadmaker-wizwell-silver.jpg` | 뚜껑 연 은색 제빵기(반죽날 2개) | 위즈웰 듀얼 반죽 제빵기 WSB8000 |
+| `breadmaker-mayer-black.jpg` | 검은색 제빵기 | 마이어 떡 브레드 메이커 제빵기 BM8111 |
+| `soundbar-iriver-slim-usb.jpg` | 모니터 아래 슬림 사운드바 | 아이리버 슬림 2채널 멀티미디어 USB 사운드바 스피커 IBS-200 |
+| `soundbar-britz-ba-r9.jpg` | 스피커 유닛이 보이는 PC 사운드바 | 브리츠 USB 사운드바 BA-R9 |
+| `soundbar-britz-bz-l1.jpg` | 다이얼 달린 PC 사운드바 | 브리츠 2채널 사운드바 PC용 스피커 BZ-L1 |
+| `soundbar-britz-ba-k9-solo.jpg` | TV장 위 슬림 솔로 사운드바 | 브리츠 Solo 사운드바 BA-K9 |
+| `soundbar-britz-bz-sp20bt-silver.jpg` | 은색 패브릭 올인원 사운드바 | 브리츠 블루투스 올인원 사운드바 BZ-SP20BT |
+| `soundbar-tcl-s55h-subwoofer.jpg` | 사운드바와 무선 서브우퍼 | TCL 무선 서브우퍼 2.1채널 돌비 애트모스 사운드바 S55H |
+| `soundbar-lg-s70tr.jpg` | 사운드바와 서브우퍼 세트 | LG전자 사운드바 S70TR 방문설치 |
+| `speaker-jbl-go4-duo-pair.jpg` | 소형 스피커 2대 | JBL GO4 DUO 휴대용 블루투스 스피커 2대 세트 |
+| `speaker-jbl-flip7-cylinder.jpg` | 원통형 휴대용 스피커 | JBL FLIP7 휴대용 무선 블루투스 스피커 JBLFLIP7 |
+| `heater-pochen-quartz-2tier.jpg` | 석영관 2단 전기히터 | 포첸 2단 쿼츠 히터 LM-FH700 |
+| `heater-homeplanet-ptc-tower.jpg` | 흰색 슬림 타워 온풍기 | 홈플래닛 PTC 타워 리모컨 온풍기 DQ2133R |
+| `heater-hanil-mini-ptc-ivory.jpg` | 아이보리 미니 PTC 히터 | 한일전기 미니 PTC 히터 HEF-BL15 |
+| `heater-hankyunghee-ptc-tower.jpg` | 회색·흰색 2톤 타워 온풍기 | 한경희생활과학 PTC 타워형 온풍기 전기히터 |
