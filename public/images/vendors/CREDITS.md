@@ -168,3 +168,22 @@
 | `vendors/suit-13.jpg` | https://www.pexels.com/photo/15984473/ |
 | `vendors/suit-14.jpg` | https://www.pexels.com/photo/2835312/ |
 | `vendors/suit-15.jpg` | https://www.pexels.com/photo/5729205/ |
+
+## 2026-12-17 웨딩링 빈 카드 8장 · 결혼 준비 가이드 4편 대표 사진 (Pexels License)
+
+사진이 비어 있던 웨딩링 8곳(명품 3 · 청담 2 · 종로 3)과 새로 쓴 결혼 준비 실용 가이드 4편에 넣은 분위기 예시 사진이에요. 반지 사진은 얼굴이 나오지 않는 제품·정물 컷만 골랐고(`imageOfficial` 비움 → "분위기 예시 · 실제 업체 사진 아님" 배지 자동 표시), 가로 900px·장당 200KB 이하, 사이트 전체에서 한 번씩만 쓰는 사진입니다.
+
+| 파일 | 쓰는 곳 | 작성자 | 원본 |
+|---|---|---|---|
+| `vendors/ring-9.jpg` | G1다이아몬드 | QUIN Bridal | https://www.pexels.com/photo/9080072/ |
+| `vendors/ring-10.jpg` | 쇼메 | The Glorious Studio | https://www.pexels.com/photo/29107752/ |
+| `vendors/ring-11.jpg` | 쥬드주얼리 청담본점 | Augusto Silveira | https://www.pexels.com/photo/30717522/ |
+| `vendors/ring-12.jpg` | 존폴쥬얼리 | Ruslan Kruglov | https://www.pexels.com/photo/31321961/ |
+| `vendors/ring-13.jpg` | 부쉐론 | Kader D. Kahraman | https://www.pexels.com/photo/15871491/ |
+| `vendors/ring-14.jpg` | 아크레도 청담 플래그십스토어 | PATRICIA VALFER | https://www.pexels.com/photo/12081609/ |
+| `vendors/ring-15.jpg` | 밀알쥬얼리 | MYSH Jewelry | https://www.pexels.com/photo/39326365/ |
+| `vendors/ring-16.jpg` | 반클리프 아펠 | Jonathan Borba | https://www.pexels.com/photo/28059313/ |
+| `posts/wedding-parents-meeting-guide.jpg` | 상견례 준비 체크리스트 | 세훈 예 | https://www.pexels.com/photo/15876422/ |
+| `posts/wedding-yedan-guide.jpg` | 예단·예물 준비 가이드 | kaboompics | https://www.pexels.com/photo/4464882/ |
+| `posts/newlywed-home-move-in-guide.jpg` | 신혼집 입주 전후 체크리스트 | Jakub Zerdzicki | https://www.pexels.com/photo/29726512/ |
+| `posts/wedding-day-checklist.jpg` | 본식 당일 타임라인 & 체크리스트 | Terje Sollie | https://www.pexels.com/photo/313707/ |
