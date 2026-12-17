@@ -70,6 +70,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
               const hp = p.hallPrice;
               const rows: [string, string][] = [];
               if (p.light) rows.push(['홀', p.light]);
+              if (hp) rows.push(['대관비', hp.rental === 0 ? '무료' : `정가 ${won(hp.rental)}~`]);
               if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
               if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`]);
               return (p.meal || rows.length > 0) && (

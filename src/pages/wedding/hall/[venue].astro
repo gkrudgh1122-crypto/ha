@@ -41,8 +41,8 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
       <table class="v-table">
         <tbody>
-          <tr><th>대관료·식대</th><td>{hp
-            ? <><b>정가 기준</b> 식대 {won(hp.meal)}~{hp.minGuests ? ` · 보증 ${hp.minGuests}명~` : ''} · 대관료 {hp.rental === 0 ? '무료' : `${won(hp.rental)}~`}{hp.how && <small>{hp.how}</small>}</>
+          <tr><th>대관비·식대</th><td>{hp
+            ? <><b>정가 기준</b> 대관비 {hp.rental === 0 ? '무료' : `${won(hp.rental)}~`} · 식대 {won(hp.meal)}~{hp.minGuests ? ` · 보증 ${hp.minGuests}명~` : ''}{hp.how && <small>{hp.how}</small>}</>
             : <>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></>}</td></tr>
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
