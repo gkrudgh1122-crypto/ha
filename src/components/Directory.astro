@@ -67,6 +67,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
               if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
               else if (hp) rows.push(['식대', '대관비에 포함']);
               if (hp && hp.minGuests !== undefined) rows.push(['최소 보증', hp.minGuests === 0 ? '없음' : `${hp.minGuests}명`]);
+              if (detailBase && rows.length === 0 && !p.meal) rows.push(['대관비', '상담 시 확인'], ['식대', '상담 시 확인'], ['최소 보증', '상담 시 확인']);
               return (p.meal || rows.length > 0) && (
                 <>
                   <dl class="dir-facts">
@@ -75,6 +76,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
                     )}
                     {rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
                   </dl>
+                  {!hp && !p.meal && detailBase && <p class="dir-src">출처: 식장 상담으로 확인해 주세요</p>}
                   {(hp || p.meal) && (
                     <p class="dir-src" title={[hp && `출처: ${hp.source} · ${fmtAt(hp.at)}`, p.meal && `식사 평점 출처: ${p.meal.source}`].filter(Boolean).join(' / ')}>
                       {hp && <>출처: {hp.source} · {fmtAt(hp.at)}</>}
@@ -186,6 +188,9 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-bottom .dir-links { margin-top: 0; }
   .is-hall .dir-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.55em * 2); }
   .is-hall .light-chips { min-height: 28px; }
+  .is-hall strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; min-height: calc(1.35em * 2); }
+  .is-hall .dir-facts { min-height: 108px; box-sizing: border-box; }
+  .is-hall .dir-src { min-height: 1.45em; }
   .lc-none { background: #f4f2ee; color: #8a8f88; border: 1px dashed #d9d3c6; font-weight: 500; }
   .is-hall .dir-src { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dir-card.has-photo { padding-top: 0; overflow: hidden; }
