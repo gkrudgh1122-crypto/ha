@@ -4,7 +4,6 @@ description: "한국소비자원 집계를 바탕으로 서울 강남, 서울, �
 category: wedding
 sub: cost
 date: 2026-12-15
-image: images/posts/wedding-cost-2026.jpg
 ---
 
 결혼식장과 스드메는 업체 대부분이 가격을 상담으로 안내해서, 미리 감을 잡기가 어려워요. 이 글에서는 한국소비자원 참가격이 집계한 결혼서비스 통계(2026년 언론 보도 기준)로 대략적인 금액을 정리했어요.

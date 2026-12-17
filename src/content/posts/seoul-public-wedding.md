@@ -4,7 +4,6 @@ description: "서울시가 운영하는 공공예식장의 장소와 예약 방�
 category: wedding
 sub: hall
 date: 2026-12-15
-image: images/posts/seoul-public-wedding.jpg
 ---
 
 예식 비용을 줄이고 싶다면 공공예식장도 좋은 선택지예요. 서울시는 '더 아름다운 결혼식'이라는 이름으로 공공예식장을 운영하고 있어요.

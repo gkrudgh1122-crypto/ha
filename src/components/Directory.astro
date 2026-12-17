@@ -40,23 +40,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {sec.entries.map(({ g, p, i }) => (
-          <div class={detailBase || p.image ? 'dir-card has-photo' : 'dir-card'} data-snap={p.snapType}>
-            {!detailBase && p.image && (
-              <div class="dir-photo">
-                <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 사진` : ''} loading="lazy" />
-                {!p.imageOfficial && <span class="dir-badge">분위기 참고 사진</span>}
-                <span class="dir-cap"><b>{p.name}</b>{p.type && <small>{p.type}</small>}</span>
-              </div>
-            )}
-            {detailBase && (
-              <a class="dir-photo" href={url(`${detailBase}${g.id}-${i + 1}/`)} aria-label={`${p.name} 상세 정보`}>
-                {p.image
-                  ? <img src={url(p.image)} alt={p.imageOfficial ? `${p.name} 홀 사진` : ''} loading="lazy" />
-                  : <span class="dir-ph"><b>{p.name}</b>{p.type && <small>{p.type}</small>}</span>}
-                {p.image && !p.imageOfficial && <span class="dir-badge">분위기 참고 사진</span>}
-                {p.image && <span class="dir-cap"><b>{p.name}</b>{p.halls?.length ? <small>{p.halls.join(' · ')}</small> : null}</span>}
-              </a>
-            )}
+          <div class="dir-card" data-snap={p.snapType}>
             <div class="dir-top">
               {p.type && <span class="dir-type">{p.type}</span>}
               {p.area && <span class="dir-area">{p.area}</span>}
@@ -72,7 +56,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
               if (p.light) rows.push(['홀', p.light]);
               if (hp) rows.push(['대관비', hp.rental === 0 ? '무료' : `정가 ${won(hp.rental)}~`]);
               if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
-              if (hp?.minGuests) rows.push(['보증', `${hp.minGuests}명~`]);
+              if (hp?.minGuests) rows.push(['최소 보증', `${hp.minGuests}명`]);
               return (p.meal || rows.length > 0) && (
                 <>
                   <dl class="dir-facts">
@@ -178,7 +162,8 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-top { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 700; }
   .dir-type { color: var(--wedding); }
   .dir-area { color: var(--faint); }
-  .dir-card strong { font-size: 17px; }
+  .dir-card strong { font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: -0.3px; color: #1d2a24; }
+  @media (max-width: 640px) { .dir-card strong { font-size: 20px; } }
   .dir-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
   .dir-facts { margin: 4px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
   .dir-facts div { display: flex; gap: 10px; }

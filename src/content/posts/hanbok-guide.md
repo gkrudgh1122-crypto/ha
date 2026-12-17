@@ -4,7 +4,6 @@ description: "양가 어머님 혼주한복을 준비할 때 대여와 맞춤의
 category: wedding
 sub: hanbok
 date: 2026-12-15
-image: images/posts/hanbok-guide.jpg
 ---
 
 혼주한복은 결혼식 날 양가 어머님이 입으시는 한복이에요. 사진에도 많이 남기 때문에 미리 준비해 두는 게 좋아요.

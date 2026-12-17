@@ -22,7 +22,6 @@ export interface Place {
   // 상세 정보: 공식 안내·직접 투어로 확인한 값만 적어요. 비워 두면 "상담 시 확인"으로 보여요
   facts?: Partial<Record<FactKey, string>>;
   factSource?: string;
-  // 대표 사진 (public/ 아래 경로, 예: 'images/halls/sanglok.jpg')
   image?: string;
   // true 면 식장 공식 사진(사용 허락 받음). 비워 두면 "분위기 참고 사진"이라고 표시해요
   imageOfficial?: boolean;
@@ -70,15 +69,15 @@ export const hallGroups: Group[] = [
     rated: true,
     title: '서울 강남·서초·송파·강동',
     items: [
-      { name: '상록아트홀', site: 'https://srwedding.co.kr/', area: '강남', type: '컨벤션', desc: '아이웨딩 강남/서초 지역 인기 웨딩홀 1위로 소개된 곳', image: 'images/halls/seoul-gangnam-1.jpg', imageCredit: 'Pexels · Shalika Akalanka', phone: '02-564-5757', phoneSource: 'https://srwedding.co.kr/' },
-      { name: '엘타워', site: 'https://eltower.com/', area: '서초 양재', type: '대규모 컨벤션', desc: '대규모 호텔식 예식장으로 자주 소개되는 곳', image: 'images/halls/seoul-gangnam-2.jpg', imageCredit: 'Pexels · Denys Gromov', phone: '02-526-8600', phoneSource: 'https://eltower.com/', hallPrice: { meal: 130000, rental: 11000000, minGuests: 250, how: '홀별 식대 13만~15만 원부터', source: '요즘웨딩 정가 안내', url: 'https://yozmwedding.co.kr/venue/?bmode=view&idx=150881960', at: '2026-12' } },
-      { name: '하우스 오브 더 라움', site: 'https://houseoftheraum.co.kr/', area: '강남', type: '하우스 웨딩', desc: '하이엔드 하우스 웨딩으로 알려진 곳', image: 'images/halls/seoul-gangnam-3.jpg', imageCredit: 'Pexels · Alex Vo', phone: '02-6457-8100', phoneSource: 'https://houseoftheraum.co.kr/', hallPrice: { meal: 130000, rental: 15000000, minGuests: 200, how: '출처별 대관료 550만(꽃장식 별도)~1,500만 원', source: 'AppsKR 공개 정가', url: 'https://appskr.com/wedding-subway/hauseu-obeu-deo-raum-dda1', at: '2026-12' } },
-      { name: '빌라드지디 수서', site: 'http://suseovilladegd.com/', area: '강남 수서', type: '하우스 웨딩', desc: '하우스 웨딩 대표 브랜드로 소개되는 빌라드지디의 지점', image: 'images/halls/seoul-gangnam-4.jpg', imageCredit: 'Pexels · Wesley Davi', phone: '02-543-2555', phoneSource: 'http://suseovilladegd.com/WeddingReservation', hallPrice: { meal: 99000, rental: 20000000, minGuests: 250, how: '대관료 플라워세팅 포함 2,000만 원부터, 출처별 1,200만~2,000만 원, 토요일 보증 300명', source: '빌라드지디 수서 안내 페이지', url: 'https://bil.lpotal.com/', at: '2026-12' } },
-      { name: '더채플앳대치', site: 'https://www.thechapel.co.kr/home/index', area: '강남 대치', type: '채플 웨딩', desc: '아이웨딩 웨딩홀 랭킹에 오른 채플형 웨딩홀', image: 'images/halls/seoul-gangnam-5.jpg', imageCredit: 'Pexels · Joanne May Teramoto', phone: '02-554-1121', phoneSource: 'https://www.thechapel.co.kr/home/index', hallPrice: { meal: 96800, rental: 6600000, minGuests: 100, how: '보증 250명 기준 식대 122,100원·대관료 최대 1,232만 원, 음주류 별도', source: '한국소비자원 참가격', url: 'https://jinzzawedding.com/blog/hall-cost-thechapel-daechi-20261121', at: '2026-12' } },
-      { name: '더채플앳논현', site: 'https://www.thechapel.co.kr/home/index', area: '강남 논현', type: '채플 웨딩', desc: '아이웨딩 강남/서초 인기 웨딩홀 목록에 오른 곳', image: 'images/halls/seoul-gangnam-6.jpg', imageCredit: 'Pexels · Yukio Kanno', phone: '02-562-1121', phoneSource: 'https://www.thechapel.co.kr/home/index', hallPrice: { meal: 120000, rental: 12000000, minGuests: 250, how: '피크타임 보증 300명, 출처별 식대 6.38만(참가격)~13만 원', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/9142', at: '2026-12' } },
-      { name: '그랜드힐컨벤션', site: 'https://www.grandhill.co.kr/', area: '강남', type: '컨벤션', desc: '강남 지역 컨벤션 웨딩홀로 자주 언급되는 곳', image: 'images/halls/seoul-gangnam-7.jpg', imageCredit: 'Pexels · Raj', phone: '02-6964-7889', phoneSource: 'https://www.grandhill.co.kr/location', hallPrice: { meal: 99000, rental: 12000000, minGuests: 250, how: '식대 9.9만~13만 원, 대관료 꽃장식 포함 1,200만~1,600만 원부터', source: '다이렉트결혼준비 공개정보', url: 'https://app.notion.com/p/roomy-wedding-c816ec25206a83cea38b01a512f705a4', at: '2026-12' } },
-      { name: '더컨벤션', site: 'https://banpo.theconvention.co.kr/', area: '반포·신사·잠실', type: '컨벤션', desc: '강남권에 여러 지점을 둔 컨벤션 웨딩홀(상담 번호는 반포점 기준)', image: 'images/halls/seoul-gangnam-8.jpg', imageCredit: 'Pexels · Huy Nguyễn', phone: '02-6243-6000', phoneSource: 'https://banpo.theconvention.co.kr/' },
-      { name: 'JW 메리어트 호텔 서울', site: 'https://www.marriott.com/ko/hotels/seljw-jw-marriott-hotel-seoul/weddings/', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔', halls: ['그랜드 볼룸'], image: 'images/halls/seoul-gangnam-9.jpg', imageCredit: 'Pexels · Mehmed Lukavackic', phone: '02-6282-6692', phoneSource: 'https://modules.marriott.com/weddings/seljw-jw-marriott-hotel-seoul/weddings' },
+      { name: '상록아트홀', site: 'https://srwedding.co.kr/', area: '강남', type: '컨벤션', desc: '아이웨딩 강남/서초 지역 인기 웨딩홀 1위로 소개된 곳', phone: '02-564-5757', phoneSource: 'https://srwedding.co.kr/' },
+      { name: '엘타워', site: 'https://eltower.com/', area: '서초 양재', type: '대규모 컨벤션', desc: '대규모 호텔식 예식장으로 자주 소개되는 곳', phone: '02-526-8600', phoneSource: 'https://eltower.com/', hallPrice: { meal: 130000, rental: 11000000, minGuests: 250, how: '홀별 식대 13만~15만 원부터', source: '요즘웨딩 정가 안내', url: 'https://yozmwedding.co.kr/venue/?bmode=view&idx=150881960', at: '2026-12' } },
+      { name: '하우스 오브 더 라움', site: 'https://houseoftheraum.co.kr/', area: '강남', type: '하우스 웨딩', desc: '하이엔드 하우스 웨딩으로 알려진 곳', phone: '02-6457-8100', phoneSource: 'https://houseoftheraum.co.kr/', hallPrice: { meal: 130000, rental: 15000000, minGuests: 200, how: '출처별 대관료 550만(꽃장식 별도)~1,500만 원', source: 'AppsKR 공개 정가', url: 'https://appskr.com/wedding-subway/hauseu-obeu-deo-raum-dda1', at: '2026-12' } },
+      { name: '빌라드지디 수서', site: 'http://suseovilladegd.com/', area: '강남 수서', type: '하우스 웨딩', desc: '하우스 웨딩 대표 브랜드로 소개되는 빌라드지디의 지점', phone: '02-543-2555', phoneSource: 'http://suseovilladegd.com/WeddingReservation', hallPrice: { meal: 99000, rental: 20000000, minGuests: 250, how: '대관료 플라워세팅 포함 2,000만 원부터, 출처별 1,200만~2,000만 원, 토요일 보증 300명', source: '빌라드지디 수서 안내 페이지', url: 'https://bil.lpotal.com/', at: '2026-12' } },
+      { name: '더채플앳대치', site: 'https://www.thechapel.co.kr/home/index', area: '강남 대치', type: '채플 웨딩', desc: '아이웨딩 웨딩홀 랭킹에 오른 채플형 웨딩홀', phone: '02-554-1121', phoneSource: 'https://www.thechapel.co.kr/home/index', hallPrice: { meal: 96800, rental: 6600000, minGuests: 100, how: '보증 250명 기준 식대 122,100원·대관료 최대 1,232만 원, 음주류 별도', source: '한국소비자원 참가격', url: 'https://jinzzawedding.com/blog/hall-cost-thechapel-daechi-20261121', at: '2026-12' } },
+      { name: '더채플앳논현', site: 'https://www.thechapel.co.kr/home/index', area: '강남 논현', type: '채플 웨딩', desc: '아이웨딩 강남/서초 인기 웨딩홀 목록에 오른 곳', phone: '02-562-1121', phoneSource: 'https://www.thechapel.co.kr/home/index', hallPrice: { meal: 120000, rental: 12000000, minGuests: 250, how: '피크타임 보증 300명, 출처별 식대 6.38만(참가격)~13만 원', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/9142', at: '2026-12' } },
+      { name: '그랜드힐컨벤션', site: 'https://www.grandhill.co.kr/', area: '강남', type: '컨벤션', desc: '강남 지역 컨벤션 웨딩홀로 자주 언급되는 곳', phone: '02-6964-7889', phoneSource: 'https://www.grandhill.co.kr/location', hallPrice: { meal: 99000, rental: 12000000, minGuests: 250, how: '식대 9.9만~13만 원, 대관료 꽃장식 포함 1,200만~1,600만 원부터', source: '다이렉트결혼준비 공개정보', url: 'https://app.notion.com/p/roomy-wedding-c816ec25206a83cea38b01a512f705a4', at: '2026-12' } },
+      { name: '더컨벤션', site: 'https://banpo.theconvention.co.kr/', area: '반포·신사·잠실', type: '컨벤션', desc: '강남권에 여러 지점을 둔 컨벤션 웨딩홀(상담 번호는 반포점 기준)', phone: '02-6243-6000', phoneSource: 'https://banpo.theconvention.co.kr/' },
+      { name: 'JW 메리어트 호텔 서울', site: 'https://www.marriott.com/ko/hotels/seljw-jw-marriott-hotel-seoul/weddings/', area: '서초 반포', type: '호텔 웨딩', desc: '그랜드 볼룸을 웨딩 공간으로 운영하는 호텔', halls: ['그랜드 볼룸'], phone: '02-6282-6692', phoneSource: 'https://modules.marriott.com/weddings/seljw-jw-marriott-hotel-seoul/weddings' },
       { name: '아펠가모 반포', site: 'https://apelgamo.com/home/wedding2', area: '서초 반포', type: '채플 웨딩', desc: '아펠가모 브랜드의 반포 지점, 고속터미널 인근', phone: '02-3431-0230', phoneSource: 'https://apelgamo.com/home/index' },
       { name: '아펠가모 선릉', site: 'https://apelgamo.com/home/wedding4', area: '강남 선릉', type: '채플 웨딩', desc: '아펠가모 브랜드의 선릉 지점, 테헤란로', phone: '02-2183-0230', phoneSource: 'https://apelgamo.com/home/index' },
       { name: '아펠가모 잠실', site: 'https://apelgamo.com/home/wedding1', area: '송파 잠실', type: '채플 웨딩', desc: '아펠가모 브랜드의 잠실 지점', phone: '02-2144-0230', phoneSource: 'https://apelgamo.com/home/index' },
@@ -97,8 +96,8 @@ export const hallGroups: Group[] = [
     rated: true,
     title: '서울 도심·강북',
     items: [
-      { name: '아펠가모 공덕', site: 'https://www.apelgamo.com/home/wedding5', area: '마포 공덕', type: '채플 웨딩', desc: '채플 웨딩을 원할 때 많이 찾는 아펠가모의 지점', image: 'images/halls/seoul-central-1.jpg', imageCredit: 'Pexels · Donna', phone: '02-2197-0230', phoneSource: 'https://www.apelgamo.com/home/wedding5', hallPrice: { meal: 58300, rental: 2420000, minGuests: 150, how: '출처별 식대 5.83만~10만 원, 대관료 242만~1,000만 원', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/seoul/apelgamo-gongdeok', at: '2026-12' } },
-      { name: 'JW 메리어트 동대문 스퀘어 서울', site: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', area: '종로 동대문', type: '호텔 웨딩', desc: '도심 접근성이 좋은 호텔 웨딩 연회장', image: 'images/halls/seoul-central-2.jpg', imageCredit: 'Pexels · Raj', phone: '02-2276-3000', phoneSource: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', hallPrice: { meal: 140000, rental: 5000000, minGuests: 150, how: '식대 14만~23만 원, 대관료 500만~1,800만 원부터', source: 'Aisle 공개 정가', url: 'http://aisle.wedding/venues/jw-marriott-dongdaemun-square-seoul-south-korea', at: '2026-12' } },
+      { name: '아펠가모 공덕', site: 'https://www.apelgamo.com/home/wedding5', area: '마포 공덕', type: '채플 웨딩', desc: '채플 웨딩을 원할 때 많이 찾는 아펠가모의 지점', phone: '02-2197-0230', phoneSource: 'https://www.apelgamo.com/home/wedding5', hallPrice: { meal: 58300, rental: 2420000, minGuests: 150, how: '출처별 식대 5.83만~10만 원, 대관료 242만~1,000만 원', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/seoul/apelgamo-gongdeok', at: '2026-12' } },
+      { name: 'JW 메리어트 동대문 스퀘어 서울', site: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', area: '종로 동대문', type: '호텔 웨딩', desc: '도심 접근성이 좋은 호텔 웨딩 연회장', phone: '02-2276-3000', phoneSource: 'https://www.marriott.com/ko/hotels/seldp-jw-marriott-dongdaemun-square-seoul/weddings/', hallPrice: { meal: 140000, rental: 5000000, minGuests: 150, how: '식대 14만~23만 원, 대관료 500만~1,800만 원부터', source: 'Aisle 공개 정가', url: 'http://aisle.wedding/venues/jw-marriott-dongdaemun-square-seoul-south-korea', at: '2026-12' } },
       { name: '아펠가모 광화문', site: 'https://apelgamo.com/home/wedding3', area: '종로 광화문', type: '채플 웨딩', desc: '아펠가모 브랜드의 광화문 지점, 더케이트윈타워', phone: '02-730-0230', phoneSource: 'https://apelgamo.com/home/index' },
       { name: '더 플라자 호텔', site: 'https://www.hoteltheplaza.com/m/kr/', area: '중구 시청', type: '호텔 웨딩', desc: '서울시청 앞 호텔 웨딩, 웨딩 라운지 5층', phone: '02-310-7720', phoneSource: 'https://www.instagram.com/theplaza_wedding/' },
     ],
@@ -152,14 +151,14 @@ export const hallGroups: Group[] = [
     title: '서울시 공공예식장',
     note: '서울시 "더 아름다운 결혼식" 예식장이에요. 서울시는 이런 예식 장소를 61곳 운영한다고 밝혔고, 예약은 공식 누리집에서 상담 신청 후 협력업체를 통해 확정해요.',
     items: [
-      { name: '피움서울', area: '동작 대방역', type: '실내 공공예식장', desc: '하객 200명 수용, 대방역 도보 3분. 서울시 거주자·생활권자는 대관료 없이 신청 가능', image: 'images/halls/seoul-public-1.jpg', imageCredit: 'Pexels · Karen F', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://news.seoul.go.kr/welfare/archives/572909', at: '2026-12' } },
-      { name: '남산 한남 웨딩가든', area: '남산', type: '야외 공공예식장', desc: '남산 자락의 야외 웨딩가든', image: 'images/halls/seoul-public-2.jpg', imageCredit: 'Pexels · Rony Gonzalez', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 200, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '남산 호현 웨딩가든', area: '중구 남산', type: '야외 공공예식장', desc: '남산의 야외 웨딩가든', image: 'images/halls/seoul-public-3.jpg', imageCredit: 'Pexels · Alexander Mass', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 50, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '세종문화회관 예인마당', site: 'https://www.sejongpac.or.kr/', area: '종로 광화문', type: '야외 공공예식장', desc: '하객 100명 규모', image: 'images/halls/seoul-public-4.jpg', imageCredit: 'Pexels · Alina T', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://www.seoul.go.kr/policy/view.do?id=43&lan=KO', at: '2026-12' } },
-      { name: '여의도 루프탑 웨딩홀', area: '영등포 여의도', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', image: 'images/halls/seoul-public-5.jpg', imageCredit: 'Pexels · Mehmed Lukavackic', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '잠실 루프탑 웨딩홀', area: '송파 잠실', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', image: 'images/halls/seoul-public-6.jpg', imageCredit: 'Pexels · Dmitry Ovsyannikov', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '압구정 루프탑 웨딩홀', area: '강남 압구정', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', image: 'images/halls/seoul-public-7.jpg', imageCredit: 'Pexels · Murat Ak', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: 'SETEC 컨벤션홀', site: 'https://www.setec.or.kr/', area: '강남', type: '실내 공공예식장', desc: '하객 200명 규모', image: 'images/halls/seoul-public-8.jpg', imageCredit: 'Pexels · Jonathan Cooper', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울마이웨딩 공식', url: 'https://wedding.seoulwomen.or.kr/facilities/page/2?partner_selected=379', at: '2026-12' } },
+      { name: '피움서울', area: '동작 대방역', type: '실내 공공예식장', desc: '하객 200명 수용, 대방역 도보 3분. 서울시 거주자·생활권자는 대관료 없이 신청 가능', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://news.seoul.go.kr/welfare/archives/572909', at: '2026-12' } },
+      { name: '남산 한남 웨딩가든', area: '남산', type: '야외 공공예식장', desc: '남산 자락의 야외 웨딩가든', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 200, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
+      { name: '남산 호현 웨딩가든', area: '중구 남산', type: '야외 공공예식장', desc: '남산의 야외 웨딩가든', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 50, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
+      { name: '세종문화회관 예인마당', site: 'https://www.sejongpac.or.kr/', area: '종로 광화문', type: '야외 공공예식장', desc: '하객 100명 규모', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://www.seoul.go.kr/policy/view.do?id=43&lan=KO', at: '2026-12' } },
+      { name: '여의도 루프탑 웨딩홀', area: '영등포 여의도', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
+      { name: '잠실 루프탑 웨딩홀', area: '송파 잠실', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
+      { name: '압구정 루프탑 웨딩홀', area: '강남 압구정', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
+      { name: 'SETEC 컨벤션홀', site: 'https://www.setec.or.kr/', area: '강남', type: '실내 공공예식장', desc: '하객 200명 규모', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울마이웨딩 공식', url: 'https://wedding.seoulwomen.or.kr/facilities/page/2?partner_selected=379', at: '2026-12' } },
     ],
   },
   {
@@ -167,12 +166,12 @@ export const hallGroups: Group[] = [
     rated: true,
     title: '경기 수원',
     items: [
-      { name: '라마다플라자 수원호텔', site: 'https://www.ramadaplazasuwon.com/', area: '수원', type: '호텔 웨딩', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳', image: 'images/halls/gyeonggi-suwon-1.jpg', imageCredit: 'Pexels · Masood Aslami', phone: '031-230-0025', phoneSource: 'https://www.ramadaplazasuwon.com/view/viewLink.do?page=homepage%2FENG%2Fwedding%2Fgrand', hallPrice: { meal: 78000, rental: 2000000, minGuests: 50, how: '식대 7.8만~9.5만 원, 대관료 토파즈 200만~그랜드볼룸 600만 원부터', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '노보텔 앰배서더 수원', site: 'https://www.ambatel.com/novotel/suwon/ko/weddingList.do', area: '수원', type: '호텔 웨딩', desc: '수원역 인근 호텔 웨딩', image: 'images/halls/gyeonggi-suwon-2.jpg', imageCredit: 'Pexels · Laura Oliveira', phone: '031-547-6699', phoneSource: 'https://www.ambatel.com/novotel/suwon/ko/weddingList.do', hallPrice: { meal: 79000, rental: 6600000, minGuests: 250, how: '식대 7.9만~12.9만 원부터', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '더아리엘 수원', site: 'https://thearielsuwon.com/', area: '수원', type: '웨딩홀', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳', image: 'images/halls/gyeonggi-suwon-3.jpg', imageCredit: 'Pexels · motioncoloursphotography lawrence Okyere Kwapong', phone: '031-214-9300', phoneSource: 'https://thearielsuwon.com/', hallPrice: { meal: 76000, rental: 8000000, minGuests: 250, source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '호텔리츠컨벤션웨딩', site: 'http://lvfwedding.co.kr/', area: '수원', type: '컨벤션', desc: '화려한 꽃장식으로 언급되는 곳', light: '어두운 홀', image: 'images/halls/gyeonggi-suwon-4.jpg', imageCredit: 'Pexels · Juliano Astc', phone: '031-231-9000', phoneSource: 'http://lvfwedding.co.kr/', hallPrice: { meal: 79000, rental: 7900000, minGuests: 150, how: '호텔라뷔포레 구 명칭(동일 식장), 출처별 식대 6.6만~7.9만 원·대관/꽃 490만~790만 원', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '호텔라뷔포레', site: 'http://lvfwedding.co.kr/', area: '수원', type: '호텔 웨딩', desc: '수원 지역 호텔 웨딩홀', image: 'images/halls/gyeonggi-suwon-5.jpg', imageCredit: 'Pexels · Alex Vo', phone: '031-231-9000', phoneSource: 'http://lvfwedding.co.kr/', hallPrice: { meal: 79000, rental: 7900000, minGuests: 150, how: '출처별 식대 6.6만~7.9만 원, 대관·꽃 490만~790만 원', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '에뜨왈드포레', site: 'http://edforet.com/', area: '수원', type: '웨딩홀', desc: '수원 지역 인기 웨딩홀 목록에 오른 곳', image: 'images/halls/gyeonggi-suwon-6.jpg', imageCredit: 'Pexels · Vidal Balielo Jr.', phone: '031-267-0555', phoneSource: 'http://edforet.com/WeddingReservation' },
+      { name: '라마다플라자 수원호텔', site: 'https://www.ramadaplazasuwon.com/', area: '수원', type: '호텔 웨딩', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳', phone: '031-230-0025', phoneSource: 'https://www.ramadaplazasuwon.com/view/viewLink.do?page=homepage%2FENG%2Fwedding%2Fgrand', hallPrice: { meal: 78000, rental: 2000000, minGuests: 50, how: '식대 7.8만~9.5만 원, 대관료 토파즈 200만~그랜드볼룸 600만 원부터', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '노보텔 앰배서더 수원', site: 'https://www.ambatel.com/novotel/suwon/ko/weddingList.do', area: '수원', type: '호텔 웨딩', desc: '수원역 인근 호텔 웨딩', phone: '031-547-6699', phoneSource: 'https://www.ambatel.com/novotel/suwon/ko/weddingList.do', hallPrice: { meal: 79000, rental: 6600000, minGuests: 250, how: '식대 7.9만~12.9만 원부터', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '더아리엘 수원', site: 'https://thearielsuwon.com/', area: '수원', type: '웨딩홀', desc: '경기도 후기 좋은 웨딩홀로 소개된 곳', phone: '031-214-9300', phoneSource: 'https://thearielsuwon.com/', hallPrice: { meal: 76000, rental: 8000000, minGuests: 250, source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '호텔리츠컨벤션웨딩', site: 'http://lvfwedding.co.kr/', area: '수원', type: '컨벤션', desc: '화려한 꽃장식으로 언급되는 곳', light: '어두운 홀', phone: '031-231-9000', phoneSource: 'http://lvfwedding.co.kr/', hallPrice: { meal: 79000, rental: 7900000, minGuests: 150, how: '호텔라뷔포레 구 명칭(동일 식장), 출처별 식대 6.6만~7.9만 원·대관/꽃 490만~790만 원', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '호텔라뷔포레', site: 'http://lvfwedding.co.kr/', area: '수원', type: '호텔 웨딩', desc: '수원 지역 호텔 웨딩홀', phone: '031-231-9000', phoneSource: 'http://lvfwedding.co.kr/', hallPrice: { meal: 79000, rental: 7900000, minGuests: 150, how: '출처별 식대 6.6만~7.9만 원, 대관·꽃 490만~790만 원', source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '에뜨왈드포레', site: 'http://edforet.com/', area: '수원', type: '웨딩홀', desc: '수원 지역 인기 웨딩홀 목록에 오른 곳', phone: '031-267-0555', phoneSource: 'http://edforet.com/WeddingReservation' },
  { name: '메리빌리아 더 프레스티지 수원', area: '수원 권선 수원역', type: '웨딩홀', desc: '2024년 9월 문을 연 송도 메리빌리아 계열 웨딩홀. 호텔식 컨벤션홀·가든홀 두 가지, 예식 간격 90분', light: '밝은 홀', facts: { parking: '600대' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 120000, rental: 16500000, minGuests: 300, source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0204', at: '2026-12' } },
  { name: '노블레스웨딩컨벤션', area: '수원 팔달', type: '컨벤션', desc: '웨딩 전용 단독 건물, 천고 7.5~12m. 홀마다 연회장·신부대기실이 한 층에 있어 동선이 편해요', facts: { parking: '1,500대 · 무료1.5시간' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 79000, rental: 8400000, minGuests: 300, source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0308', at: '2026-12' } },
  { name: '파티움하우스 수원', area: '수원 팔달 인계동', type: '웨딩홀', desc: '수원시청역 1분 거리, 연회장이 3곳이라 하객이 섞이지 않아요', facts: { parking: '2,000대 · 무료2시간' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 72000, rental: 7000000, minGuests: 200, source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0485', at: '2026-12' } },
@@ -191,10 +190,10 @@ export const hallGroups: Group[] = [
     rated: true,
     title: '경기 성남(분당·판교)',
     items: [
-      { name: '라온제나 분당', site: 'https://xn--910b48b72frwh73lz1c.com/', area: '성남 야탑', type: '웨딩홀', desc: '교통이 좋고 홀이 예쁘다는 평가를 받는 곳', image: 'images/halls/gyeonggi-seongnam-1.jpg', imageCredit: 'Pexels · Vidal Balielo Jr.', phone: '031-705-1133', phoneSource: 'https://xn--910b48b72frwh73lz1c.com/', hallPrice: { meal: 70000, rental: 7000000, minGuests: 250, source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
-      { name: '판교 W스퀘어', site: 'https://w-square.kr/', area: '성남 판교', type: '웨딩홀', desc: '판교역 인근으로 접근성이 좋은 곳', light: '밝은 홀', image: 'images/halls/gyeonggi-seongnam-2.jpg', imageCredit: 'Pexels · atX', phone: '031-703-0116', phoneSource: 'https://w-square.kr/', hallPrice: { meal: 59000, rental: 5000000, minGuests: 150, how: '식대 5.9만~7.9만 원, 대관료 장식 포함 500만~800만 원부터', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/gyeonggi/w-square-convention', at: '2026-12' } },
-      { name: '앤디쉬 그래비티 서울 판교', site: 'https://grp.josunhotel.com/meeting/wedding.do', area: '성남 판교', type: '호텔 웨딩', desc: '판교의 호텔 웨딩', image: 'images/halls/gyeonggi-seongnam-3.jpg', imageCredit: 'Pexels · Vidal Balielo Jr.', phone: '031-539-4800', phoneSource: 'https://grp.josunhotel.com/meeting/wedding.do' },
-      { name: '아연당', site: 'http://www.ayeondang.com/', area: '성남 판교 백현동', type: '한옥 웨딩', desc: '숲길 안에 자리한 퓨전 한옥 웨딩 베뉴', image: 'images/halls/gyeonggi-seongnam-4.jpg', imageCredit: 'Pexels · 정규송 Nui MALAMA', phone: '031-709-8094', phoneSource: 'http://www.ayeondang.com/' },
+      { name: '라온제나 분당', site: 'https://xn--910b48b72frwh73lz1c.com/', area: '성남 야탑', type: '웨딩홀', desc: '교통이 좋고 홀이 예쁘다는 평가를 받는 곳', phone: '031-705-1133', phoneSource: 'https://xn--910b48b72frwh73lz1c.com/', hallPrice: { meal: 70000, rental: 7000000, minGuests: 250, source: '더퍼스트홀 공개 정가', url: 'https://thewedd.com/', at: '2026-12' } },
+      { name: '판교 W스퀘어', site: 'https://w-square.kr/', area: '성남 판교', type: '웨딩홀', desc: '판교역 인근으로 접근성이 좋은 곳', light: '밝은 홀', phone: '031-703-0116', phoneSource: 'https://w-square.kr/', hallPrice: { meal: 59000, rental: 5000000, minGuests: 150, how: '식대 5.9만~7.9만 원, 대관료 장식 포함 500만~800만 원부터', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/gyeonggi/w-square-convention', at: '2026-12' } },
+      { name: '앤디쉬 그래비티 서울 판교', site: 'https://grp.josunhotel.com/meeting/wedding.do', area: '성남 판교', type: '호텔 웨딩', desc: '판교의 호텔 웨딩', phone: '031-539-4800', phoneSource: 'https://grp.josunhotel.com/meeting/wedding.do' },
+      { name: '아연당', site: 'http://www.ayeondang.com/', area: '성남 판교 백현동', type: '한옥 웨딩', desc: '숲길 안에 자리한 퓨전 한옥 웨딩 베뉴', phone: '031-709-8094', phoneSource: 'http://www.ayeondang.com/' },
     ],
   },
   {
@@ -202,10 +201,10 @@ export const hallGroups: Group[] = [
     title: '경기 야외·가든 웨딩',
     note: '경기관광공사가 소개한 도내 결혼식 명소예요.',
     items: [
-      { name: '퍼스트가든', site: 'http://wedding.firstgarden.co.kr/', area: '파주', type: '가든 웨딩', desc: '테마정원이 있는 복합문화공간. 소규모부터 최대 500명까지, 실내홀(가우디움홀)도 있음', image: 'images/halls/gyeonggi-outdoor-1.jpg', imageCredit: 'Pexels · NUDE Nahum', phone: '031-957-6861', phoneSource: 'http://wedding.firstgarden.co.kr/' },
-      { name: '라비돌호텔&리조트', site: 'https://www.laviedor.com/', area: '화성', type: '가든 웨딩', desc: '호텔과 연회장을 갖춘 가든 웨딩, 대규모 무료 주차', image: 'images/halls/gyeonggi-outdoor-2.jpg', imageCredit: 'Pexels · Emmanuel HENAFF', phone: '031-350-4809', phoneSource: 'https://ggtour.or.kr/recommend-travel/visit/aa1864aa-a8bc-4eec-b6cf-b83bbd1ee1f5' },
-      { name: '프라움웨딩', site: 'https://www.praum.co.kr/', area: '남양주', type: '하우스 웨딩', desc: '남한강 전망, 최대 400명. 야외 유리온실이 있어 우천 시에도 진행 가능', image: 'images/halls/gyeonggi-outdoor-3.jpg', imageCredit: 'Pexels · Matheus Bertelli', phone: '010-9562-7009', phoneSource: 'https://litt.ly/praum__wedding' },
-      { name: '아델라한옥', site: 'https://adelahanok.com/', area: '양평', type: '한옥 웨딩', desc: '전통혼례부터 퓨전 웨딩까지 가능한 한옥', image: 'images/halls/gyeonggi-outdoor-4.jpg', imageCredit: 'Pexels · Henry Acevedo', phone: '0507-1466-1909', phoneSource: 'https://ggtour.or.kr/recommend-travel/visit/aa1864aa-a8bc-4eec-b6cf-b83bbd1ee1f5' },
+      { name: '퍼스트가든', site: 'http://wedding.firstgarden.co.kr/', area: '파주', type: '가든 웨딩', desc: '테마정원이 있는 복합문화공간. 소규모부터 최대 500명까지, 실내홀(가우디움홀)도 있음', phone: '031-957-6861', phoneSource: 'http://wedding.firstgarden.co.kr/' },
+      { name: '라비돌호텔&리조트', site: 'https://www.laviedor.com/', area: '화성', type: '가든 웨딩', desc: '호텔과 연회장을 갖춘 가든 웨딩, 대규모 무료 주차', phone: '031-350-4809', phoneSource: 'https://ggtour.or.kr/recommend-travel/visit/aa1864aa-a8bc-4eec-b6cf-b83bbd1ee1f5' },
+      { name: '프라움웨딩', site: 'https://www.praum.co.kr/', area: '남양주', type: '하우스 웨딩', desc: '남한강 전망, 최대 400명. 야외 유리온실이 있어 우천 시에도 진행 가능', phone: '010-9562-7009', phoneSource: 'https://litt.ly/praum__wedding' },
+      { name: '아델라한옥', site: 'https://adelahanok.com/', area: '양평', type: '한옥 웨딩', desc: '전통혼례부터 퓨전 웨딩까지 가능한 한옥', phone: '0507-1466-1909', phoneSource: 'https://ggtour.or.kr/recommend-travel/visit/aa1864aa-a8bc-4eec-b6cf-b83bbd1ee1f5' },
     ],
   },
   {
@@ -213,10 +212,10 @@ export const hallGroups: Group[] = [
     title: '수원시 공공예식장 "수원새빛뜰"',
     note: '수원시가 실속형 결혼식을 위해 운영하는 공공예식장이에요. 봄·가을에 하루 한 팀씩 운영한다고 안내돼 있어요.',
     items: [
-      { name: '광교역사공원', area: '수원', type: '야외 공공예식장', image: 'images/halls/gyeonggi-public-1.jpg', imageCredit: 'Pexels · Alexander Mass', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '수원박물관 야외무대', area: '수원', type: '야외 공공예식장', image: 'images/halls/gyeonggi-public-2.jpg', imageCredit: 'Pexels · Tolga Aslantürk', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, how: '수원 공공예식장 대관료 8시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '일월수목원 방문자센터', area: '수원', type: '공공예식장', image: 'images/halls/gyeonggi-public-3.jpg', imageCredit: 'Pexels · Emre Topdaş', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 150000, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '수원전통문화관 안마당', area: '수원', type: '야외 공공예식장', image: 'images/halls/gyeonggi-public-4.jpg', imageCredit: 'Pexels · MH Jeong', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 0, how: '수원 공공예식장 대관료 무료, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
+      { name: '광교역사공원', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
+      { name: '수원박물관 야외무대', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, how: '수원 공공예식장 대관료 8시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
+      { name: '일월수목원 방문자센터', area: '수원', type: '공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 150000, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
+      { name: '수원전통문화관 안마당', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 0, how: '수원 공공예식장 대관료 무료, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
     ],
   },
 
@@ -226,9 +225,9 @@ export const hallGroups: Group[] = [
     title: '경기 고양·일산',
     note: '다이렉트결혼준비 카페·공개 블로그 후기에서 자주 언급되는 일산 웨딩홀이에요.',
     items: [
-      { name: '웨스턴빌리프', site: 'https://westernbelief.kr/', area: '고양 일산', type: '채플·가든 하우스', desc: '카페 투어 후기에서 일산 인기 홀로 꼽히는 9층 단독홀(200석). 120분 간격으로 운영하고 계절 생화로 홀을 꾸며요', light: '밝은 홀', image: 'images/halls/gyeonggi-goyang-1.jpg', imageCredit: 'Pexels · Alexander Mass', phone: '031-815-8588', phoneSource: 'https://westernbelief.kr/', hallPrice: { meal: 60000, rental: 2000000, minGuests: 250, how: '식대 6만~7.5만 원부터, 대관료 연출료 포함', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/gyeonggi/weseuteonbilripeu-weddinghall', at: '2026-12' } },
-      { name: '더테라스 웨딩&파티', site: 'http://www.theterrace.co/', area: '고양 일산 백석', type: '루프탑·야외 웨딩', desc: '카페에서 야외웨딩 후보로 자주 언급되는 루프탑 가든 베뉴. 4~6월·9~10월은 야외, 그 밖의 달은 테라스가 보이는 실내에서 예식을 올려요', image: 'images/halls/gyeonggi-goyang-2.jpg', imageCredit: 'Pexels · Samet Tecimen', phone: '031-905-1001', phoneSource: 'http://www.theterrace.co/' },
-      { name: '엠시티웨딩컨벤션', area: '고양 일산 장항', type: '컨벤션', desc: '카페 웨딩홀 목록에 오른 일산 단독 웨딩홀. 한상차림 연회와 높은 층고로 소개돼요', image: 'images/halls/gyeonggi-goyang-3.jpg', imageCredit: 'Pexels · Steven Van Elk' },
+      { name: '웨스턴빌리프', site: 'https://westernbelief.kr/', area: '고양 일산', type: '채플·가든 하우스', desc: '카페 투어 후기에서 일산 인기 홀로 꼽히는 9층 단독홀(200석). 120분 간격으로 운영하고 계절 생화로 홀을 꾸며요', light: '밝은 홀', phone: '031-815-8588', phoneSource: 'https://westernbelief.kr/', hallPrice: { meal: 60000, rental: 2000000, minGuests: 250, how: '식대 6만~7.5만 원부터, 대관료 연출료 포함', source: '한국소비자원 참가격', url: 'https://www.weddingnote.co.kr/halls/gyeonggi/weseuteonbilripeu-weddinghall', at: '2026-12' } },
+      { name: '더테라스 웨딩&파티', site: 'http://www.theterrace.co/', area: '고양 일산 백석', type: '루프탑·야외 웨딩', desc: '카페에서 야외웨딩 후보로 자주 언급되는 루프탑 가든 베뉴. 4~6월·9~10월은 야외, 그 밖의 달은 테라스가 보이는 실내에서 예식을 올려요', phone: '031-905-1001', phoneSource: 'http://www.theterrace.co/' },
+      { name: '엠시티웨딩컨벤션', area: '고양 일산 장항', type: '컨벤션', desc: '카페 웨딩홀 목록에 오른 일산 단독 웨딩홀. 한상차림 연회와 높은 층고로 소개돼요' },
     ],
   },
   {
@@ -237,10 +236,10 @@ export const hallGroups: Group[] = [
     title: '경기 용인',
     note: '다이렉트결혼준비가 공개한 "용인 대표 웨딩홀 TOP 5"와 카페 후기에서 확인한 곳이에요.',
     items: [
-      { name: '아이티컨벤션', site: 'https://www.itconvention.co.kr/', area: '용인 기흥', type: '컨벤션', desc: '다이렉트결혼준비 "용인 대표 웨딩홀 TOP 5"에 첫 번째로 소개된 대형 컨벤션. 아모르홀·그레이스홀 두 개 홀 운영', image: 'images/halls/gyeonggi-yongin-1.jpg', imageCredit: 'Pexels · Jonathan Borba', phone: '031-255-7000', phoneSource: 'http://www.itconvention.co.kr/' },
-      { name: '페이지웨딩&파티', site: 'https://www.pagewedding.com/', area: '용인 처인', type: '가든·하우스 웨딩', desc: '같은 글에서 하우스웨딩으로 소개된 곳. 모던홀·클래식홀·가든홀 세 개 홀과 야외 예식 공간이 있어요', image: 'images/halls/gyeonggi-yongin-2.jpg', imageCredit: 'Pexels · Qodak. stx', phone: '031-338-9611', phoneSource: 'https://www.pagewedding.com/' },
-      { name: 'ICT밸리컨벤션', site: 'https://www.ictconvention.co.kr/', area: '용인 기흥', type: '컨벤션', desc: '같은 글에서 LED 대형 스크린과 1,300대 주차로 소개된 컨벤션. 기흥역과 가까워요', image: 'images/halls/gyeonggi-yongin-3.jpg', imageCredit: 'Pexels · Matheus Bertelli', phone: '031-630-3600', phoneSource: 'https://www.ictconvention.co.kr/', hallPrice: { meal: 68000, rental: 6500000, minGuests: 200, how: '식대 6.8만~7.3만 원, 대관료 650만~790만 원부터', source: 'EmojiSave 공개 정가', url: 'https://emojisave.com/ko/wedding/ictbaelrikeonbensyeon-e1d8', at: '2026-12' } },
-      { name: '누에바파밀리아', site: 'https://nuevafamilia.co.kr/', area: '용인 수지', type: '하우스 가든 웨딩', desc: '같은 글에서 가든웨딩으로 소개된 단독 하우스 베뉴. 자연광과 단독홀, 바비큐 옵션이 있어요', light: '밝은 홀', image: 'images/halls/gyeonggi-yongin-4.jpg', imageCredit: 'Pexels · Brian Phetmeuangmay', phone: '031-266-7772', phoneSource: 'https://nuevafamilia.co.kr/' },
+      { name: '아이티컨벤션', site: 'https://www.itconvention.co.kr/', area: '용인 기흥', type: '컨벤션', desc: '다이렉트결혼준비 "용인 대표 웨딩홀 TOP 5"에 첫 번째로 소개된 대형 컨벤션. 아모르홀·그레이스홀 두 개 홀 운영', phone: '031-255-7000', phoneSource: 'http://www.itconvention.co.kr/' },
+      { name: '페이지웨딩&파티', site: 'https://www.pagewedding.com/', area: '용인 처인', type: '가든·하우스 웨딩', desc: '같은 글에서 하우스웨딩으로 소개된 곳. 모던홀·클래식홀·가든홀 세 개 홀과 야외 예식 공간이 있어요', phone: '031-338-9611', phoneSource: 'https://www.pagewedding.com/' },
+      { name: 'ICT밸리컨벤션', site: 'https://www.ictconvention.co.kr/', area: '용인 기흥', type: '컨벤션', desc: '같은 글에서 LED 대형 스크린과 1,300대 주차로 소개된 컨벤션. 기흥역과 가까워요', phone: '031-630-3600', phoneSource: 'https://www.ictconvention.co.kr/', hallPrice: { meal: 68000, rental: 6500000, minGuests: 200, how: '식대 6.8만~7.3만 원, 대관료 650만~790만 원부터', source: 'EmojiSave 공개 정가', url: 'https://emojisave.com/ko/wedding/ictbaelrikeonbensyeon-e1d8', at: '2026-12' } },
+      { name: '누에바파밀리아', site: 'https://nuevafamilia.co.kr/', area: '용인 수지', type: '하우스 가든 웨딩', desc: '같은 글에서 가든웨딩으로 소개된 단독 하우스 베뉴. 자연광과 단독홀, 바비큐 옵션이 있어요', light: '밝은 홀', phone: '031-266-7772', phoneSource: 'https://nuevafamilia.co.kr/' },
     ],
   },
   {
@@ -249,8 +248,8 @@ export const hallGroups: Group[] = [
     title: '경기 안양·평촌',
     note: '다이렉트결혼준비 카페 후기에서 안양·평촌 후보로 자주 오르는 곳이에요.',
     items: [
-      { name: '더파티움 안양', site: 'https://www.thepartyumanyang.com/', area: '안양 평촌', type: '하이엔드 웨딩홀', desc: '카페 후기에서 안양 인기 홀로 자주 언급되는 곳. 밝은 라포레홀과 어두운 브리에홀이 있고 평촌역 도보 2분이에요', light: '밝은 홀·어두운 홀', image: 'images/halls/gyeonggi-anyang-1.jpg', imageCredit: 'Pexels · Brian Phetmeuangmay', phone: '031-731-5000', phoneSource: 'https://thepartyumanyang.com/', hallPrice: { meal: 90000, rental: 7500000, minGuests: 200, how: '컨벤션홀 보증 300명, 출처별 식대 9만~9.5만 원', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/9978', at: '2026-12' } },
-      { name: '빌라드지디 안양', site: 'http://anyangvilladegd.com/', area: '안양', type: '하우스 웨딩', desc: '카페 후기에서 안양 후보로 오르는 빌라드지디 지점. 갤러리아홀·크리스탈캐슬홀 두 개 홀을 운영해요', image: 'images/halls/gyeonggi-anyang-2.jpg', imageCredit: 'Pexels · Josh Withers', phone: '031-382-3838', phoneSource: 'http://anyangvilladegd.com/' },
+      { name: '더파티움 안양', site: 'https://www.thepartyumanyang.com/', area: '안양 평촌', type: '하이엔드 웨딩홀', desc: '카페 후기에서 안양 인기 홀로 자주 언급되는 곳. 밝은 라포레홀과 어두운 브리에홀이 있고 평촌역 도보 2분이에요', light: '밝은 홀·어두운 홀', phone: '031-731-5000', phoneSource: 'https://thepartyumanyang.com/', hallPrice: { meal: 90000, rental: 7500000, minGuests: 200, how: '컨벤션홀 보증 300명, 출처별 식대 9만~9.5만 원', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/9978', at: '2026-12' } },
+      { name: '빌라드지디 안양', site: 'http://anyangvilladegd.com/', area: '안양', type: '하우스 웨딩', desc: '카페 후기에서 안양 후보로 오르는 빌라드지디 지점. 갤러리아홀·크리스탈캐슬홀 두 개 홀을 운영해요', phone: '031-382-3838', phoneSource: 'http://anyangvilladegd.com/' },
     ],
   },
   {
@@ -259,9 +258,9 @@ export const hallGroups: Group[] = [
     title: '경기 부천',
     note: '다이렉트결혼준비가 공개한 "부천 웨딩홀 3대장" 글에서 확인한 곳이에요.',
     items: [
-      { name: 'MJ컨벤션', site: 'https://mjcon.co.kr/', area: '부천 소사', type: '컨벤션', desc: '다이렉트결혼준비 "부천 웨딩홀 3대장" 중 한 곳(부천 MJ컨벤션). 모던한 인테리어와 큰 연회장, 조명 연출로 소개돼요', image: 'images/halls/gyeonggi-bucheon-1.jpg', imageCredit: 'Pexels · Masood Aslami', phone: '032-347-5500', phoneSource: 'https://mjcon.co.kr/' },
-      { name: '라비에벨 컨벤션', site: 'https://www.lbwedding.co.kr/', area: '부천 상동', type: '컨벤션', desc: '같은 글의 3대장 중 한 곳. 14m 천장고 오페라홀 단독홀과 별빛 연출이 특징이에요', light: '어두운 홀', image: 'images/halls/gyeonggi-bucheon-2.jpg', imageCredit: 'Pexels · Matheus Bertelli', phone: '032-325-2000', phoneSource: 'https://www.lbwedding.co.kr/' },
-      { name: '소풍컨벤션', site: 'https://sopoongwedding.co.kr/', area: '부천 상동', type: '대형 컨벤션', desc: '같은 글의 3대장 중 한 곳. 11m 천장고 베일리홀과 라온제나홀을 운영하고 상동역과 가까워요', light: '밝은 홀', image: 'images/halls/gyeonggi-bucheon-3.jpg', imageCredit: 'Pexels · Connor Scott McManus', phone: '032-624-7777', phoneSource: 'https://sopoongwedding.co.kr/', hallPrice: { meal: 72000, rental: 6000000, minGuests: 300, how: '홀별 식대 7.2만~9만 원, 대관료 600만~900만 원부터', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/8785', at: '2026-12' } },
+      { name: 'MJ컨벤션', site: 'https://mjcon.co.kr/', area: '부천 소사', type: '컨벤션', desc: '다이렉트결혼준비 "부천 웨딩홀 3대장" 중 한 곳(부천 MJ컨벤션). 모던한 인테리어와 큰 연회장, 조명 연출로 소개돼요', phone: '032-347-5500', phoneSource: 'https://mjcon.co.kr/' },
+      { name: '라비에벨 컨벤션', site: 'https://www.lbwedding.co.kr/', area: '부천 상동', type: '컨벤션', desc: '같은 글의 3대장 중 한 곳. 14m 천장고 오페라홀 단독홀과 별빛 연출이 특징이에요', light: '어두운 홀', phone: '032-325-2000', phoneSource: 'https://www.lbwedding.co.kr/' },
+      { name: '소풍컨벤션', site: 'https://sopoongwedding.co.kr/', area: '부천 상동', type: '대형 컨벤션', desc: '같은 글의 3대장 중 한 곳. 11m 천장고 베일리홀과 라온제나홀을 운영하고 상동역과 가까워요', light: '밝은 홀', phone: '032-624-7777', phoneSource: 'https://sopoongwedding.co.kr/', hallPrice: { meal: 72000, rental: 6000000, minGuests: 300, how: '홀별 식대 7.2만~9만 원, 대관료 600만~900만 원부터', source: '신부야 견적 안내', url: 'https://test.sinbuya.com/product/details/8785', at: '2026-12' } },
     ],
   },
   {
@@ -445,55 +444,6 @@ export const sdmGroups: Group[] = [
     ],
   },
 ];
-// 스드메 업체 카드 분위기 예시 사진(Pexels). 사진 한 장은 사이트 전체에서 한 곳에만 써요(중복 금지, scripts/check-images.mjs가 빌드 때 검사).
-// 사진이 모자란 업체는 사진 없이 글 카드로 보여요. 업체 실제 사진이 아니라는 배지가 자동으로 나와요
-const sdmPhotos: Record<string, string[]> = {
-  studio: [
-    'images/vendors/sdm-studio-1.jpg',
-    'images/vendors/sdm-studio-2.jpg',
-    'images/vendors/sdm-studio-3.jpg',
-    'images/vendors/sdm-studio-4.jpg',
-    'images/vendors/sdm-studio-5.jpg',
-    'images/vendors/sdm-studio-6.jpg',
-    'images/vendors/sdm-studio-7.jpg',
-    'images/vendors/sdm-studio-8.jpg',
-    'images/vendors/sdm-studio-9.jpg',
-  ],
-  dress: [
-    'images/vendors/sdm-dress-1.jpg',
-    'images/vendors/sdm-dress-2.jpg',
-    'images/vendors/sdm-dress-3.jpg',
-    'images/vendors/sdm-dress-4.jpg',
-    'images/vendors/sdm-dress-5.jpg',
-    'images/vendors/sdm-dress-6.jpg',
-    'images/vendors/sdm-dress-7.jpg',
-  ],
-  makeup: [
-    'images/vendors/sdm-makeup-1.jpg',
-    'images/vendors/sdm-makeup-2.jpg',
-    'images/vendors/sdm-makeup-3.jpg',
-    'images/vendors/sdm-makeup-4.jpg',
-    'images/vendors/sdm-makeup-5.jpg',
-    'images/vendors/sdm-makeup-6.jpg',
-    'images/vendors/sdm-makeup-7.jpg',
-    'images/vendors/sdm-makeup-8.jpg',
-  ],
-  snap: [
-    'images/vendors/sdm-snap-1.jpg',
-    'images/vendors/sdm-snap-2.jpg',
-    'images/vendors/sdm-snap-3.jpg',
-    'images/vendors/sdm-snap-4.jpg',
-    'images/vendors/sdm-snap-5.jpg',
-    'images/vendors/sdm-snap-6.jpg',
-    'images/vendors/sdm-snap-7.jpg',
-    'images/vendors/sdm-snap-8.jpg',
-    'images/vendors/sdm-snap-9.jpg',
-  ],
-};
-for (const g of sdmGroups) {
-  const list = sdmPhotos[g.id] ?? [];
-  g.items.forEach((p, i) => { if (!p.image && list[i]) p.image = list[i]; });
-}
 
 
 // 답례품 업체: 공식 몰·공식 홈페이지나 공개 자료로 확인된 곳만 넣어요 (주소: wedding/gift/ 의 각 칸)
@@ -1015,20 +965,6 @@ export const hanbokGroups: Group[] = [
     ],
   },
 ];
-// 혼주한복 업체: 한복 분위기 사진을 업체마다 한 장씩(돌려 쓰지 않아요)
-// 예복·웨딩링 업체: 사진 한 장은 한 업체에만. 그룹마다 앞에서부터 번갈아 한 장씩 붙이고, 모자라면 글 카드로 둬요
-function assignPhotos(groups: Group[], photos: string[]) {
-  const queue = [...photos];
-  const max = Math.max(0, ...groups.map((g) => g.items.length));
-  for (let i = 0; i < max && queue.length; i++) for (const g of groups) {
-    const p = g.items[i];
-    if (p && !p.image && queue.length) p.image = queue.shift();
-  }
-}
-assignPhotos(suitGroups, ['images/vendors/suit-4.jpg', 'images/vendors/suit-5.jpg', 'images/vendors/suit-6.jpg', 'images/vendors/suit-7.jpg', 'images/vendors/suit-8.jpg', 'images/vendors/suit-9.jpg', 'images/vendors/suit-10.jpg', 'images/vendors/suit-11.jpg', 'images/vendors/suit-12.jpg', 'images/vendors/suit-13.jpg', 'images/vendors/suit-14.jpg', 'images/vendors/suit-15.jpg', 'images/vendors/suit-1.jpg', 'images/vendors/suit-2.jpg', 'images/vendors/suit-3.jpg']);
-assignPhotos(ringGroups, ['images/vendors/ring-1.jpg', 'images/vendors/ring-2.jpg', 'images/vendors/ring-3.jpg', 'images/vendors/ring-4.jpg', 'images/vendors/ring-5.jpg', 'images/vendors/ring-6.jpg', 'images/vendors/ring-7.jpg', 'images/vendors/ring-8.jpg', 'images/vendors/ring-9.jpg', 'images/vendors/ring-10.jpg', 'images/vendors/ring-11.jpg', 'images/vendors/ring-12.jpg', 'images/vendors/ring-13.jpg', 'images/vendors/ring-14.jpg', 'images/vendors/ring-15.jpg', 'images/vendors/ring-16.jpg']);
-const hanbokPhotos = ['images/vendors/hanbok-1.jpg', 'images/vendors/hanbok-2.jpg', 'images/vendors/hanbok-3.jpg'];
-for (const g of hanbokGroups) g.items.forEach((p, i) => { if (!p.image && hanbokPhotos[i]) p.image = hanbokPhotos[i]; });
 
 export interface HallEntry { slug: string; group: Group; place: Place }
 
