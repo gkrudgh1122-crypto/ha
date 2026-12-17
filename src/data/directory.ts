@@ -132,6 +132,22 @@ export const hallGroups: Group[] = [
     ],
   },
   {
+    id: 'seoul-east',
+    rated: true,
+    title: '서울 광진·성동·노원',
+    items: [
+      { name: '하우스 오브 더 라움 광진', area: '광진', type: '하우스 웨딩', desc: '라움 계열 하우스웨딩, 예식 간격 120분·꽃장식 대관료 포함', hallPrice: { meal: 130000, rental: 15000000, how: '추천 인원 200명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/959c9785-edd2-11ef-9d4f-023379a10fd2', at: '2026-12' } },
+      { name: '까사그랑데 건대', area: '광진 건대입구', type: '웨딩홀', desc: '건대입구의 까사그랑데 지점, 예식 간격 90분·꽃장식 대관료 포함', hallPrice: { meal: 121000, rental: 14300000, how: '추천 인원 250명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/637fffd0-157d-11ee-a251-0ac98913430c', at: '2026-12' } },
+      { name: '스타시티아트홀', area: '광진 건대입구', type: '웨딩홀', desc: '건대입구역 3분, 최대 300명 단독홀. 주차 약 1,000대·하객 2시간 무료', phone: '02-430-8000', phoneSource: 'https://www.weddingbook.com/weddinghall/1c5e92b8-861e-11e6-93b9-0abe8d4f74d3', facts: { exclusive: '단독홀 (웨딩북 안내)', parking: '약 1,000대 · 하객 2시간 무료' }, factSource: '웨딩북 공개 정보', hallPrice: { meal: 95000, rental: 9500000, how: '세미뷔페', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/1c5e92b8-861e-11e6-93b9-0abe8d4f74d3', at: '2026-12' } },
+      { name: '웨딩스퀘어 강변점', area: '광진 강변역 테크노마트', type: '컨벤션', desc: '강변역 2분, 그레이스·아모르·베니르·루시드 4개 홀', phone: '02-3424-7000', phoneSource: 'https://www.weddingbook.com/weddinghall/22a5fb07-3782-11e6-93b9-0abe8d4f74d3', facts: { parking: '약 2,000대' }, factSource: '웨딩북 공개 정보', hallPrice: { meal: 80000, rental: 8000000, how: '4개 홀 같은 정가, 홀별 250~300명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/22a5fb07-3782-11e6-93b9-0abe8d4f74d3', at: '2026-12' } },
+      { name: 'KU컨벤션웨딩홀', area: '광진 군자', type: '컨벤션', desc: '건국대 동문회관, 군자역 5분', phone: '02-447-7005', phoneSource: 'https://www.weddingbook.com/weddinghall/64824241-9690-11e6-93b9-0abe8d4f74d3', hallPrice: { meal: 85000, rental: 9000000, how: '뷔페, 수용 200명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/64824241-9690-11e6-93b9-0abe8d4f74d3', at: '2026-12' } },
+      { name: '마리앤코 건대점', area: '광진 건대입구', type: '스몰 웨딩', desc: '60명 안팎 소규모 예식, 예식 간격 180분', hallPrice: { meal: 72000, rental: 0, how: '대관료 0원, 꽃장식 200만 원 별도, 추천 인원 60명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/fafcd52e-e374-11ea-9bb0-0ab3aefe6e38', at: '2026-12' } },
+      { name: '디노체컨벤션', area: '성동 왕십리역', type: '컨벤션', desc: '왕십리역 민자역사 단독홀, 역에서 도보 1분·주차 1,200대', phone: '02-2200-1166', phoneSource: 'https://www.weddingbook.com/weddinghall/475c8f0a-1d62-11e6-93b9-0abe8d4f74d3', facts: { exclusive: '단독홀 (웨딩북 안내)', parking: '약 1,200대' }, factSource: '웨딩북 공개 정보', hallPrice: { meal: 80000, rental: 8000000, how: '예식 간격 80분, 추천 인원 250명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/475c8f0a-1d62-11e6-93b9-0abe8d4f74d3', at: '2026-12' } },
+      { name: '레노스블랑쉬', area: '성동', type: '웨딩홀', desc: '식대 5만 원대의 가성비 웨딩홀, 예식 간격 60분', hallPrice: { meal: 58000, rental: 3800000, how: '추천 인원 200명', source: '웨딩북 공개 정가', url: 'https://www.weddingbook.com/weddinghall/d5109a3e-98ce-11e6-93b9-0abe8d4f74d3', at: '2026-12' } },
+      { name: '테라리움 서울', area: '노원 하계역', type: '웨딩홀', desc: '2023년 9월 오픈, 하계역 도보 7분. 천고 8m·버진로드 23m', facts: { parking: '700대 · 무료 2시간' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 75000, rental: 7000000, minGuests: 250, source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0476', at: '2026-12' } },
+    ],
+  },
+  {
     id: 'seoul-public',
     title: '서울시 공공예식장',
     note: '서울시 "더 아름다운 결혼식" 예식장이에요. 서울시는 이런 예식 장소를 61곳 운영한다고 밝혔고, 예약은 공식 누리집에서 상담 신청 후 협력업체를 통해 확정해요.',
