@@ -1,5 +1,5 @@
 ---
-title: "신혼 주방 소형가전·용기·컵 가성비 비교: 인덕션·정수기·블렌더·착즙기·제빵기·밀폐용기·머그·조리도구 56개"
+title: "신혼 주방 소형가전·용기·컵 가성비 비교: 인덕션·정수기·블렌더·착즙기·제빵기·밀폐용기·머그·텀블러 65개"
 description: "신혼 주방에 필요한 인덕션·전기레인지, 정수기, 블렌더·믹서기·토스터, 착즙기·제빵기, 밀폐용기, 컵·머그·유리잔, 조리도구·주방소품을 품목별로 고르는 기준과 함께 가성비 순으로 정리했어요."
 category: home
 date: 2026-12-17
@@ -396,11 +396,74 @@ products:
     price: 177510
     priceAt: 2026-12-17
     coupang: "https://link.coupang.com/a/jxVsBfkPF6"
+  - name: "스탠리 에어로라이트 진공 텀블러"
+    image: "images/products/tumbler-stanley-aerolight-green.jpg"
+    kind: "텀블러"
+    point: "진공 스테인리스 · 보온·보냉 겸용"
+    price: 47020
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWqnSNHBk"
+  - name: "스탠리 1913 x LG트윈스 스태킹 파인트 텀블러 473ml"
+    image: "images/products/tumbler-pint-steel-stacking.jpg"
+    kind: "텀블러"
+    point: "473ml 파인트형 · 음료·맥주 겸용"
+    price: 39000
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWteuLrbM"
+  - name: "스탠리 휴대용 손잡이 보온 텀블러"
+    image: "images/products/tumbler-stanley-handled-473.jpg"
+    kind: "보온병"
+    point: "손잡이형 보온 텀블러 · 473ml"
+    price: 31280
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWuzacnqC"
+  - name: "스탠리 스테인리스 진공 쉐이크 에너지 텀블러 591ml"
+    image: "images/products/tumbler-shaker-591-container.jpg"
+    kind: "텀블러"
+    point: "591ml 진공 텀블러 · 쉐이크 구성 · 운동·출근용"
+    price: 50430
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWv0L8ZPw"
+  - name: "써모스 이나피스퀘어 더 콤팩트 스트로 컵앤텀블러 TKHA-720KC"
+    image: "images/products/tumbler-thermos-compact-straw.jpg"
+    kind: "텀블러"
+    point: "빨대 달린 컵형 텀블러 · 컴팩트 사이즈"
+    price: 30710
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWxvFk0ES"
+  - name: "써모스 캐리 루프 원터치 텀블러 JOS-550K 550ml"
+    image: "images/products/tumbler-thermos-carry-loop-dark.jpg"
+    kind: "텀블러"
+    point: "550ml · 원터치 뚜껑 · 캐리 루프"
+    price: 24410
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWyYdWHu0"
+  - name: "써모스 이나피스퀘어 캐리 핸들 텀블러 JOW-600KC"
+    image: "images/products/tumbler-thermos-carry-handle-beige.jpg"
+    kind: "텀블러"
+    point: "캐리 핸들형 진공 텀블러 · 이동에 편한 구성"
+    price: 34200
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWAsAFWIC"
+  - name: "락앤락 메트로 머그 475ml 텀블러"
+    image: "images/products/tumbler-locknlock-mug-blue.jpg"
+    kind: "텀블러"
+    point: "475ml 머그형 · 사무실용"
+    price: 20110
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWGuaTLY4"
+  - name: "네오플램 보온 보냉 스텐 텀블러 900ml 손잡이 빨대 1+1"
+    image: "images/products/tumbler-neoflam-900-two.jpg"
+    kind: "텀블러"
+    point: "900ml 스텐 텀블러 1+1 · 손잡이·빨대 구성"
+    price: 17910
+    priceAt: 2026-12-17
+    coupang: "https://link.coupang.com/a/jxWHSdYdBk"
 ---
 
-신혼 주방을 채우다 보면 밥솥·냉장고 같은 큰 가전 다음으로 고민되는 게 인덕션과 정수기, 그리고 매일 꺼내 쓰는 블렌더·토스터·착즙기·제빵기와 밀폐용기, 컵과 조리도구예요. 작아 보여도 하나씩 사다 보면 금액이 꽤 되니, 품목별로 무엇을 먼저 봐야 하는지 정리하고 가격대별로 골라 봤어요.
+신혼 주방을 채우다 보면 밥솥·냉장고 같은 큰 가전 다음으로 고민되는 게 인덕션과 정수기, 그리고 매일 꺼내 쓰는 블렌더·토스터·착즙기·제빵기와 밀폐용기, 컵과 텀블러, 조리도구예요. 작아 보여도 하나씩 사다 보면 금액이 꽤 되니, 품목별로 무엇을 먼저 봐야 하는지 정리하고 가격대별로 골라 봤어요.
 
-고르는 기준은 단순해요. 인덕션은 설치 방식(빌트인인지 탁상형인지)과 화구 수, 정수기는 배관·전원 공사가 필요한지와 냉온·얼음 여부, 블렌더·토스터는 용량과 구성, 착즙기는 즙을 낼 재료와 세척 단계, 제빵기는 한 번에 굽는 양과 메뉴, 밀폐용기는 재질과 크기 통일, 컵은 재질과 용량, 조리도구는 소재와 몇 개짜리 구성인지가 핵심이에요.
+고르는 기준은 단순해요. 인덕션은 설치 방식(빌트인인지 탁상형인지)과 화구 수, 정수기는 배관·전원 공사가 필요한지와 냉온·얼음 여부, 블렌더·토스터는 용량과 구성, 착즙기는 즙을 낼 재료와 세척 단계, 제빵기는 한 번에 굽는 양과 메뉴, 밀폐용기는 재질과 크기 통일, 컵은 재질과 용량, 텀블러는 용량과 보온 성능, 조리도구는 소재와 몇 개짜리 구성인지가 핵심이에요.
 
 ## 1. 인덕션·전기레인지
 
@@ -487,6 +550,19 @@ products:
 
 시트러스 한 잔이면 코휀하임 올스텐304 수동 스퀴저(1만 원대)·드림팜 접이식 스퀴저(1만 원대)가 가장 부담이 없고, 전동으로 편하게 짜려면 휴롬 전동 퀵스퀴저(5만 원대)를 보세요. 채소까지 원액으로 내려면 파워가드 PG-J400(15만 원대)·쿠빙스 AUTO6(가격 미표기)·엔유씨 에볼루션 EVO820(79만 원대) 순으로 올라가고, 투입구가 넓고 자동 급이되는 모델일수록 재료 손질이 줄어요. 제빵기는 위즈웰 듀얼 반죽 WSB8000(10만 원대)과 쿠쿠 CBM-AB101S(11만 원대)가 비슷한 가격대고, 떡까지 만들려면 마이어 BM8111(17만 원대)이에요.
 
+## 8. 텀블러·보온병
+
+### 고르는 기준
+
+- **용량:** 사무실에서 하루 종일 마시면 500~600ml, 운동·장거리 이동에는 900ml 안팎이 맞다. 차량 컵홀더에 끼울 거라면 바닥 지름을 확인하세요.
+- **보온 성능과 무게:** 진공 이중벽은 보온·보냉이 오래 가지만 무겁다. 매일 들고 다니면 300g대 제품이 부담이 적어요.
+- **뚜껑과 손잡이:** 원터치·빨대·슬라이드 뚜껑은 쓰는 방식이 다르다. 가방에 넣을 거면 완전 밀폐되는지, 손잡이가 손에 맞는지 보세요.
+- **세척:** 식기세척기 사용 가능 여부와 스테인리스 안쪽 마감을 확인하세요. 커피 얼룩이 남기 쉬운 재질도 있어요.
+
+### 이 목록에서
+
+가장 저렴한 건 네오플램 900ml 1+1(1만 8천 원대, 손잡이·빨대)이고, 사무실 머그형은 락앤락 메트로 머그 475ml(2만 원대)가 무난해요. 써모스는 캐리 루프 JOS-550K(2만 4천 원대)·스트로 컵 TKHA-720KC(3만 원대)·캐리 핸들 JOW-600KC(3만 4천 원대) 순서로 보고, 스탠리는 1913 파인트 473ml(3만 9천 원대)·에어로라이트(4만 7천 원대)·쉐이크 텀블러 591ml(5만 원대)가 있어요. 손잡이가 꼭 필요하면 스탠리 손잡이 보온 텀블러(3만 원대)를 보세요.
+
 ## 정리
 
 | 품목 | 예산을 아끼려면 | 조금 더 쓰면 |
@@ -498,5 +574,6 @@ products:
 | 컵·머그·유리잔 | 홈카페 400ml 2개 · 글라스락 350ml 4개 | 훈민정음 유리컵 세트 · 오션글라스 와인잔 6개 |
 | 조리도구·주방소품 | 일상쏙 국자·뒤집개 · 싱크대 코너 물빠짐 바구니 | 라쿠친 블랑 5p · 베르덴 스탠드업 7종 |
 | 착즙기·제빵기 | 코휀하임 올스텐304 · 드림팜 접이식 | 엔유씨 EVO820 · 마이어 BM8111 |
+| 텀블러·보온병 | 네오플램 900ml 1+1 · 락앤락 메트로 머그 | 스탠리 쉐이크 591ml · 써모스 JOW-600KC |
 
 > 가격은 판매처와 시점에 따라 자주 바뀌어요. 글에 적은 가격은 확인 시점 기준 참고용이에요.

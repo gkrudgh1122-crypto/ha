@@ -257,3 +257,29 @@
 | `heater-homeplanet-ptc-tower.jpg` | 흰색 슬림 타워 온풍기 | 홈플래닛 PTC 타워 리모컨 온풍기 DQ2133R |
 | `heater-hanil-mini-ptc-ivory.jpg` | 아이보리 미니 PTC 히터 | 한일전기 미니 PTC 히터 HEF-BL15 |
 | `heater-hankyunghee-ptc-tower.jpg` | 회색·흰색 2톤 타워 온풍기 | 한경희생활과학 PTC 타워형 온풍기 전기히터 |
+
+2026-12-17 2차 추가: 생활가전 글의 난방기 4개, 가구 글의 조명·스탠드 8개, 주방 소형가전 글의 텀블러·보온병 9개 카드 이미지를 같은 방식(AI 생성 스튜디오 이미지, 상표·로고 없음, 900×900)으로 만들었어요. 실제 판매 상품 사진이 아닙니다.
+
+| 파일 | 품목 | 대응 상품 카드 |
+|---|---|---|
+| `heater-shinil-convector-white.jpg` | 흰색 슬림 컨벡터 히터 | 신일 컨벡터 히터 SEH-CH2000CE |
+| `heater-nico-round-stove.jpg` | 둥근 전기난로 | 니코 5방향 입체난방 전기난로 WH-T55WS |
+| `heater-carus-bathroom-wall.jpg` | 벽걸이형 욕실 히터 | 캐로스 PTC 욕실온풍기 CEH-BP2KWB |
+| `heater-homeplanet-convector-led.jpg` | LED 표시창 달린 슬림 컨벡터 | 홈플래닛 슬림 앤 디지털 LED 디스플레이 컨벡션 히터 HD973E |
+| `lamp-flower-petal-floor.jpg` | 꽃잎 장식 플로어 스탠드 | 꽃잎 스탠드 조명 무드등 거실 독서등 플로어 |
+| `lamp-nanoleaf-floor-bar.jpg` | 바형 스마트 플로어 램프 | 나노리프 플로어 램프 스마트 조명 장스탠드 LED 스탠드 거실등 무드등 뮤직반응 앱조정 감성 네온 게이밍조명 |
+| `lamp-ikea-tagarp-two-shades.jpg` | 갓 2개 달린 장스탠드 | [당일출고] 이케아 토가르프 스탠드 조명 스마트 장스탠드 플로어 무드등 거실 |
+| `lamp-brello-white-shade.jpg` | 흰색 슬림 장스탠드 | 브렐로 플로어 장스탠드 |
+| `lamp-rune-table-red.jpg` | 빨간 탁상 무드등 | 루네 테이블 LED 무드등 침실 인테리어 탁상 수면등 |
+| `lamp-dorri-mushroom-pot.jpg` | 버섯 모양 단스탠드 | 도르리 머쉬룸 버섯조명 플라워팟 무드등 감성 조명 LED조명 테이블램프 단스탠드 |
+| `lamp-reto-cordless-white.jpg` | 무선 갓 스탠드 | 레토 무선 갓 LED 스탠드 무드등 |
+| `lamp-hizn-round-mood.jpg` | 둥근 무선 무드등 | 히즈엔 무선 수면 무드등 led 테이블 조명 |
+| `tumbler-stanley-aerolight-green.jpg` | 초록 해머톤 텀블러 | 스탠리 에어로라이트 진공 텀블러 |
+| `tumbler-pint-steel-stacking.jpg` | 스테인리스 파인트 텀블러 | 스탠리 1913 x LG트윈스 스태킹 파인트 텀블러 473ml |
+| `tumbler-stanley-handled-473.jpg` | 손잡이 달린 크림 텀블러 | 스탠리 휴대용 손잡이 보온 텀블러 |
+| `tumbler-shaker-591-container.jpg` | 쉐이커 텀블러와 보관 용기 | 스탠리 스테인리스 진공 쉐이크 에너지 텀블러 591ml |
+| `tumbler-thermos-compact-straw.jpg` | 빨대 달린 컴팩트 텀블러 | 써모스 이나피스퀘어 더 콤팩트 스트로 컵앤텀블러 TKHA-720KC |
+| `tumbler-thermos-carry-loop-dark.jpg` | 루프 손잡이 텀블러 | 써모스 캐리 루프 원터치 텀블러 JOS-550K 550ml |
+| `tumbler-thermos-carry-handle-beige.jpg` | 옆손잡이 베이지 텀블러 | 써모스 이나피스퀘어 캐리 핸들 텀블러 JOW-600KC |
+| `tumbler-locknlock-mug-blue.jpg` | 파란 머그 텀블러 | 락앤락 메트로 머그 475ml 텀블러 |
+| `tumbler-neoflam-900-two.jpg` | 손잡이·빨대 스텐 텀블러 2개 | 네오플램 보온 보냉 스텐 텀블러 900ml 손잡이 빨대 1+1 |
