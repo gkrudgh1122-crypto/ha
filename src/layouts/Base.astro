@@ -77,7 +77,7 @@ const ogImage = new URL(url(image ?? heroImage), Astro.site);
         const paint = () => {
           let w = 0, h = 0;
           try { w = Object.keys(JSON.parse(localStorage.getItem('lifenote-cost-cart') || '{}')).length; } catch {}
-          try { const a = JSON.parse(localStorage.getItem('lifenote-home-cart') || '[]'); if (Array.isArray(a)) h = a.length; } catch {}
+          try { const a = JSON.parse(localStorage.getItem('lifenote-home-cart-v2') || '[]'); if (Array.isArray(a)) h = a.length; } catch {}
           let t = 0;
           try { const v = JSON.parse(localStorage.getItem('lifenote-trip-cart') || '{}'); t = (typeof v.dest === 'string' ? 1 : 0) + (Array.isArray(v.stays) ? v.stays.length : 0); } catch {}
           const n = w + h + t;

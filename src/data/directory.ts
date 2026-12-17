@@ -119,21 +119,6 @@ export const hallGroups: Group[] = [
     ],
   },
   {
-    id: 'seoul-public',
-    title: '서울 공공예식장',
-    note: '서울시 "더 아름다운 결혼식" 예식장이에요. 서울시는 이런 예식 장소를 61곳 운영한다고 밝혔고, 예약은 공식 누리집에서 상담 신청 후 협력업체를 통해 확정해요.',
-    items: [
-      { name: '피움서울', area: '동작 대방역', type: '실내 공공예식장', desc: '하객 200명 수용, 대방역 도보 3분. 서울시 거주자·생활권자는 대관료 없이 신청 가능', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 0, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://news.seoul.go.kr/welfare/archives/572909', at: '2026-12' } },
-      { name: '남산 한남 웨딩가든', light: '야외', area: '남산', type: '야외 공공예식장', desc: '남산 자락의 야외 웨딩가든', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 200, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '남산 호현 웨딩가든', light: '야외', area: '중구 남산', type: '야외 공공예식장', desc: '남산의 야외 웨딩가든', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 50, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '세종문화회관 예인마당', light: '야외', site: 'https://www.sejongpac.or.kr/', area: '종로 광화문', type: '야외 공공예식장', desc: '하객 100명 규모', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 도시락·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울시 공식', url: 'https://www.seoul.go.kr/policy/view.do?id=43&lan=KO', at: '2026-12' } },
-      { name: '여의도 루프탑 웨딩홀', light: '야외', area: '영등포 여의도', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '잠실 루프탑 웨딩홀', light: '야외', area: '송파 잠실', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: '압구정 루프탑 웨딩홀', light: '야외', area: '강남 압구정', type: '루프탑 공공예식장', desc: '하객 80명 규모의 소규모 예식', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 80, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울 공공예식장 안내', url: 'https://sdmarryme.com/공공예식장/서울/', at: '2026-12' } },
-      { name: 'SETEC 컨벤션홀', site: 'https://www.setec.or.kr/', area: '강남', type: '실내 공공예식장', desc: '하객 200명 규모', phone: '1899-2154', phoneSource: 'https://wedding.seoulwomen.or.kr/', hallPrice: { meal: 50000, rental: 0, minGuests: 100, how: '공공예식장 대관료 무료, 식사 외부 케이터링·서울시 표준가격안 1인 5만~6.5만 원부터', source: '서울마이웨딩 공식', url: 'https://wedding.seoulwomen.or.kr/facilities/page/2?partner_selected=379', at: '2026-12' } },
-    ],
-  },
-  {
     id: 'suwon',
     rated: true,
     title: '수원',
@@ -155,17 +140,6 @@ export const hallGroups: Group[] = [
  { name: '마이어스파티웨딩', phone: '0507-1402-5500', phoneSource: 'https://m.blog.naver.com/lyj9699/224311833565', area: '수원 권선 버스터미널', type: '웨딩홀', desc: '수원버스터미널 2~4층이라 지방 하객 오기 편하고 동시 주차 1,000대', facts: { parking: '1,000대 · 무료(2시간), 유료(1,500원/30분)' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 65000, rental: 6000000, minGuests: 200, source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0315', at: '2026-12' } },
  { name: '라온몽드', light: '밝은 홀', phone: '010-7351-0321', phoneSource: 'https://www.instagram.com/p/CQu1jXvJv1H/', area: '수원 장안', type: '하우스 웨딩', desc: '50~200명 소규모 하우스웨딩 단독홀, 4시간 대관', facts: { parking: '100대' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 65000, rental: 5000000, minGuests: 50, how: '식대 65,000원~75,000원', source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0313', at: '2026-12' } },
  { name: '코트야드 메리어트 수원', phone: '031-267-6762', phoneSource: 'https://www.marriott.com/ko/offers/2026-wedding-promotion-OFF-177591/selcw-courtyard-suwon', area: '수원 영통 광교', type: '호텔 웨딩', desc: '광교호수공원 옆 호텔, 하루 한 번 예식으로 프라이빗하게 진행', facts: { parking: '128대 · 무료3시간' }, factSource: '다이렉트결혼준비 공개 정보', hallPrice: { meal: 75000, rental: 0, minGuests: 30, how: '식대 75,000원~115,000원, 대관료 없음, 생화 장식 400만 원 별도', source: '다이렉트결혼준비 공개 견적', url: 'https://www.directwedding.co.kr/weddinghall/hall0470', at: '2026-12' } },
-    ],
-  },
-  {
-    id: 'suwon-public',
-    title: '수원 공공예식장 "수원새빛뜰"',
-    note: '수원시가 실속형 결혼식을 위해 운영하는 공공예식장이에요. 봄·가을에 하루 한 팀씩 운영한다고 안내돼 있어요.',
-    items: [
-      { name: '광교역사공원', light: '야외', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, minGuests: 0, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '수원박물관 야외무대', light: '야외', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 30000, minGuests: 0, how: '수원 공공예식장 대관료 8시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '일월수목원 방문자센터', area: '수원', type: '공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 150000, minGuests: 0, how: '수원 공공예식장 대관료 2시간 기준, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
-      { name: '수원전통문화관 안마당', light: '야외', area: '수원', type: '야외 공공예식장', phone: '031-5191-2496', phoneSource: 'https://www.suwon.go.kr/web/www/forms/BD_receiptView.do?seqNo=2750', hallPrice: { meal: 35000, rental: 0, minGuests: 0, how: '수원 공공예식장 대관료 무료, 식사 수원시 표준가격 도시락 1인 3.5만·뷔페 5만 원', source: '수원시 표준가격 보도', url: 'https://www.kihoilbo.co.kr/news/articleView.html?idxno=3041134', at: '2026-12' } },
     ],
   },
   {

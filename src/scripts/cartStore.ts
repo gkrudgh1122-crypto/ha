@@ -10,7 +10,7 @@ export function writeCart(cart: Cart) {
 }
 
 // 혼수 목록: 가전·가구 상품 slug 목록 (여러 개 담을 수 있어요)
-const HOME_KEY = 'lifenote-home-cart';
+const HOME_KEY = 'lifenote-home-cart-v2';
 export function readHome(): string[] {
   try { const v = JSON.parse(localStorage.getItem(HOME_KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; }
 }

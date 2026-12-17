@@ -51,12 +51,14 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
             {detailBase
               ? <strong><a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a></strong>
               : <strong>{p.name}</strong>}
-            {lights(p.light).length > 0 && (
+            {(detailBase || lights(p.light).length > 0) && (
               <div class="light-chips" aria-label="홀 분위기">
-                {lights(p.light).map((t) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}
+                {lights(p.light).length > 0
+                  ? lights(p.light).map((t) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)
+                  : <span class="light-chip lc-none">홀 분위기 상담 시 확인</span>}
               </div>
             )}
-            {p.desc && <p>{p.desc}</p>}
+            {(p.desc || detailBase) && <p class="dir-desc">{p.desc}</p>}
             {g.rated && (() => {
               // 확인된 정보만 보여 줘요. 없는 칸은 "확인 중" 대신 아예 숨겨요
               const hp = p.hallPrice;
@@ -74,7 +76,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
                     {rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
                   </dl>
                   {(hp || p.meal) && (
-                    <p class="dir-src">
+                    <p class="dir-src" title={[hp && `출처: ${hp.source} · ${fmtAt(hp.at)}`, p.meal && `식사 평점 출처: ${p.meal.source}`].filter(Boolean).join(' / ')}>
                       {hp && <>출처: {hp.source} · {fmtAt(hp.at)}</>}
                       {hp && p.meal && ' / '}
                       {p.meal && <>식사 평점 출처: {p.meal.source}</>}
@@ -83,6 +85,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
                 </>
               );
             })()}
+            <div class="dir-bottom">
             {cart && (
               <button type="button" class="cart-btn" data-cart-key={cartKey(g.id, i)} data-cart-name={p.name}>
                 <span class="cart-off">＋ 예상 비용에 담기</span><span class="cart-on">✓ 담겼어요 · 빼기</span>
@@ -96,6 +99,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
                     {p.site && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">{p.site.includes('instagram.com') ? '인스타그램 →' : '공식 사이트 →'}</a>}
                     {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도 →</a>}
                   </>}
+            </div>
             </div>
           </div>
         ))}
@@ -178,6 +182,12 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .is-hall .dir-facts dd { font-weight: 700; color: #22322a; }
   .is-hall .dir-tel { background: linear-gradient(135deg, #2f4a3e 0%, #456b58 100%); box-shadow: 0 6px 14px -8px rgba(47,74,62,.6); }
   .is-hall .cart-btn { border-radius: 10px; }
+  .dir-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+  .dir-bottom .dir-links { margin-top: 0; }
+  .is-hall .dir-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.55em * 2); }
+  .is-hall .light-chips { min-height: 28px; }
+  .lc-none { background: #f4f2ee; color: #8a8f88; border: 1px dashed #d9d3c6; font-weight: 500; }
+  .is-hall .dir-src { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dir-card.has-photo { padding-top: 0; overflow: hidden; }
   .dir-photo { position: relative; display: block; margin: 0 -18px 6px; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, #f6ece6, #efe3f0); }
   .dir-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

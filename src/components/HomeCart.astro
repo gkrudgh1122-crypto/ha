@@ -55,7 +55,7 @@ const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.ma
       </li>`;
     }).join('');
     empty.hidden = slugs.length > 0;
-    totalEl.textContent = total ? `${total.toLocaleString('ko-KR')}원${unknown ? ` + 가격 미확인 ${unknown}개` : ''}` : '0원';
+    totalEl.textContent = total ? `${total.toLocaleString('ko-KR')}원${unknown ? ` + 가격 미확인 ${unknown}개` : ''}` : unknown ? `가격 미확인 ${unknown}개` : '0원';
     ((window as any).__lnTotals ??= {})['home'] = { total, min: false };
     window.dispatchEvent(new CustomEvent('lifenote-total', { detail: { part: 'home', total, min: false } }));
   }
