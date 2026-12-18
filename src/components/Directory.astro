@@ -35,6 +35,16 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
     </nav>
   )}
+  {detailBase && !flat && (
+    <div class="dir-search" role="search">
+      <label class="dir-search-box">
+        <span class="dir-search-icon" aria-hidden="true">🔍</span>
+        <input type="search" data-dir-search placeholder="웨딩홀 이름·지역으로 검색 (예: 아펠가모, 강남, 밝은 홀, 야외)" aria-label="웨딩홀 검색" autocomplete="off" />
+        <button type="button" class="dir-search-clear" data-dir-search-clear hidden aria-label="검색어 지우기">✕</button>
+      </label>
+      <p class="dir-search-count" data-dir-search-count aria-live="polite" hidden></p>
+    </div>
+  )}
   {priceNote && <p class="price-note">{priceNote}</p>}
   {sections.map((sec) => (
     <section class={flat ? 'dir-group dir-flat' : 'dir-group'} id={flat ? undefined : sec.id}>
@@ -43,7 +53,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
       <div class="dir-grid">
         {sec.entries.map(({ g, p, i }) => (
-          <div class={detailBase ? 'dir-card is-hall' : 'dir-card'} data-snap={p.snapType}>
+          <div class={detailBase ? 'dir-card is-hall' : 'dir-card'} data-snap={p.snapType} data-search-text={[p.name, p.area, p.type, p.light, p.desc, g.title, ...(p.halls ?? [])].filter(Boolean).join(' ').toLowerCase()}>
             <div class="dir-top">
               {p.type && <span class="dir-type">{p.type}</span>}
               {p.area && <span class="dir-area">{p.area}</span>}
@@ -146,6 +156,32 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
     writeCart(cart); paint();
   }));
   paint();
+
+  // 웨딩홀 검색: 이름·지역·홀 분위기·설명에 검색어가 모두 들어간 카드만 보여요
+  const search = document.querySelector<HTMLInputElement>('[data-dir-search]');
+  if (search) {
+    const clear = document.querySelector<HTMLButtonElement>('[data-dir-search-clear]')!;
+    const count = document.querySelector<HTMLElement>('[data-dir-search-count]')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('.dir-card[data-search-text]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('.dir-group')];
+    const norm = (t: string) => t.toLowerCase().replace(/\s+/g, '');
+    const run = () => {
+      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+      let n = 0;
+      cards.forEach((c) => {
+        const text = norm(c.dataset.searchText ?? '');
+        const ok = words.every((w) => text.includes(w));
+        c.classList.toggle('is-search-hidden', !ok);
+        if (ok) n++;
+      });
+      groups.forEach((g) => g.classList.toggle('is-search-hidden', words.length > 0 && !g.querySelector('.dir-card:not(.is-search-hidden)')));
+      clear.hidden = words.length === 0;
+      count.hidden = words.length === 0;
+      count.textContent = n ? `검색 결과 ${n}곳` : '검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.';
+    };
+    search.addEventListener('input', run);
+    clear.addEventListener('click', () => { search.value = ''; run(); search.focus(); });
+  }
 </script>
 
 <style>
@@ -156,6 +192,16 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .cart-btn.is-on .cart-off { display: none; }
   .cart-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 31; margin: 0; padding: 10px 16px; border-radius: 10px; background: rgba(30,30,30,.9); color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
   .cart-toast[hidden] { display: none; }
+  .dir-search { margin: 0 0 16px; }
+  .dir-search-box { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 14px; background: #fff; border: 1.5px solid #d9d1c2; box-shadow: 0 6px 18px -14px rgba(47,74,62,.4); }
+  .dir-search-box:focus-within { border-color: var(--wedding); box-shadow: 0 0 0 3px rgba(47,74,62,.12); }
+  .dir-search-icon { font-size: 16px; }
+  .dir-search-box input { flex: 1; min-width: 0; padding: 14px 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: inherit; }
+  .dir-search-box input::-webkit-search-cancel-button { display: none; }
+  .dir-search-clear { border: 0; background: #eee8dd; color: #555; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-size: 12px; }
+  .dir-search-clear[hidden], .dir-search-count[hidden] { display: none; }
+  .dir-search-count { margin: 8px 2px 0; font-size: 14px; font-weight: 700; color: var(--wedding); }
+  .is-search-hidden { display: none !important; }
   .region-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .region-nav a { padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 500; }
   .price-note { margin: 0 0 8px; padding: 14px 18px; border-radius: 10px; background: #fbf6f2; border: 1px solid var(--wedding-tint); color: var(--wedding); font-weight: 700; font-size: 15px; }
