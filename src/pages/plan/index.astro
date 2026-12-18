@@ -26,6 +26,7 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
       <section id="panel-wedding" role="tabpanel" aria-labelledby="tab-wedding" data-plan-panel="wedding">
         <nav class="plan-links" aria-label="업체 고르러 가기">
           {picks.map(([id, label]) => <a href={url(`wedding/${id}/`)}>{label}</a>)}
+          <a href={url('wedding/dday/')}>D-day 일정표</a>
         </nav>
         <CostCart />
       </section>
@@ -73,7 +74,7 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
 </script>
 
 <style>
-  .plan-sum { margin: 6px 0 10px; padding: 20px 22px; border-radius: 0; background: var(--wedding-tint); }
+  .plan-sum { margin: 6px 0 10px; padding: 20px 22px; border-radius: var(--radius); background: linear-gradient(120deg, var(--accent-tint), var(--lilac-tint)); }
   .ps-label { margin: 0; font-weight: 700; color: var(--wedding); }
   .ps-total { margin: 2px 0 4px; font-size: clamp(28px, 5vw, 36px); font-weight: 900; }
   .ps-parts { margin: 0; color: var(--muted); }
@@ -81,9 +82,9 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
   .plan-lead { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
   .plan-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
   .plan-tabs button { flex: 1 1 0; padding: 12px 6px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; font: inherit; font-size: 17px; font-weight: 700; color: var(--faint); cursor: pointer; }
-  .plan-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--wedding); }
-  .plan-tabs button[data-plan-tab='home'][aria-selected='true'] { border-bottom-color: var(--home); }
-  .plan-tabs button[data-plan-tab='trip'][aria-selected='true'] { border-bottom-color: var(--trip); }
+  .plan-tabs button[aria-selected='true'] { color: var(--accent); border-bottom-color: var(--accent); }
+  .plan-tabs button[data-plan-tab='home'][aria-selected='true'],
+  .plan-tabs button[data-plan-tab='trip'][aria-selected='true'] { border-bottom-color: var(--accent); }
   .plan-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 0; font-size: 14px; }
+  .plan-links a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
 </style>

@@ -7,8 +7,9 @@ interface Props {
   description?: string;
   image?: string;
   current?: string;
+  noindex?: boolean;
 }
-const { title, description = site.description, image, current } = Astro.props;
+const { title, description = site.description, image, current, noindex } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - 결혼 준비 가이드`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(image ?? heroImage), Astro.site);
@@ -30,14 +31,17 @@ const ogImage = new URL(url(image ?? heroImage), Astro.site);
     <link rel="manifest" href={url('manifest.webmanifest')} />
     <link rel="icon" type="image/png" sizes="192x192" href={url('icons/icon-192.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
-    <meta name="theme-color" content="#faf7f1" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content={site.name} />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <!-- 검색 등록 사이트 인증: 발급받은 코드를 content 안에 넣고 주석을 풀어 주세요 -->
+    <!-- <meta name="google-site-verification" content="" /> -->
+    <!-- <meta name="naver-site-verification" content="" /> -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     {site.adsenseClient && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>
     )}
@@ -50,6 +54,7 @@ const ogImage = new URL(url(image ?? heroImage), Astro.site);
           {Object.entries(categories).map(([key, c]) => (
             <a href={url(c.path)} aria-current={current === key ? 'page' : undefined}>{c.label}</a>
           ))}
+          <a class="nav-dday" href={url('wedding/dday/')} aria-current={current === 'dday' ? 'page' : undefined}>D-day 일정표</a>
         </nav>
         <div class="plan-menu">
           <button type="button" class="plan-btn" aria-expanded="false" aria-controls="plan-pop" aria-current={current === 'plan' ? 'page' : undefined}>

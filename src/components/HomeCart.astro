@@ -69,13 +69,13 @@ const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.ma
 </script>
 
 <style>
-  .hcart { margin: 8px 0 32px; padding: 22px; background: #fff; border: 2px solid var(--home); border-radius: 0; }
+  .hcart { margin: 8px 0 32px; padding: 22px; background: #fff; border: 2px solid var(--accent-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
   .hcart h2 { margin: 0 0 6px; font-size: 22px; }
   .hc-lead { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
   .hc-notice { margin: 0 0 12px; }
   .hc-list { list-style: none; margin: 0; padding: 0; }
   .hcart :global(.hc-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .hcart :global(.hc-img) { flex: none; width: 64px; height: 64px; border-radius: 0; overflow: hidden; background: var(--bg); }
+  .hcart :global(.hc-img) { flex: none; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: var(--bg); }
   .hcart :global(.hc-img img) { width: 100%; height: 100%; object-fit: cover; }
   .hcart :global(.hc-info) { flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px; }
   .hcart :global(.hc-info small) { color: var(--home); font-weight: 700; font-size: 12px; }
@@ -87,5 +87,5 @@ const catalog = Object.fromEntries(posts.flatMap((post) => post.data.products.ma
   .hc-total strong { font-size: 24px; color: var(--home); }
   .hc-note { font-size: 13px; color: var(--faint); }
   .hc-empty { margin: 8px 0; }
-  .hcart .cc-clear { padding: 8px 14px; border-radius: 0; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+  .hcart .cc-clear { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
 </style>

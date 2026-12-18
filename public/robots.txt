@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gkrudgh1122-crypto.github.io/ha/sitemap-index.xml

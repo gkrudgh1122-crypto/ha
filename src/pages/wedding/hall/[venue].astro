@@ -15,7 +15,7 @@ const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m
 const lightTone = (t: string) => (t.includes('어두운') ? 'dark' : t.includes('야외') ? 'out' : 'bright');
 const lights = p.light ? p.light.split('·').map((t: string) => t.trim()).filter(Boolean) : [];
 const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원`;
-const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 분위기, 식사, 단독홀 여부, 폐백실, 주차 등.`;
+const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 분위기, 식사, 단독홀 여부, 주차 등.`;
 ---
 <Base title={`${p.name} 결혼식장 정보`} description={desc} current="wedding">
   <div class="wrap">
@@ -60,7 +60,6 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       <ul class="v-check">
         <li>단독홀인가요? 앞뒤 예식과의 간격(보통 1시간 30분~2시간)은요?</li>
         <li>식사 공간은 몇 석이고, 뷔페·코스 중 무엇인가요? 시식은 언제 할 수 있나요?</li>
-        <li>폐백실이 따로 있나요? 폐백 음식·수모 비용은 포함인가요?</li>
         <li>신부대기실·탈의실(혼주·하객용)은 어디에 있나요?</li>
         <li>정산실이 따로 있나요? 축의금 정산은 어떻게 하나요?</li>
         <li>주차는 몇 대, 하객 무료 주차는 몇 시간인가요?</li>
@@ -78,35 +77,35 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
 <style>
   .venue { max-width: 760px; }
-  .v-top { margin: 0; display: flex; gap: 10px; font-size: 13px; font-weight: 500; color: var(--gold); }
+  .v-top { margin: 0; display: flex; gap: 10px; font-size: 13px; font-weight: 600; color: var(--accent); }
   .v-area { color: var(--faint); }
-  .venue h1 { margin: 10px 0 12px; font-family: var(--serif); font-size: 40px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+  .venue h1 { margin: 10px 0 12px; font-family: var(--sans); font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; color: var(--ink); }
   @media (max-width: 640px) { .venue h1 { font-size: 27px; } }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
-  .v-tel { display: inline-block; padding: 8px 16px; background: var(--ink); color: #fff; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; }
-  .v-insta { color: var(--gold); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .v-tel { display: inline-block; padding: 8px 18px; background: var(--accent); color: #fff; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; border-radius: 999px; }
+  .v-insta { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
   .v-photo-box { position: relative; }
-  .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.88); color: #7a6255; font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+  .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--accent); font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }
-  .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; display: block; }
+  .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); display: block; }
   .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }
   .v-lights { margin: 0 0 14px; }
   .light-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; font-size: 13px; font-weight: 500; }
-  .lc-bright { background: #fff; color: #7a5e34; border: 1px solid var(--gold-soft); }
+  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; font-size: 13px; font-weight: 500; border-radius: 999px; }
+  .lc-bright { background: #fff7fa; color: #a3527a; border: 1px solid var(--accent-soft); }
   .lc-bright::before { content: '☀'; }
-  .lc-dark { background: var(--ink); color: #f4efe6; border: 1px solid var(--ink); }
-  .lc-dark::before { content: '✦'; color: var(--gold-soft); }
-  .lc-out { background: #fff; color: #4d5a44; border: 1px solid #c9d1bf; }
+  .lc-dark { background: #3a3044; color: #fbeff6; border: 1px solid #3a3044; }
+  .lc-dark::before { content: '✦'; color: var(--accent-soft); }
+  .lc-out { background: #fbf7ff; color: #7c55b8; border: 1px solid var(--lilac-soft); }
   .lc-out::before { content: '❀'; }
-  .v-table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: #fff; }
+  .v-table { width: 100%; border-collapse: collapse; font-size: 15px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
   .v-table th, .v-table td { border-top: 1px solid var(--line); padding: 16px 14px; text-align: left; vertical-align: top; }
   .v-table tr:first-child th, .v-table tr:first-child td { border-top: 0; }
-  .v-table th { width: 150px; color: var(--muted); font-weight: 500; font-size: 14px; background: transparent; }
-  .v-tel { display: inline-block; padding: 8px 16px; background: var(--ink); color: #fff; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; }
+  .v-table th { width: 150px; color: var(--muted); font-weight: 600; font-size: 14px; background: var(--paper); }
+  .v-tel { display: inline-block; padding: 8px 18px; background: var(--accent); color: #fff; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; border-radius: 999px; }
   .v-table small { color: var(--faint); margin-left: 6px; }
-  .stars { color: #d49a2a; letter-spacing: 1px; }
+  .stars { color: #d98aa8; letter-spacing: 1px; }
   .tbd { color: var(--faint); }
   .v-note { font-size: 13px; color: var(--faint); margin: 10px 0 32px; }
   .venue h2 { font-size: 20px; }

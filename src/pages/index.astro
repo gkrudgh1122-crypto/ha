@@ -40,7 +40,7 @@ const latest = posts.reduce((d, p) => (p.data.date > d ? p.data.date : d), new D
 const updated = `${latest.getFullYear()}년 ${latest.getMonth() + 1}월`;
 const icons = {
   wedding: { bg: 'var(--wedding-tint)', fg: 'var(--wedding)', d: '<circle cx="12" cy="15" r="6"/><path d="M9 4h6l-1.5 3h-3z"/>' },
-  home: { bg: '#d7e3ee', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },
+  home: { bg: 'var(--lilac-tint)', fg: 'var(--home)', d: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 6h2"/>' },
   honeymoon: { bg: 'var(--trip-tint)', fg: 'var(--trip)', d: '<path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-4 5"/>' },
 };
 const sections = [
@@ -54,7 +54,7 @@ const sections = [
     <img src={url(heroImage)} alt="" fetchpriority="high" />
     <div class="wrap">
       <div class="hero-copy">
-        <p class="script">Our Wedding Day</p>
+        <p class="hero-eyebrow">Wedding · Home · Honeymoon</p>
         <h1>두 사람의 하루를<br />가장 아름답게</h1>
         <p>서울·경기·인천 웨딩홀부터 스드메, 예복, 웨딩링까지.<br />비교하고 담아 보면 예상 비용이 한눈에 보여요.</p>
         <a class="hero-cta" href={url('wedding/hall/')}>웨딩홀 찾기 <span aria-hidden="true">→</span></a>
@@ -102,7 +102,12 @@ const sections = [
           {s.key === 'wedding' && (
             <nav class="tabs" aria-label="결혼 세부 카테고리">
               {Object.entries(weddingSubs).map(([k, label]) => <a class="tab" href={url(`wedding/${k}/`)}>{label}</a>)}
+              <a class="tab tab-dday" href={url('wedding/dday/')}>D-day 일정표</a>
             </nav>
+            <a class="dday-banner" href={url('wedding/dday/')}>
+              <span><strong>D-day 준비 일정표</strong> · 결혼 날짜만 넣으면 시기별 할 일과 캘린더 알림까지</span>
+              <em>일정표 보기 →</em>
+            </a>
           )}
           {s.key === 'wedding' && (
             <div class="home-halls">
@@ -133,4 +138,10 @@ const sections = [
   .home-halls h3 { margin: 0; font-size: 19px; }
   .home-halls-note { margin: 6px 0 12px; color: var(--muted); font-size: 14px; }
   .home-halls-sub { margin-top: 28px !important; margin-bottom: 12px !important; }
+  .tab-dday { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); font-weight: 700; }
+  .tab-dday:hover { background: var(--accent); color: #fff; }
+  .dday-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: -8px 0 24px; padding: 16px 20px; border-radius: var(--radius); background: linear-gradient(120deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--line); color: var(--ink); font-size: 15px; }
+  .dday-banner strong { color: var(--accent); }
+  .dday-banner em { font-style: normal; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .dday-banner:hover { color: var(--ink); border-color: var(--accent-soft); }
 </style>

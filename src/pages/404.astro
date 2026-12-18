@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+
+const menus = [
+  { label: '결혼식장', desc: '서울·경기·인천 웨딩홀', href: url('wedding/hall/') },
+  { label: '스드메', desc: '스튜디오·드레스·메이크업·스냅', href: url('wedding/sdm/') },
+  { label: '예복·옷대여', desc: '신랑 예복 맞춤·대여', href: url('wedding/suit/') },
+  { label: '웨딩링', desc: '명품·청담·종로 귀금속', href: url('wedding/ring/') },
+  { label: '혼주한복', desc: '대여·맞춤 매장', href: url('wedding/hanbok/') },
+  { label: '답례품', desc: '떡·한과·수건·커피', href: url('wedding/gift/') },
+  { label: '예상 비용', desc: '항목별 비용 계산', href: url('wedding/cost/') },
+  { label: 'D-day 일정표', desc: '시기별 준비 일정·캘린더 알림', href: url('wedding/dday/') },
+  { label: '혼수 가전·가구', desc: '신혼집 가전·가구 목록', href: url('home/') },
+  { label: '신혼여행', desc: '여행지·숙소·항공권', href: url('honeymoon/') },
+];
+---
+
+<Base title="페이지를 찾을 수 없어요" description="찾으시는 페이지가 없거나 주소가 바뀌었어요. 라이프노트 첫 화면과 주요 메뉴로 이동해 보세요." noindex>
+  <div class="wrap">
+    <section class="page not-found">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1>찾으시는 페이지가 없어요</h1>
+      <p class="nf-lead">주소가 바뀌었거나 잘못 입력되었을 수 있어요.<br />아래 메뉴에서 원하시는 곳을 찾아가 보세요.</p>
+      <div class="nf-actions">
+        <a class="btn nf-home" href={url()}>첫 화면으로 가기</a>
+        <a class="btn nf-sub" href={url('wedding/hall/')}>웨딩홀 찾기</a>
+        <a class="btn nf-sub" href={url('home/')}>혼수 가전·가구</a>
+        <a class="btn nf-sub" href={url('honeymoon/')}>신혼여행</a>
+      </div>
+      <h2>주요 메뉴</h2>
+      <ul class="nf-menu">
+        {menus.map((m) => (
+          <li>
+            <a href={m.href}>
+              <strong>{m.label}</strong>
+              <small>{m.desc}</small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .not-found { text-align: center; max-width: 860px; margin: 56px auto 0; padding: 56px clamp(20px, 5vw, 56px) 48px; }
+  .nf-code { margin: 0; font-size: clamp(64px, 12vw, 104px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: transparent; background: linear-gradient(120deg, #d8638c, #9a6fd1); -webkit-background-clip: text; background-clip: text; }
+  .not-found h1 { margin: 14px 0 8px; font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -0.03em; }
+  .nf-lead { margin: 0 auto; color: var(--muted); font-size: 16px; }
+  .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 8px; }
+  .nf-home { background: var(--accent); color: #fff; }
+  .nf-home:hover { color: #fff; }
+  .nf-sub { background: #fff; border-color: var(--accent-soft); color: var(--accent); }
+  .nf-sub:hover { background: var(--accent-tint); color: var(--accent); }
+  .not-found h2 { margin: 40px 0 14px; font-size: 20px; font-weight: 800; }
+  .nf-menu { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; text-align: left; }
+  .nf-menu a { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .nf-menu a:hover { transform: translateY(-2px); border-color: var(--accent-soft); box-shadow: var(--shadow); color: inherit; }
+  .nf-menu strong { font-size: 16px; color: var(--ink); }
+  .nf-menu small { color: var(--muted); font-size: 13px; }
+</style>

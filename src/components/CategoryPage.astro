@@ -43,7 +43,7 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
       {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
-          <h1 style="margin:4px 0 0;font-size:36px;font-family:var(--serif);font-weight:300;letter-spacing:-0.02em">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
+          <h1 style="margin:4px 0 0;font-size:36px;font-family:var(--sans);font-weight:800;letter-spacing:-0.03em">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
           <p>{subTitle}</p>
         </div>
       </div>}
@@ -52,6 +52,7 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
           {Object.entries(weddingSubs).map(([k, label]) => (
             <a class="tab" href={url(`wedding/${k}/`)} aria-current={sub === k ? 'page' : undefined}>{label}</a>
           ))}
+          <a class="tab tab-dday" href={url('wedding/dday/')}>D-day 일정표</a>
         </nav>
       )}
       {sub === 'sdm' && (
@@ -142,21 +143,23 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
 </Base>
 
 <style>
-  .hall-alert { margin: 0 0 24px; padding: 16px 20px; background: var(--paper); border-left: 2px solid var(--gold); display: flex; flex-direction: column; gap: 4px; }
-  .hall-alert strong { font-family: var(--serif); font-weight: 400; font-size: 17px; color: var(--ink); }
+  .hall-alert { margin: 0 0 24px; padding: 16px 20px; background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: var(--radius); display: flex; flex-direction: column; gap: 4px; }
+  .hall-alert strong { font-family: var(--sans); font-weight: 700; font-size: 17px; color: var(--ink); }
   .hall-alert span { font-size: 14px; color: var(--muted); }
   .sdm-tabs { margin-top: -12px; }
-  .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: #faf6f2; }
-  .sdm-tabs .tab[aria-current='page'] { background: #fff; border-color: var(--wedding); color: var(--wedding); }
+  .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: var(--lilac-tint); border-color: transparent; }
+  .sdm-tabs .tab[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .snap-filter { margin-top: -14px; }
-  .snap-filter .tab { cursor: pointer; font: inherit; font-size: 15px; background: #faf6f2; }
-  .snap-filter .tab.is-on { background: var(--wedding); border-color: var(--wedding); color: #fff; font-weight: 700; }
+  .snap-filter .tab { cursor: pointer; font: inherit; font-size: 15px; background: var(--lilac-tint); border-color: transparent; }
+  .snap-filter .tab.is-on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   .snap-empty { margin: 0 0 16px; }
   :global(.dir-card[hidden]) { display: none !important; }
   .cost-more { margin: -14px 0 4px; text-align: right; font-size: 14px; font-weight: 700; }
   .cost-more a { color: var(--wedding); }
   .cost-intro { margin: 0 0 8px; color: var(--muted); }
   .cost-h { font-size: 22px; margin: 28px 0 10px; }
-  .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 18px 22px; font-size: 15px; line-height: 1.6; }
+  .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; font-size: 15px; line-height: 1.6; }
   .cost-plain a { font-weight: 700; color: var(--wedding); }
+  .tab-dday { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); font-weight: 700; }
+  .tab-dday:hover { background: var(--accent); color: #fff; }
 </style>

@@ -49,7 +49,6 @@ export interface Place {
 export const factLabels = {
   exclusive: '단독홀 여부',
   seats: '식사 공간 좌석',
-  pyebaek: '폐백실',
   dressing: '신부대기실·탈의실',
   settlement: '정산실',
   parking: '주차',
@@ -353,7 +352,7 @@ export const sdmGroups: Group[] = [
       {
         name: '소호스튜디오', snapType: 'ceremony',
         type: '본식스냅',
-        desc: '같은 견적 목록에 오른 본식스냅 업체. 신부대기실부터 피로연 인사·폐백까지 찍고 기념 원판 앨범을 함께 만드는 상품을 내요.',
+        desc: '같은 견적 목록에 오른 본식스냅 업체. 신부대기실부터 피로연 인사까지 찍고 기념 원판 앨범을 함께 만드는 상품을 내요.',
         phone: '02-514-7315',
         phoneSource: 'http://sohostudio.co.kr/',
       },

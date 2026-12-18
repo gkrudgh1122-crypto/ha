@@ -1,0 +1,333 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { url } from '../../../data/site';
+import { ddayPeriods } from '../../../data/ddayPlan';
+
+const total = ddayPeriods.reduce((n, p) => n + p.items.length, 0);
+const data = { periods: ddayPeriods };
+---
+
+<Base title="D-day 준비 일정표" description="결혼식 날짜를 넣으면 본식까지 해야 할 일을 D-180부터 D-Day까지 시기별로 보여 줘요. 준비 목록을 링크로 공유하고, 각 할 일을 휴대폰 캘린더에 알림(.ics)으로 추가해 보세요." current="dday">
+  <div class="wrap">
+    <div class="page dday">
+      <header class="dd-head">
+        <p class="eyebrow">D-DAY PLANNER</p>
+        <h1>D-day 준비 일정표</h1>
+        <p class="dd-lead">결혼식 날짜를 넣으면 본식까지 해야 할 일을 시기별로 순서대로 보여 드려요. 한 일은 체크해 두고, 준비 목록을 예비 배우자에게 링크로 보내거나 휴대폰 캘린더에 알림으로 넣을 수 있어요.</p>
+      </header>
+
+      <section class="dd-setup" aria-label="결혼 날짜">
+        <div class="dd-date-wrap">
+          <label class="dd-date-label" for="dd-date">결혼식 날짜</label>
+          <input type="date" id="dd-date" data-dd-date />
+        </div>
+        <p class="dd-count" data-dd-count aria-live="polite">결혼 날짜를 입력하면 D-day가 표시돼요.</p>
+      </section>
+
+      <p class="dd-share-notice" data-dd-share-notice hidden></p>
+
+      <section class="dd-controls" aria-label="준비 상태와 공유">
+        <div class="dd-progress">
+          <span>준비 완료</span>
+          <strong data-dd-progress>0 / {total}</strong>
+          <div class="dd-bar" aria-hidden="true"><i data-dd-bar></i></div>
+        </div>
+        <div class="dd-btns">
+          <button type="button" class="dd-btn dd-btn-primary" data-dd-share>공유 링크 복사</button>
+          <button type="button" class="dd-btn" data-dd-ics-all>전체 일정 캘린더에 추가 (.ics)</button>
+          <button type="button" class="dd-btn dd-btn-ghost" data-dd-reset>체크 모두 해제</button>
+        </div>
+        <input type="text" class="dd-share-url" data-dd-share-url readonly hidden aria-label="공유 링크" />
+        <p class="dd-msg" data-dd-msg role="status" aria-live="polite"></p>
+      </section>
+
+      <p class="dd-tip">날짜와 체크 상태는 이 기기 브라우저에만 저장돼요. 공유 링크를 열면 같은 날짜와 체크 상태가 그대로 불러와져요. 각 할 일의 <b>캘린더에 추가</b>를 누르면 알림이 들어간 <b>.ics</b> 파일이 내려받아져요.</p>
+
+      {ddayPeriods.map((p) => (
+        <section class="dd-period" data-period={p.id} data-days={p.days}>
+          <div class="dd-period-head">
+            <span class="dd-badge">{p.label}</span>
+            <div class="dd-period-title">
+              <h2>{p.when}</h2>
+              <p class="dd-date-note" data-dd-date-for={p.id}>결혼 날짜를 입력하면 날짜가 표시돼요</p>
+            </div>
+            <span class="dd-past" data-dd-past={p.id} hidden>지난 시기</span>
+          </div>
+          <ul class="dd-list">
+            {p.items.map((t) => (
+              <li class="dd-item" data-task={t.id}>
+                <label class="dd-check">
+                  <input type="checkbox" data-dd-check value={t.id} />
+                  <span class="dd-text"><strong>{t.title}</strong><small>{t.desc}</small></span>
+                </label>
+                <div class="dd-item-actions">
+                  {t.href && <a class="dd-link" href={url(t.href)}>{t.hrefLabel ?? '자세히 보기'} →</a>}
+                  <button type="button" class="dd-ics-btn" data-dd-ics={t.id}>캘린더에 추가</button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="dd-back"><a href={url('wedding/hall/')}>← 결혼 준비로 돌아가기</a></p>
+    </div>
+  </div>
+</Base>
+
+<script type="application/json" id="dd-data" set:html={JSON.stringify(data)} />
+
+<script>
+  type Task = { id: string; title: string; desc: string; days: number; label: string; when: string };
+  type Period = { id: string; label: string; days: number; when: string; items: { id: string; title: string; desc: string }[] };
+  const data = JSON.parse(document.getElementById('dd-data')!.textContent!) as { periods: Period[] };
+  const tasks: Task[] = data.periods.flatMap((p) => p.items.map((it) => ({ ...it, days: p.days, label: p.label, when: p.when })));
+  const taskById = new Map(tasks.map((t) => [t.id, t]));
+  const allIds = new Set(tasks.map((t) => t.id));
+
+  const DATE_KEY = 'lifenote-dday-date';
+  const DONE_KEY = 'lifenote-dday-done';
+
+  const dateInput = document.querySelector<HTMLInputElement>('[data-dd-date]')!;
+  const countEl = document.querySelector<HTMLElement>('[data-dd-count]')!;
+  const progressEl = document.querySelector<HTMLElement>('[data-dd-progress]')!;
+  const barEl = document.querySelector<HTMLElement>('[data-dd-bar]')!;
+  const msgEl = document.querySelector<HTMLElement>('[data-dd-msg]')!;
+  const shareNotice = document.querySelector<HTMLElement>('[data-dd-share-notice]')!;
+  const shareUrlEl = document.querySelector<HTMLInputElement>('[data-dd-share-url]')!;
+  const checks = [...document.querySelectorAll<HTMLInputElement>('[data-dd-check]')];
+
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const parseYmd = (s: string) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : null;
+  };
+  const addDays = (d: Date, days: number) => { const x = new Date(d); x.setDate(x.getDate() + days); return x; };
+  const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const week = ['일', '월', '화', '수', '목', '금', '토'];
+  const fmtKo = (d: Date) => `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${week[d.getDay()]})`;
+  const today0 = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+
+  let done = new Set<string>();
+  try {
+    const arr = JSON.parse(localStorage.getItem(DONE_KEY) || '[]');
+    if (Array.isArray(arr)) done = new Set(arr.filter((x) => typeof x === 'string' && allIds.has(x)));
+  } catch {}
+  try { dateInput.value = localStorage.getItem(DATE_KEY) || ''; } catch {}
+
+  const saveDate = () => { try { localStorage.setItem(DATE_KEY, dateInput.value); } catch {} };
+  const saveDone = () => { try { localStorage.setItem(DONE_KEY, JSON.stringify([...done])); } catch {} };
+
+  const say = (msg: string) => { msgEl.textContent = msg; };
+
+  const weddingDate = () => parseYmd(dateInput.value);
+
+  function paint() {
+    checks.forEach((c) => {
+      const on = done.has(c.value);
+      c.checked = on;
+      c.closest('.dd-item')?.classList.toggle('is-done', on);
+    });
+    progressEl.textContent = `${done.size} / ${tasks.length}`;
+    barEl.style.width = `${tasks.length ? Math.round((done.size / tasks.length) * 100) : 0}%`;
+
+    const wd = weddingDate();
+    if (wd) {
+      const w0 = new Date(wd.getFullYear(), wd.getMonth(), wd.getDate());
+      const diff = Math.round((w0.getTime() - today0().getTime()) / 86400000);
+      countEl.textContent = diff > 0 ? `본식까지 D-${diff}일` : diff === 0 ? '오늘 본식이에요!' : `본식 후 D+${-diff}일`;
+      countEl.classList.toggle('is-today', diff === 0);
+    } else {
+      countEl.textContent = '결혼 날짜를 입력하면 D-day가 표시돼요.';
+      countEl.classList.remove('is-today');
+    }
+    document.querySelectorAll<HTMLElement>('.dd-period').forEach((sec) => {
+      const days = Number(sec.dataset.days);
+      const note = sec.querySelector<HTMLElement>('[data-dd-date-for]');
+      const past = sec.querySelector<HTMLElement>('[data-dd-past]');
+      if (wd) {
+        const d = addDays(wd, days);
+        const d0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        if (note) note.textContent = `기준일 ${fmtKo(d)}`;
+        const isPast = d0.getTime() < today0().getTime();
+        if (past) past.hidden = !isPast;
+        sec.classList.toggle('is-past', isPast);
+      } else {
+        if (note) note.textContent = '결혼 날짜를 입력하면 날짜가 표시돼요';
+        if (past) past.hidden = true;
+        sec.classList.remove('is-past');
+      }
+    });
+  }
+
+  checks.forEach((c) => c.addEventListener('change', () => {
+    if (c.checked) done.add(c.value); else done.delete(c.value);
+    saveDone(); paint();
+  }));
+
+  dateInput.addEventListener('change', () => { saveDate(); paint(); });
+  dateInput.addEventListener('input', () => { saveDate(); paint(); });
+
+  document.querySelector('[data-dd-reset]')!.addEventListener('click', () => {
+    done.clear(); saveDone(); paint(); say('체크를 모두 해제했어요.');
+  });
+
+  // 공유 링크: #d=YYYY-MM-DD&c=할일id,할일id 형태로 날짜와 체크 상태를 담아요
+  const buildShare = () => {
+    const d = dateInput.value;
+    const c = [...done].filter((id) => allIds.has(id));
+    return `${location.origin}${location.pathname}${location.search}#d=${encodeURIComponent(d)}&c=${encodeURIComponent(c.join(','))}`;
+  };
+  const copyText = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    try {
+      shareUrlEl.hidden = false; shareUrlEl.value = text; shareUrlEl.select(); shareUrlEl.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      window.getSelection()?.removeAllRanges();
+      return ok;
+    } catch { return false; }
+  };
+  document.querySelector('[data-dd-share]')!.addEventListener('click', async () => {
+    const link = buildShare();
+    shareUrlEl.value = link; shareUrlEl.hidden = false;
+    const ok = await copyText(link);
+    say(ok ? '공유 링크를 복사했어요. 예비 배우자에게 보내 보세요.' : '공유 링크를 만들었어요. 아래 링크를 길게 눌러 복사해 주세요.');
+  });
+  shareUrlEl.addEventListener('focus', () => shareUrlEl.select());
+
+  // .ics (iCalendar) — 서버 없이 브라우저에서 바로 만들어요
+  const icsEsc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const icsDate = (d: Date) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const eventFor = (t: Task, wd: Date) => {
+    const d = addDays(wd, t.days);
+    const nd = addDays(d, 1);
+    const summary = `[라이프노트] ${t.label} · ${t.title}`;
+    const description = `${t.when}(${t.label}) 할 일: ${t.desc}`;
+    return [
+      'BEGIN:VEVENT',
+      `UID:${t.id}-${icsDate(d)}@lifenote`,
+      `DTSTAMP:${stamp()}`,
+      `DTSTART;VALUE=DATE:${icsDate(d)}`,
+      `DTEND;VALUE=DATE:${icsDate(nd)}`,
+      `SUMMARY:${icsEsc(summary)}`,
+      `DESCRIPTION:${icsEsc(description)}`,
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${icsEsc(summary)}`,
+      'TRIGGER:-P1D',
+      'END:VALARM',
+      'END:VEVENT',
+    ].join('\r\n');
+  };
+  const calendarFor = (list: Task[], wd: Date) => [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Lifenote//Dday Planner//KO',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:라이프노트 결혼 준비 일정',
+    ...list.map((t) => eventFor(t, wd)),
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n');
+  const download = (name: string, text: string) => {
+    const blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-dd-ics]').forEach((btn) => btn.addEventListener('click', () => {
+    const wd = weddingDate();
+    if (!wd) { say('먼저 결혼식 날짜를 입력해 주세요.'); dateInput.focus(); return; }
+    const t = taskById.get(btn.dataset.ddIcs!);
+    if (!t) return;
+    download(`lifenote-${t.id}.ics`, calendarFor([t], wd));
+    say(`'${t.title}' 일정을 캘린더 파일(.ics)로 내려받았어요. 열어서 캘린더에 추가해 주세요.`);
+  }));
+  document.querySelector('[data-dd-ics-all]')?.addEventListener('click', () => {
+    const wd = weddingDate();
+    if (!wd) { say('먼저 결혼식 날짜를 입력해 주세요.'); dateInput.focus(); return; }
+    download('lifenote-wedding-plan.ics', calendarFor(tasks, wd));
+    say(`전체 ${tasks.length}개 일정을 캘린더 파일(.ics)로 내려받았어요. 열어서 캘린더에 추가해 주세요.`);
+  });
+
+  // 공유 링크(#d=...&c=...)로 열었을 때 날짜와 체크 상태 복원
+  const applyHash = () => {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) return false;
+    const hp = new URLSearchParams(raw);
+    if (!hp.has('d') && !hp.has('c')) return false;
+    const d = hp.get('d') || '';
+    if (parseYmd(d)) dateInput.value = d;
+    const c = (hp.get('c') || '').split(',').map((s) => s.trim()).filter((s) => allIds.has(s));
+    done = new Set(c);
+    saveDate(); saveDone(); paint();
+    shareNotice.hidden = false;
+    shareNotice.textContent = '공유받은 준비 목록을 불러왔어요. 결혼 날짜와 체크 상태를 이 기기에도 저장했어요.';
+    return true;
+  };
+  window.addEventListener('hashchange', applyHash);
+  if (!applyHash()) paint();
+</script>
+
+<style>
+  .dday { max-width: 920px; margin: 40px auto 0; }
+  .dd-head h1 { margin: 6px 0 10px; font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+  .dd-lead { margin: 0; color: var(--muted); font-size: 16px; }
+  .dd-setup { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 26px 0 14px; padding: 20px 22px; border-radius: var(--radius); background: linear-gradient(120deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--line); }
+  .dd-date-wrap { display: flex; align-items: center; gap: 10px; }
+  .dd-date-label { font-weight: 700; font-size: 15px; }
+  .dd-setup input[type='date'] { padding: 10px 14px; border: 1px solid var(--accent-soft); border-radius: 12px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .dd-count { margin: 0; font-size: 18px; font-weight: 800; color: var(--accent); }
+  .dd-count.is-today { color: var(--accent-2); }
+  .dd-share-notice { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: var(--lilac-tint); border: 1px solid var(--lilac-soft); color: var(--ink); font-size: 14px; font-weight: 600; }
+  .dd-controls { margin: 16px 0 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
+  .dd-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; font-weight: 600; }
+  .dd-progress strong { color: var(--accent); }
+  .dd-bar { flex: 1 1 160px; height: 10px; border-radius: 999px; background: var(--accent-tint); overflow: hidden; }
+  .dd-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #d86a93, #9a6fd1); transition: width .25s ease; }
+  .dd-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .dd-btn { min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--accent-soft); background: #fff; color: var(--accent); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .dd-btn:hover { background: var(--accent-tint); }
+  .dd-btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .dd-btn-primary:hover { background: var(--accent); filter: brightness(1.06); }
+  .dd-btn-ghost { border-color: var(--line); color: var(--muted); }
+  .dd-share-url { display: block; width: 100%; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: inherit; font-size: 13px; color: var(--muted); }
+  .dd-share-url[hidden] { display: none; }
+  .dd-msg { margin: 10px 0 0; min-height: 1.4em; font-size: 14px; color: var(--accent-2); font-weight: 600; }
+  .dd-tip { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .dd-tip b { color: var(--accent); }
+  .dd-period { margin-top: 26px; padding: 22px 24px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
+  .dd-period.is-past { background: #fcfafd; }
+  .dd-period-head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; }
+  .dd-badge { flex: none; min-width: 72px; padding: 7px 14px; border-radius: 999px; background: linear-gradient(120deg, #d86a93, #9a6fd1); color: #fff; font-weight: 800; font-size: 15px; text-align: center; letter-spacing: 0.02em; }
+  .dd-period.is-past .dd-badge { background: #e9e1ee; color: var(--muted); }
+  .dd-period-title h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .dd-date-note { margin: 2px 0 0; font-size: 14px; color: var(--accent); font-weight: 600; }
+  .dd-period.is-past .dd-date-note { color: var(--faint); }
+  .dd-past { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--lilac-tint); color: var(--faint); font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .dd-past[hidden] { display: none; }
+  .dd-list { list-style: none; margin: 0; padding: 0; }
+  .dd-item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .dd-check { flex: 1 1 320px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .dd-check input { flex: none; width: 21px; height: 21px; margin: 3px 0 0; accent-color: var(--accent); cursor: pointer; }
+  .dd-text strong { display: block; font-size: 16px; font-weight: 700; }
+  .dd-text small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .dd-item.is-done .dd-text strong { color: var(--faint); text-decoration: line-through; }
+  .dd-item.is-done .dd-text small { color: var(--faint); }
+  .dd-item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-left: auto; }
+  .dd-link { font-size: 13px; font-weight: 700; color: var(--accent-2); white-space: nowrap; }
+  .dd-ics-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent-soft); background: var(--accent-tint); color: var(--accent); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .dd-ics-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .dd-back { margin: 30px 0 0; font-weight: 600; }
+  @media (max-width: 560px) {
+    .dd-period { padding: 18px 16px 6px; }
+    .dd-period-head { flex-wrap: wrap; }
+    .dd-item-actions { margin-left: 33px; }
+  }
+</style>
