@@ -43,7 +43,7 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
       {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
-          <h1 style="margin:4px 0 0;font-size:32px">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
+          <h1 style="margin:4px 0 0;font-size:36px;font-family:var(--serif);font-weight:300;letter-spacing:-0.02em">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
           <p>{subTitle}</p>
         </div>
       </div>}
@@ -142,9 +142,9 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
 </Base>
 
 <style>
-  .hall-alert { margin: 0 0 20px; padding: 16px 20px; border-radius: 12px; background: #fff4e5; border: 1px solid #f0c98a; display: flex; flex-direction: column; gap: 4px; }
-  .hall-alert strong { font-size: 17px; color: #8a4b00; }
-  .hall-alert span { font-size: 14px; color: #6b5a44; }
+  .hall-alert { margin: 0 0 24px; padding: 16px 20px; background: var(--paper); border-left: 2px solid var(--gold); display: flex; flex-direction: column; gap: 4px; }
+  .hall-alert strong { font-family: var(--serif); font-weight: 400; font-size: 17px; color: var(--ink); }
+  .hall-alert span { font-size: 14px; color: var(--muted); }
   .sdm-tabs { margin-top: -12px; }
   .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: #faf6f2; }
   .sdm-tabs .tab[aria-current='page'] { background: #fff; border-color: var(--wedding); color: var(--wedding); }
@@ -157,6 +157,6 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
   .cost-more a { color: var(--wedding); }
   .cost-intro { margin: 0 0 8px; color: var(--muted); }
   .cost-h { font-size: 22px; margin: 28px 0 10px; }
-  .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; font-size: 15px; line-height: 1.6; }
+  .cost-plain { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 18px 22px; font-size: 15px; line-height: 1.6; }
   .cost-plain a { font-weight: 700; color: var(--wedding); }
 </style>

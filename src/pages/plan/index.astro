@@ -73,7 +73,7 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
 </script>
 
 <style>
-  .plan-sum { margin: 6px 0 10px; padding: 20px 22px; border-radius: 16px; background: var(--wedding-tint); }
+  .plan-sum { margin: 6px 0 10px; padding: 20px 22px; border-radius: 0; background: var(--wedding-tint); }
   .ps-label { margin: 0; font-weight: 700; color: var(--wedding); }
   .ps-total { margin: 2px 0 4px; font-size: clamp(28px, 5vw, 36px); font-weight: 900; }
   .ps-parts { margin: 0; color: var(--muted); }
@@ -85,5 +85,5 @@ const picks = Object.entries(weddingSubs).filter(([id]) => id !== 'cost');
   .plan-tabs button[data-plan-tab='home'][aria-selected='true'] { border-bottom-color: var(--home); }
   .plan-tabs button[data-plan-tab='trip'][aria-selected='true'] { border-bottom-color: var(--trip); }
   .plan-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 18px; font-size: 14px; }
+  .plan-links a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 0; font-size: 14px; }
 </style>

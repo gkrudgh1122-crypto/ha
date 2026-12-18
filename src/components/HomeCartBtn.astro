@@ -30,11 +30,11 @@ const { slug, name } = Astro.props;
 </script>
 
 <style is:global>
-  .hc-btn { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--home); background: #fff; color: var(--home); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .hc-btn { min-height: 40px; padding: 0 14px; border-radius: 0; border: 1px solid var(--home); background: #fff; color: var(--home); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .hc-btn .hc-on { display: none; }
   .hc-btn.is-on { background: var(--home); color: #fff; }
   .hc-btn.is-on .hc-on { display: inline; }
   .hc-btn.is-on .hc-off { display: none; }
-  .hc-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; margin: 0; padding: 10px 16px; border-radius: 10px; background: #222; color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
+  .hc-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; margin: 0; padding: 10px 16px; border-radius: 0; background: #222; color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
   .hc-toast[hidden] { display: none; }
 </style>

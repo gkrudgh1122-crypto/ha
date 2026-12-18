@@ -1,20 +1,22 @@
 :root {
-  --ink: #1b1f24;
-  --muted: #4a4f57;
-  --faint: #6b6f76;
-  --line: #e8e1d3;
-  --bg: #faf7f1;
-  /* 웨딩 톤: 아이보리 바탕 + 딥 그린 버튼 + 샴페인 골드 포인트 */
-  --wedding: #2f4a3e;
-  --wedding-tint: #e3e8e0;
-  --gold: #8f6f3e;
-  --gold-soft: #c9ae7c;
-  --serif: 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
-  --script: 'Great Vibes', cursive;
-  --home: #1f5a8a;
+  /* 고급 웨딩 매거진 톤: 흰 바탕 + 웜 블랙 + 샴페인 골드, 얇은 세리프 제목 */
+  --ink: #1c1b19;
+  --muted: #5e5a54;
+  --faint: #7d7870;
+  --line: #e8e3da;
+  --bg: #ffffff;
+  --paper: #f7f4ef;
+  --wedding: #1c1b19;
+  --wedding-tint: #f4f0ea;
+  --gold: #8c6e43;
+  --gold-soft: #d9c9a8;
+  --serif: 'Noto Serif KR', 'AppleMyungjo', serif;
+  --display: 'Cormorant Garamond', 'Noto Serif KR', serif;
+  --script: 'Cormorant Garamond', serif;
+  --home: #1f4e74;
   --home-tint: #eef2f6;
-  --trip: #0e6461;
-  --trip-tint: #d3e8e4;
+  --trip: #0e5f5c;
+  --trip-tint: #dfece9;
 }
 * { box-sizing: border-box; }
 body {
@@ -22,7 +24,9 @@ body {
   font-family: 'Noto Sans KR', system-ui, sans-serif;
   color: var(--ink);
   background: var(--bg);
-  line-height: 1.6;
+  line-height: 1.7;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   word-break: keep-all;
 }
 a { color: inherit; text-decoration: none; }
@@ -32,42 +36,42 @@ img { max-width: 100%; display: block; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* header / footer */
-.site-header { background: rgba(250,247,241,.96); border-bottom: 1px solid var(--gold-soft); }
+.site-header { background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; padding-top: 14px; padding-bottom: 14px; }
-.logo { font-family: var(--serif); font-size: 24px; font-weight: 800; letter-spacing: 0; }
+.logo { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: 0.08em; }
 .logo span { color: var(--gold); }
 .nav { display: flex; flex-wrap: wrap; gap: 4px; }
 .plan-menu { position: relative; margin-left: auto; }
-.plan-btn { border: 0; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 22px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.plan-btn { border: 0; font: inherit; letter-spacing: 0.04em; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 0; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .plan-btn:hover { filter: brightness(1.05); }
-.plan-btn b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: #fff; color: var(--wedding); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+.plan-btn b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 0; background: #fff; color: var(--wedding); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
 .plan-btn b[hidden] { display: none; }
-.nav a { padding: 10px 14px; font-weight: 500; border-radius: 8px; }
-.nav a[aria-current='page'] { font-weight: 700; color: var(--gold); }
-.site-footer { margin-top: 88px; background: #f3eee4; border-top: 1px solid var(--gold-soft); }
+.nav a { padding: 10px 14px; font-weight: 400; font-size: 15px; border-radius: 0; }
+.nav a[aria-current='page'] { font-weight: 500; color: var(--ink); box-shadow: inset 0 -1px 0 var(--gold); }
+.site-footer { margin-top: 120px; background: var(--paper); border-top: 1px solid var(--line); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; padding-top: 32px; padding-bottom: 40px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
 .site-footer nav a { padding: 10px 0; }
 .disclosure { margin: 0; font-size: 13px; color: var(--faint); flex-basis: 100%; }
 
 /* hero: 화면을 채우는 웨딩 사진 + 짧은 문구 + 버튼 하나 */
-.hero { position: relative; overflow: hidden; background: #f3ece2; min-height: min(78vh, 720px); display: flex; align-items: center; }
+.hero { position: relative; overflow: hidden; background: var(--paper); min-height: min(78vh, 720px); display: flex; align-items: center; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(250,247,241,.97) 0%, rgba(250,247,241,.93) 36%, rgba(250,247,241,.55) 50%, rgba(250,247,241,0) 64%); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.92) 36%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 64%); }
 .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 72px; padding-bottom: 110px; }
 .hero-copy { max-width: 520px; display: flex; flex-direction: column; gap: 18px; }
-.script { font-family: var(--script); font-weight: 400; color: var(--gold); letter-spacing: 0; text-transform: none; }
-.hero .script { margin: 0; font-size: 40px; line-height: 1; color: var(--gold); }
+.script { font-family: var(--script); font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: 0; text-transform: none; }
+.hero .script { margin: 0; font-size: 34px; line-height: 1; color: var(--gold); }
 .eyebrow { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
-.hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 5vw, 50px); line-height: 1.3; font-weight: 800; letter-spacing: -0.5px; color: #1d2a24; }
+.hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(32px, 4.6vw, 52px); line-height: 1.35; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); }
 .hero p { margin: 0; color: var(--muted); font-size: 17px; }
-.hero-cta { align-self: flex-start; min-height: 52px; padding: 0 30px; border-radius: 26px; background: var(--wedding); color: #fff; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; letter-spacing: .5px; }
+.hero-cta { align-self: flex-start; min-height: 54px; padding: 0 34px; border-radius: 0; background: var(--ink); color: #fff; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0.12em; }
 .hero-cta:hover { color: #fff; filter: brightness(1.12); }
-.trust { position: relative; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); background: #fff; }
+.trust { position: relative; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
 .trust ul { list-style: none; margin: 0 auto; padding: 18px 24px; max-width: 1200px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 0; }
 .trust li { padding: 0 22px; font-size: 14px; color: var(--muted); border-left: 1px solid var(--line); }
 .trust li:first-child { border-left: 0; }
-.trust b { font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--gold); margin-right: 6px; }
+.trust b { font-family: var(--display); font-size: 26px; font-weight: 400; color: var(--gold); margin-right: 6px; }
 @media (max-width: 720px) {
   /* 휴대폰: 사진은 위, 문구는 아래 아이보리 바탕에 (글씨가 사진에 겹치지 않게) */
   .hero { display: block; min-height: 0; }
@@ -79,26 +83,27 @@ img { max-width: 100%; display: block; }
   .trust li { padding: 4px 12px; border-left: 0; flex-basis: 50%; text-align: center; }
 }
 .cat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px; position: relative; }
-.cat-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
-.cat-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cat-card { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px 22px; display: flex; gap: 16px; align-items: center; }
+.cat-icon { width: 52px; height: 52px; border-radius: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .cat-card strong { display: block; font-size: 18px; }
 .cat-card small { color: var(--muted); font-size: 14px; }
 
 /* sections */
-.section { padding-top: 88px; }
+.section { padding-top: 112px; }
 .shop-section { padding-top: 20px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-.section-head h2 { margin: 4px 0 0; font-family: var(--serif); font-size: 32px; font-weight: 800; letter-spacing: -0.3px; }
+.section-head h2 { margin: 4px 0 0; font-family: var(--serif); font-size: 30px; font-weight: 300; letter-spacing: -0.02em; }
 .section-head p { margin: 4px 0 0; color: var(--muted); }
 .more { font-weight: 700; padding: 10px 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.tab { height: 44px; padding: 0 20px; border-radius: 22px; border: 1px solid #d6d3cb; background: #fff; display: inline-flex; align-items: center; font-weight: 500; }
-.tab[aria-current='page'] { background: var(--wedding); border-color: var(--wedding); color: #fff; font-weight: 700; }
+.tab { height: 42px; padding: 0 18px; border-radius: 0; border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; font-weight: 400; font-size: 15px; }
+.tab:hover { border-color: var(--ink); color: var(--ink); }
+.tab[aria-current='page'] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 500; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.empty { background: #fff; border: 1px dashed #c9c5bb; border-radius: 14px; padding: 32px; text-align: center; color: var(--faint); }
+.empty { background: #fff; border: 1px dashed #c9c5bb; border-radius: 0; padding: 32px; text-align: center; color: var(--faint); }
 
 /* post card */
-.post-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.post-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
 .post-card .thumb { height: 160px; position: relative; display: flex; align-items: flex-end; padding: 14px; }
 .post-card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% center; }
 .tag { position: relative; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #fff; }
@@ -107,7 +112,7 @@ img { max-width: 100%; display: block; }
 .post-card p { margin: 0; font-size: 14px; color: var(--muted); }
 
 /* buttons */
-.btn { min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; text-align: center; border: 1px solid transparent; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: 0; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; text-align: center; border: 1px solid transparent; }
 .btn-home { background: var(--home); color: #fff; }
 .btn-home-line { border-color: var(--home); color: var(--home); background: #fff; }
 .btn-trip { background: var(--trip); color: #fff; }
@@ -118,8 +123,8 @@ img { max-width: 100%; display: block; }
 
 /* product / stay boxes */
 .boxes { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
-.item { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.item .thumb-link { flex: 0 0 112px; width: 112px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); display: block; background: var(--bg); transition: transform 0.15s ease, border-color 0.15s ease; }
+.item { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; padding: 18px 20px; border: 1px solid var(--line); border-radius: 0; background: #fff; }
+.item .thumb-link { flex: 0 0 112px; width: 112px; aspect-ratio: 4 / 3; border-radius: 0; overflow: hidden; border: 1px solid var(--line); display: block; background: var(--bg); transition: transform 0.15s ease, border-color 0.15s ease; }
 .item a.thumb-link:hover { transform: translateY(-1px); border-color: var(--ink); }
 .item .thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 @media (max-width: 560px) {
@@ -131,12 +136,12 @@ img { max-width: 100%; display: block; }
 .item .kind { font-size: 12px; font-weight: 700; }
 .item strong { font-size: 17px; }
 .item .stay-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.item .rating { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid var(--trip-tint); border-radius: 999px; background: var(--trip-tint); color: var(--trip); font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.item .rating { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1px solid var(--trip-tint); border-radius: 0; background: var(--trip-tint); color: var(--trip); font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .item .point { font-size: 14px; color: var(--muted); }
 .item .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* flight banner */
-.flight { background: var(--trip); color: #fff; border-radius: 16px; padding: 26px 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+.flight { background: var(--trip); color: #fff; border-radius: 0; padding: 26px 28px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
 .flight h3 { margin: 0; font-size: 22px; }
 .flight p { margin: 4px 0 0; color: #cfe6e2; font-size: 15px; }
 .flight .btn-white { background: #fff; color: var(--trip); }
@@ -144,35 +149,35 @@ img { max-width: 100%; display: block; }
 
 /* article */
 .article-layout { display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start; padding-top: 40px; }
-.article { flex: 999 1 560px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px clamp(20px, 5vw, 56px) 48px; }
-.article h1 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.4; letter-spacing: -0.5px; }
+.article { flex: 999 1 560px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 40px clamp(20px, 5vw, 56px) 48px; }
+.article h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 4vw, 34px); line-height: 1.4; letter-spacing: -0.5px; }
 .crumb { margin: 0 0 12px; font-size: 14px; color: var(--faint); }
 .meta { margin: 12px 0 0; font-size: 14px; color: var(--faint); }
-.notice { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--bg); font-size: 13px; color: var(--muted); }
-.article .cover { margin: 28px 0; width: 100%; height: 320px; object-fit: cover; border-radius: 12px; }
+.notice { margin: 14px 0 0; padding: 10px 14px; border-radius: 0; background: var(--bg); font-size: 13px; color: var(--muted); }
+.article .cover { margin: 28px 0; width: 100%; height: 320px; object-fit: cover; border-radius: 0; }
 .shot-note { font-size: 13px; color: var(--faint); }
 .prose { font-size: 17px; line-height: 1.85; color: #33373d; }
-.prose h2 { margin: 40px 0 12px; font-family: var(--serif); font-weight: 800; font-size: 24px; color: var(--ink); line-height: 1.45; }
+.prose h2 { margin: 40px 0 12px; font-family: var(--serif); font-weight: 500; font-size: 24px; color: var(--ink); line-height: 1.45; }
 .prose h3 { margin: 28px 0 8px; font-size: 19px; color: var(--ink); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 16px 0 24px; display: block; overflow-x: auto; }
 .prose th { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--ink); background: var(--bg); white-space: nowrap; }
 .prose td { padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.prose blockquote { margin: 20px 0; padding: 14px 18px; background: var(--bg); border-radius: 10px; font-size: 15px; }
+.prose blockquote { margin: 20px 0; padding: 14px 18px; background: var(--bg); border-radius: 0; font-size: 15px; }
 .prose blockquote p { margin: 0; }
 .prose a { color: var(--home); text-decoration: underline; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
 .aside { flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; }
-.panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 20px 22px; }
 .panel h2 { margin: 0 0 8px; font-size: 16px; }
 .panel a { display: block; padding: 8px 0; font-size: 15px; }
 .ad { margin: 24px 0; min-height: 90px; }
-.page { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 40px clamp(20px, 5vw, 56px); margin-top: 40px; }
-.page h1 { margin-top: 0; font-family: var(--serif); font-weight: 800; }
+.page { background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 40px clamp(20px, 5vw, 56px); margin-top: 40px; }
+.page h1 { margin-top: 0; font-family: var(--serif); font-weight: 300; }
 
 /* 쿠팡식 상품 목록: 사진 왼쪽, 설명·가격 오른쪽 */
 .plist { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.pcard { display: flex; gap: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-.pcard-img { align-self: flex-start; flex: 0 0 180px; width: 180px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--faint); }
+.pcard { display: flex; gap: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 0; background: #fff; }
+.pcard-img { align-self: flex-start; flex: 0 0 180px; width: 180px; aspect-ratio: 1; border-radius: 0; overflow: hidden; background: var(--bg); display: flex; align-items: center; justify-content: center; color: var(--faint); }
 .pcard-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s ease; }
 .pcard-img:hover img { transform: scale(1.04); }
 .pcard-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -191,7 +196,7 @@ img { max-width: 100%; display: block; }
 /* 신혼여행 구간별 숙소 추가 확인 */
 .legs-lead { margin: 6px 0 14px; color: var(--muted); font-size: 15px; }
 .legs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.leg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.leg { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 0; }
 .leg-no { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--trip); color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 .leg-info { flex: 1 1 160px; display: flex; flex-direction: column; gap: 2px; }
 .leg-info strong { font-size: 17px; }
@@ -202,20 +207,22 @@ img { max-width: 100%; display: block; }
   .site-header .plan-btn { padding: 7px 13px; font-size: 14px; }
   .site-header .nav { order: 3; width: 100%; }
 }
-.plan-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 300px; max-width: calc(100vw - 32px); padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.plan-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; width: 300px; max-width: calc(100vw - 32px); padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 0; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
 .plan-pop[hidden] { display: none; }
-.plan-pop a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; }
+.plan-pop a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 0; }
 .plan-pop a:hover { background: var(--bg); color: inherit; }
 .plan-pop span { display: flex; flex-direction: column; }
 .plan-pop strong { font-size: 16px; }
 .plan-pop small { color: var(--faint); font-size: 13px; }
-.plan-pop em { font-style: normal; font-weight: 700; color: #fff; background: var(--wedding); border-radius: 12px; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
+.plan-pop em { font-style: normal; font-weight: 700; color: #fff; background: var(--wedding); border-radius: 0; padding: 2px 10px; font-size: 13px; white-space: nowrap; }
 .plan-pop a[data-plan-go='home'] em { background: var(--home); }
 .plan-pop a[data-plan-go='trip'] em { background: var(--trip); }
 
 /* 카드 제목도 명조로 */
-.post-card h3 { font-family: var(--serif); font-weight: 800; letter-spacing: -0.2px; }
-.section-head .eyebrow { font-family: var(--script); font-weight: 400; font-size: 26px; letter-spacing: 0; text-transform: none; color: var(--gold) !important; }
+.post-card h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+.section-head .eyebrow { font-family: var(--script); font-style: italic; font-weight: 400; font-size: 26px; letter-spacing: 0; text-transform: none; color: var(--gold) !important; }
 .section-head .eyebrow { text-transform: lowercase; }
 .section-head .eyebrow::first-letter { text-transform: uppercase; }
 .img-wait { padding: 8px; font-size: 13px; color: var(--faint); text-align: center; line-height: 1.4; word-break: keep-all; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

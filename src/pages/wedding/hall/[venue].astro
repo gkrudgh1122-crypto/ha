@@ -34,9 +34,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
             ? <><b>정가 기준</b> 대관비 {hp.rental === 0 ? '무료' : `${won(hp.rental)}~`} · 식대 {hp.meal ? `${won(hp.meal)}~` : '대관비에 포함'}{hp.minGuests !== undefined ? ` · 최소 보증 ${hp.minGuests === 0 ? '없음' : `${hp.minGuests}명`}` : ''}{hp.how && <small>{hp.how}</small>}</>
             : <>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></>}</td></tr>
           <tr><th>상담 예약</th><td>{p.phone
-            ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>📞 {p.phone}</a>
+            ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>{p.phone}</a>
             : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
-          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer">📷 @{ig}</a></td></tr>}
+          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer">@{ig}</a></td></tr>}
           <tr><th>홀 분위기</th><td>{lights.length ? <span class="light-chips">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</span> : <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
@@ -78,34 +78,33 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
 <style>
   .venue { max-width: 760px; }
-  .v-top { margin: 0; display: flex; gap: 8px; font-size: 13px; font-weight: 700; color: var(--wedding); }
+  .v-top { margin: 0; display: flex; gap: 10px; font-size: 13px; font-weight: 500; color: var(--gold); }
   .v-area { color: var(--faint); }
-  .venue h1 { margin: 6px 0 8px; font-size: 34px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.3; }
+  .venue h1 { margin: 10px 0 12px; font-family: var(--serif); font-size: 40px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
   @media (max-width: 640px) { .venue h1 { font-size: 27px; } }
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
-  .v-tel { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--wedding); color: #fff; font-weight: 700; text-decoration: none; }
-  .v-insta { color: #c13584; font-weight: 700; text-decoration: none; }
+  .v-tel { display: inline-block; padding: 8px 16px; background: var(--ink); color: #fff; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; }
+  .v-insta { color: var(--gold); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
   .v-photo-box { position: relative; }
   .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.88); color: #7a6255; font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }
-  .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
+  .v-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; display: block; }
   .v-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--faint); }
-  .venue h1 { background: linear-gradient(120deg, #1d2a24 0%, #2f4a3e 60%, #5b7a5f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .v-lights { margin: 0 0 14px; }
   .light-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-  .lc-bright { background: linear-gradient(135deg, #fffaf0 0%, #fde9c4 100%); color: #8a5a12; border: 1px solid #f1d9a8; }
+  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; font-size: 13px; font-weight: 500; }
+  .lc-bright { background: #fff; color: #7a5e34; border: 1px solid var(--gold-soft); }
   .lc-bright::before { content: '☀'; }
-  .lc-dark { background: linear-gradient(135deg, #3d3a5c 0%, #1e2638 100%); color: #f3eefc; border: 1px solid #2c2f48; }
-  .lc-dark::before { content: '✦'; color: #d8c38a; }
-  .lc-out { background: linear-gradient(135deg, #eef8ea 0%, #cfe8c6 100%); color: #2f5b2a; border: 1px solid #bcdcb1; }
+  .lc-dark { background: var(--ink); color: #f4efe6; border: 1px solid var(--ink); }
+  .lc-dark::before { content: '✦'; color: var(--gold-soft); }
+  .lc-out { background: #fff; color: #4d5a44; border: 1px solid #c9d1bf; }
   .lc-out::before { content: '❀'; }
-  .v-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; border: 1px solid #e4ddcf; border-radius: 16px; overflow: hidden; background: linear-gradient(160deg, #ffffff 0%, #fbf8f2 60%, #f1f4ee 100%); box-shadow: 0 10px 28px -18px rgba(47,74,62,.35); }
-  .v-table th, .v-table td { border-top: 1px solid rgba(47,74,62,.09); padding: 14px 14px; text-align: left; vertical-align: top; }
+  .v-table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: #fff; }
+  .v-table th, .v-table td { border-top: 1px solid var(--line); padding: 16px 14px; text-align: left; vertical-align: top; }
   .v-table tr:first-child th, .v-table tr:first-child td { border-top: 0; }
-  .v-table th { width: 150px; color: #4f6357; font-weight: 700; font-size: 14px; background: linear-gradient(90deg, rgba(227,232,224,.85) 0%, rgba(227,232,224,.25) 100%); }
-  .v-tel { background: linear-gradient(135deg, #2f4a3e 0%, #456b58 100%) !important; }
+  .v-table th { width: 150px; color: var(--muted); font-weight: 500; font-size: 14px; background: transparent; }
+  .v-tel { display: inline-block; padding: 8px 16px; background: var(--ink); color: #fff; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; }
   .v-table small { color: var(--faint); margin-left: 6px; }
   .stars { color: #d49a2a; letter-spacing: 1px; }
   .tbd { color: var(--faint); }
