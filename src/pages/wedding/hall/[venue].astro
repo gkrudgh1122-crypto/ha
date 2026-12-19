@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { allHalls, factLabels, mapLink, instaOf, type FactKey } from '../../../data/directory';
 import { url } from '../../../data/site';
+import InstagramIcon from '../../../components/InstagramIcon.astro';
 
 export function getStaticPaths() {
   return allHalls().map((h) => ({ params: { venue: h.slug }, props: h }));
@@ -36,7 +37,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>{p.phone}</a>
             : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
-          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer">@{ig}</a></td></tr>}
+          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>@{ig}</span></a></td></tr>}
           <tr><th>홀 분위기</th><td>{lights.length ? <span class="light-chips">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</span> : <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
@@ -84,7 +85,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .v-desc { color: var(--muted); margin: 0 0 24px; }
   .v-photo { margin: 0 0 24px; }
   .v-tel { display: inline-block; padding: 8px 18px; background: var(--accent); color: #fff; font-weight: 600; letter-spacing: 0.02em; text-decoration: none; border-radius: 999px; }
-  .v-insta { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .v-insta { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--accent-soft); color: var(--accent); font-weight: 700; text-decoration: none; }
+  .v-insta :global(svg) { flex: none; }
+  .v-insta:hover { color: var(--accent); border-color: var(--accent); }
   .v-photo-box { position: relative; }
   .v-badge { position: absolute; left: 12px; top: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--accent); font-size: 11px; font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   .v-halls { margin: -16px 0 20px; font-size: 15px; color: var(--muted); }

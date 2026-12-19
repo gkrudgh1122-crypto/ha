@@ -3,6 +3,7 @@ title: "신혼 혼수 40품목 가성비 상품 모음"
 description: "대형가전부터 가구·주방용품까지 신혼부부가 많이 사는 혼수 40품목의 가성비 상품을 품목별로 모았어요."
 category: home
 date: 2026-12-17
+image: images/posts/budget-home-catalog.jpg
 products: []
 ---
 

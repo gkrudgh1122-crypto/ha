@@ -4,6 +4,7 @@ description: "호텔, 컨벤션, 하우스, 채플, 야외, 공공예식장의 �
 category: wedding
 sub: hall
 date: 2026-12-15
+image: images/posts/wedding-hall-guide.jpg
 ---
 
 결혼식장은 결혼 준비에서 가장 먼저, 가장 크게 결정하는 부분이에요. 날짜와 장소가 정해져야 스드메와 나머지 일정을 맞출 수 있거든요.

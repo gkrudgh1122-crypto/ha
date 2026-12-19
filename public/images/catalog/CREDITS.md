@@ -103,3 +103,7 @@
 | `cancun-cover.jpg` | https://www.pexels.com/photo/20210498/ |
 | `hawaii-cover.jpg` | https://www.pexels.com/photo/28134951/ |
 | `europe-cover.jpg` | https://www.pexels.com/photo/28937070/ |
+
+## 2026-12-19 빈 사진 칸에 새로 넣은 글 대표 사진 (public/images/posts)
+
+가이드 글 13편의 빈 카드 사진 칸에 Pexels License 사진 13장을 새로 넣었어요. 파일별 사용처·작성자·원본 링크는 `public/images/posts/CREDITS.md`에 정리해 두었어요.

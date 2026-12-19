@@ -4,6 +4,7 @@ description: "스드메가 무엇인지, 패키지와 개별 계약의 차이, �
 category: wedding
 sub: sdm
 date: 2026-12-15
+image: images/posts/sdm-guide.jpg
 ---
 
 결혼식장을 정했다면 다음은 스드메예요. 스드메는 **스**튜디오 촬영, **드**레스, **메**이크업을 줄여 부르는 말이에요.
