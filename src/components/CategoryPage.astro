@@ -36,6 +36,18 @@ const subTitle = part ? (sdmPartMeta[part]?.desc ?? c.desc) : sub ? weddingSubMe
 const metaDesc = part ? (sdmPartMeta[part]?.meta ?? `${c.label}: ${c.desc}`) : sub ? weddingSubMeta[sub].meta : `${c.label}: ${c.desc}`;
 const snapGroup = sub === 'sdm' && part === 'snap' ? sdmGroups.find((g) => g.id === 'snap') : undefined;
 const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) => [t.id, snapGroup?.items.filter((p) => p.snapType === t.id).length ?? 0]));
+// 목록 검색창: 웨딩홀·스드메 목록에서만 보여요 (톤·모양은 Directory 의 dir-search 하나로 통일)
+const sdmSearchPlaceholder: Record<string, string> = {
+  studio: '스튜디오 이름·지역·키워드로 검색 (예: 강남, 서초, 프라이빗)',
+  dress: '드레스 샵 이름·지역·키워드로 검색 (예: 청담, 논현, 수입, 자체 제작)',
+  makeup: '메이크업 샵 이름·지역·키워드로 검색 (예: 청담, 강남, 헤어)',
+  snap: '스냅 업체명·지역·분류로 검색 (예: 본식스냅, 웨딩스냅, 서울, 야외)',
+};
+const dirSearch = sub === 'hall'
+  ? { placeholder: '웨딩홀 이름·지역으로 검색 (예: 아펠가모, 강남, 밝은 홀, 야외)', label: '웨딩홀 검색' }
+  : sub === 'sdm'
+  ? { placeholder: (part && sdmSearchPlaceholder[part]) ?? '스드메 업체명·지역·분류로 검색 (예: 스튜디오, 드레스, 강남, 청담)', label: '스드메 업체 검색' }
+  : undefined;
 ---
 <Base title={title} description={metaDesc} current={category}>
   <div class="wrap">
@@ -102,7 +114,7 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
           <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
         </>
       )}
-      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} />}
+      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} search={dirSearch} />}
       {dir && !part && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {category === 'home' && <HomeShop />}
       {category === 'home' && posts.length > 0 && <h2 style="margin:40px 0 16px;font-size:22px">혼수 가이드</h2>}
@@ -137,7 +149,11 @@ const snapCounts: Record<string, number> = Object.fromEntries(snapTypes.map((t) 
         b.setAttribute('aria-pressed', String(on));
       });
     };
-    snapBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.snapFilter!)));
+    snapBtns.forEach((b) => b.addEventListener('click', () => {
+      apply(b.dataset.snapFilter!);
+      // 분류를 바꾸면 검색 결과 수도 함께 다시 세도록 검색창에 알려요
+      document.querySelector<HTMLInputElement>('[data-dir-search]')?.dispatchEvent(new Event('input', { bubbles: true }));
+    }));
   }
 </script>
 </Base>

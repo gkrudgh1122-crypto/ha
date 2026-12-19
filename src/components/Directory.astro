@@ -16,8 +16,10 @@ interface Props {
   flat?: boolean;
   // flat 일 때 그룹마다 보여 줄 업체 번호(0부터). 비우면 그룹의 모든 업체. 담기·상세 주소 번호가 원래 순서와 맞아요
   picks?: Record<string, number>;
+  // 실시간 검색창의 안내 문구·라벨. 비우면 검색창을 숨겨요
+  search?: { placeholder: string; label: string };
 }
-const { groups, priceNote, detailBase, hideNav, cart, flat, picks } = Astro.props;
+const { groups, priceNote, detailBase, hideNav, cart, flat, picks, search } = Astro.props;
 type Entry = { g: Group; p: Group['items'][number]; i: number };
 const sections: { id: string; title: string; note?: string; empty: boolean; entries: Entry[] }[] = flat
   ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => (picks && g.id in picks ? [{ g, p: g.items[picks[g.id]], i: picks[g.id] }] : g.items.map((p, i) => ({ g, p, i })))) }]
@@ -36,11 +38,11 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
     </nav>
   )}
-  {detailBase && !flat && (
+  {search && !flat && (
     <div class="dir-search" role="search">
       <label class="dir-search-box">
         <svg class="dir-search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" data-dir-search placeholder="웨딩홀 이름·지역으로 검색 (예: 아펠가모, 강남, 밝은 홀, 야외)" aria-label="웨딩홀 검색" autocomplete="off" />
+        <input type="search" data-dir-search placeholder={search.placeholder} aria-label={search.label} autocomplete="off" />
         <button type="button" class="dir-search-clear" data-dir-search-clear hidden aria-label="검색어 지우기">✕</button>
       </label>
       <p class="dir-search-count" data-dir-search-count aria-live="polite" hidden></p>
@@ -158,30 +160,30 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   }));
   paint();
 
-  // 웨딩홀 검색: 이름·지역·홀 분위기·설명에 검색어가 모두 들어간 카드만 보여요
-  const search = document.querySelector<HTMLInputElement>('[data-dir-search]');
-  if (search) {
+  // 목록 검색: 업체 이름·지역·분류·분위기·설명에 검색어가 모두 들어간 카드만 보여요
+  const searchInput = document.querySelector<HTMLInputElement>('[data-dir-search]');
+  if (searchInput) {
     const clear = document.querySelector<HTMLButtonElement>('[data-dir-search-clear]')!;
     const count = document.querySelector<HTMLElement>('[data-dir-search-count]')!;
     const cards = [...document.querySelectorAll<HTMLElement>('.dir-card[data-search-text]')];
     const groups = [...document.querySelectorAll<HTMLElement>('.dir-group')];
     const norm = (t: string) => t.toLowerCase().replace(/\s+/g, '');
     const run = () => {
-      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+      const words = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
       let n = 0;
       cards.forEach((c) => {
         const text = norm(c.dataset.searchText ?? '');
         const ok = words.every((w) => text.includes(w));
         c.classList.toggle('is-search-hidden', !ok);
-        if (ok) n++;
+        if (ok && !c.hidden) n++;
       });
-      groups.forEach((g) => g.classList.toggle('is-search-hidden', words.length > 0 && !g.querySelector('.dir-card:not(.is-search-hidden)')));
+      groups.forEach((g) => g.classList.toggle('is-search-hidden', words.length > 0 && !g.querySelector('.dir-card:not(.is-search-hidden):not([hidden])')));
       clear.hidden = words.length === 0;
       count.hidden = words.length === 0;
       count.textContent = n ? `검색 결과 ${n}곳` : '검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.';
     };
-    search.addEventListener('input', run);
-    clear.addEventListener('click', () => { search.value = ''; run(); search.focus(); });
+    searchInput.addEventListener('input', run);
+    clear.addEventListener('click', () => { searchInput.value = ''; run(); searchInput.focus(); });
   }
 </script>
 
@@ -274,8 +276,8 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-tel { flex-basis: 100%; color: #fff; background: var(--accent); padding: 11px 12px; text-align: center; letter-spacing: 0.02em; font-weight: 600; border-radius: 999px; }
   .dir-map { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
   .dir-insta { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--accent-soft); color: var(--accent); font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
-  .dir-insta :global(svg) { flex: none; }
+  .dir-insta :global(svg), .dir-insta-main :global(svg) { flex: none; }
   .dir-insta:hover { color: var(--accent); border-color: var(--accent); background: linear-gradient(135deg, #fbdbe8, #ece1fa); }
-  .dir-insta-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(120deg, var(--accent) 0%, var(--accent-3) 55%, var(--accent-2) 100%); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 14px rgba(184, 69, 111, .24); text-decoration: none; }
-  .dir-insta-main:hover { color: #fff; filter: brightness(1.06); }
+  .dir-tel.dir-insta-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(120deg, var(--accent) 0%, var(--accent-3) 55%, var(--accent-2) 100%); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 14px rgba(184, 69, 111, .24); text-decoration: none; }
+  .dir-tel.dir-insta-main:hover { color: #fff; filter: brightness(1.06); }
 </style>
