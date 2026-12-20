@@ -1,0 +1,94 @@
+---
+import type { HallCard } from '../data/halls';
+
+interface Props {
+  hall: HallCard;
+}
+const { hall: h } = Astro.props;
+const won = (n?: number) => (n && n > 0 ? `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만` : '');
+const initial = h.name.trim().slice(0, 1) || '♡';
+const meta = [h.station, h.district].filter(Boolean).join(' · ');
+---
+<article
+  class="hall-row"
+  data-hall-card
+  data-slug={h.slug}
+  data-wish-key={h.wishKey}
+  data-sido={h.sido}
+  data-sigungu={h.sigungu}
+  data-forms={h.forms.join(',')}
+  data-lights={h.lightTones.join(',')}
+  data-guests={h.guests ?? ''}
+  data-search={h.search}
+>
+  <a class="hr-thumb" href={h.href} tabindex="-1" aria-hidden="true">
+    <span class="hr-ph">{initial}</span>
+  </a>
+  <div class="hr-main">
+    <h3 class="hr-name"><a href={h.href}>{h.name}</a></h3>
+    <p class="hr-meta">
+      {h.station && <><span class="hr-station">{h.station}</span><span aria-hidden="true"> · </span></>}
+      <span>{h.district}</span>
+    </p>
+    <div class="hr-tags">
+      {h.type && <span class="htag htag-type">{h.type}</span>}
+      {h.lights.map((l) => <span class={`htag htag-light lc-${l.tone}`}>{l.label}</span>)}
+      {h.guests !== undefined && <span class="htag htag-guest">보증 {h.guests}명</span>}
+      {h.capacity && <span class="htag htag-cap">수용 {h.capacity}</span>}
+    </div>
+    <p
+      class="hr-price"
+      title={h.priceSource ? `출처: ${h.priceSource}${h.priceAt ? ` · ${h.priceAt}` : ''} · 상담 시 달라질 수 있어요` : '상담 시 달라질 수 있어요'}
+    >
+      {h.meal !== undefined ? (h.meal > 0 ? `식대 ${won(h.meal)}~` : '식대 대관비 포함') : '식대 상담 시 확인'}
+      <span aria-hidden="true"> · </span>
+      {h.rental !== undefined ? (h.rental === 0 ? '대관료 무료' : `대관 ${won(h.rental)}~`) : '대관 상담 시 확인'}
+    </p>
+  </div>
+  <button type="button" class="hr-heart" data-wish-btn data-wish-key={h.wishKey} data-name={h.name} aria-pressed="false" aria-label={`${h.name} 찜하기`}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4.8 15.8 4.8 10.4A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.9c0 5.4-7.2 9.9-7.2 9.9Z"/></svg>
+  </button>
+</article>
+
+<style>
+  .hall-row { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-sm); transition: border-color .15s ease, box-shadow .15s ease; }
+  .hall-row:hover { border-color: var(--accent-soft); box-shadow: var(--shadow); }
+  .hr-thumb { flex: none; width: 76px; height: 76px; border-radius: 16px; background: linear-gradient(135deg, #fde7f1 0%, #f1e7fb 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .hr-ph { font-size: 27px; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; line-height: 1; }
+  .hr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .hr-name { margin: 0; font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hr-name a { color: inherit; }
+  .hr-name a:hover { color: var(--accent); }
+  /* 카드 어디를 눌러도 상세 페이지로 가요 (하트 버튼은 그 위에 있어요) */
+  .hr-name a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .hr-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .hr-station { color: var(--accent); font-weight: 600; }
+  .hr-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .htag { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+  .htag-type { background: var(--paper); color: var(--accent); border: 1px solid var(--accent-soft); }
+  .htag-light.lc-bright { background: #fff7fa; color: #a3527a; border: 1px solid var(--accent-soft); }
+  .htag-light.lc-bright::before { content: '☀'; }
+  .htag-light.lc-dark { background: #3a3044; color: #fbeff6; border: 1px solid #3a3044; }
+  .htag-light.lc-dark::before { content: '✦'; color: var(--accent-soft); }
+  .htag-light.lc-out { background: #fbf7ff; color: #7c55b8; border: 1px solid var(--lilac-soft); }
+  .htag-light.lc-out::before { content: '❀'; }
+  .htag-guest { background: var(--lilac-tint); color: var(--accent-2); border: 1px solid var(--lilac-soft); }
+  .htag-cap { background: #f6f6fb; color: var(--muted); border: 1px solid var(--line); }
+  .hr-price { margin: 1px 0 0; font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hr-heart { position: relative; z-index: 2; flex: none; width: 38px; height: 38px; margin: -2px -2px 0 0; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease, transform .1s ease; }
+  .hr-heart:hover { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); }
+  .hr-heart:active { transform: scale(.94); }
+  .hr-heart[aria-pressed='true'] { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-tint); }
+  .hr-heart[aria-pressed='true'] svg { fill: currentColor; }
+  @media (min-width: 1024px) {
+    .hall-row { padding: 14px; gap: 14px; border-radius: 20px; }
+    .hr-thumb { width: 88px; height: 88px; border-radius: 18px; }
+    .hr-ph { font-size: 30px; }
+    .hr-name { font-size: 17px; }
+    .hr-meta { font-size: 13px; }
+    .htag { font-size: 11.5px; padding: 2px 8px; }
+    .hr-price { font-size: 12px; }
+    .hr-heart { width: 42px; height: 42px; }
+  }
+</style>

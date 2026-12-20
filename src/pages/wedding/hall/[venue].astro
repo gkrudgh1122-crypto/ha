@@ -7,7 +7,7 @@ import InstagramIcon from '../../../components/InstagramIcon.astro';
 export function getStaticPaths() {
   return allHalls().map((h) => ({ params: { venue: h.slug }, props: h }));
 }
-const { group, place: p } = Astro.props;
+const { group, place: p, slug } = Astro.props;
 const keys = Object.keys(factLabels) as FactKey[];
 const TBD = '상담 시 확인';
 const hp = p.hallPrice;
@@ -68,6 +68,9 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
       </ul>
 
       <p class="v-links">
+        <button type="button" class="btn v-cart" data-venue-cart data-cart-key={`hall:${slug}`} data-cart-name={p.name} aria-pressed="false">
+          <span class="vc-off">＋ 예상 비용에 담기</span><span class="vc-on">✓ 담겼어요 · 빼기</span>
+        </button>
         {p.site && <a class="btn btn-trip-line" href={p.site} target="_blank" rel="noopener noreferrer">공식 홈페이지 보기 →</a>}
         <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">지도에서 위치·후기 보기 →</a>
         <a href={url('wedding/hall/')}>← 결혼식장 목록으로</a>
@@ -75,6 +78,29 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
     </div>
   </div>
 </Base>
+
+<script>
+  import { readCart, writeCart } from '../../../scripts/cartStore';
+  const btn = document.querySelector<HTMLButtonElement>('[data-venue-cart]');
+  if (btn) {
+    const key = btn.dataset.cartKey!;
+    const name = btn.dataset.cartName!;
+    const paint = () => {
+      const on = readCart().hall?.key === key;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    };
+    btn.addEventListener('click', () => {
+      const cart = readCart();
+      if (cart.hall?.key === key) delete cart.hall;
+      else cart.hall = { key, name };
+      writeCart(cart);
+      paint();
+    });
+    paint();
+    window.addEventListener('lifenote-cart', paint);
+  }
+</script>
 
 <style>
   .venue { max-width: 760px; }
@@ -114,5 +140,11 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
   .venue h2 { font-size: 20px; }
   .v-check { padding-left: 20px; line-height: 1.9; }
   .v-links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .v-cart { background: var(--accent); color: #fff; border: 1px solid var(--accent); cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; }
+  .v-cart:hover { filter: brightness(1.05); color: #fff; }
+  .v-cart .vc-on { display: none; }
+  .v-cart.is-on { background: #fff; color: var(--accent); border-color: var(--accent); }
+  .v-cart.is-on .vc-on { display: inline; }
+  .v-cart.is-on .vc-off { display: none; }
   @media (max-width: 560px) { .v-table th { width: 108px; } }
 </style>

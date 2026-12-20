@@ -4,6 +4,7 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
+import HallExplorer from './HallExplorer.astro';
 import { hallGroups, sdmGroups, sdmParts, giftGroups, suitGroups, ringGroups, hanbokGroups, hallCost, sdmCost, suitCost, ringCost, snapTypes } from '../data/directory';
 import CostBox from './CostBox.astro';
 import CostCart from './CostCart.astro';
@@ -55,8 +56,8 @@ const dirSearch = sub === 'hall'
       {category !== 'home' && <div class="section-head">
         <div>
           <span class="eyebrow">{c.en}</span>
-          <h1 style="margin:4px 0 0;font-size:36px;font-family:var(--sans);font-weight:800;letter-spacing:-0.03em">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
-          <p>{subTitle}</p>
+          <h1 class="cat-title">{partLabel ?? (sub ? weddingSubs[sub] : c.label)}</h1>
+          <p class="cat-sub">{subTitle}</p>
         </div>
       </div>}
       {category === 'wedding' && (
@@ -87,12 +88,7 @@ const dirSearch = sub === 'hall'
         </>
       )}
       {category === 'honeymoon' && <div style="margin-bottom:24px"><FlightBanner /></div>}
-      {sub === 'hall' && (
-        <div class="hall-alert">
-          <strong>식장 비용은 연도·시즌마다 달라요. 정확한 금액은 꼭 상담으로 확인하세요!</strong>
-          <span>대관료·식대는 같은 식장이라도 해마다, 날짜·시간대·보증인원에 따라 바뀌어요. 아래 각 식장의 상담 예약 전화나 네이버 지도로 문의하세요.</span>
-        </div>
-      )}
+      {sub === 'hall' && <HallExplorer />}
       {sub === 'cost' && (
         <>
           <CostCart />
@@ -114,7 +110,13 @@ const dirSearch = sub === 'hall'
           <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
         </>
       )}
-      {dir && <Directory groups={dir.groups} priceNote={dir.note} detailBase={sub === 'hall' ? 'wedding/hall/' : undefined} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} search={dirSearch} />}
+      {dir && sub !== 'hall' && <Directory groups={dir.groups} priceNote={dir.note} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} search={dirSearch} />}
+      {sub === 'hall' && (
+        <div class="hall-alert hall-alert-after">
+          <strong>식장 비용은 연도·시즌마다 달라요. 정확한 금액은 꼭 상담으로 확인하세요!</strong>
+          <span>대관료·식대는 같은 식장이라도 해마다, 날짜·시간대·보증인원에 따라 바뀌어요. 각 식장 상세 페이지의 상담 예약 전화나 지도 링크로 문의하세요.</span>
+        </div>
+      )}
       {dir && !part && posts.length > 0 && <h2 style="margin:48px 0 16px;font-size:24px">관련 글</h2>}
       {category === 'home' && <HomeShop />}
       {category === 'home' && posts.length > 0 && <h2 style="margin:40px 0 16px;font-size:22px">혼수 가이드</h2>}
@@ -159,9 +161,19 @@ const dirSearch = sub === 'hall'
 </Base>
 
 <style>
+  .section { padding-top: clamp(20px, 3.5vw, 48px); }
+  .cat-title { margin: 4px 0 0; font-family: var(--sans); font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .cat-sub { margin: 6px 0 0; color: var(--muted); }
   .hall-alert { margin: 0 0 24px; padding: 16px 20px; background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: var(--radius); display: flex; flex-direction: column; gap: 4px; }
-  .hall-alert strong { font-family: var(--sans); font-weight: 700; font-size: 17px; color: var(--ink); }
-  .hall-alert span { font-size: 14px; color: var(--muted); }
+  .hall-alert-after { margin: 36px 0 0; }
+  .hall-alert strong { font-family: var(--sans); font-weight: 700; font-size: 16px; color: var(--ink); }
+  .hall-alert span { font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 720px) {
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; -webkit-overflow-scrolling: touch; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs .tab { flex: none; height: 38px; padding: 0 14px; font-size: 14px; }
+    .section-head h2, .section-head h1 { font-size: 28px; }
+  }
   .sdm-tabs { margin-top: -12px; }
   .sdm-tabs .tab { height: 38px; padding: 0 16px; font-size: 15px; background: var(--lilac-tint); border-color: transparent; }
   .sdm-tabs .tab[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: #fff; }

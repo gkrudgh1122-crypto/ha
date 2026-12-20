@@ -1,0 +1,557 @@
+---
+import { hallCards, sidoOptions, sigunguOptions, formOptions, lightOptions, guestBuckets, hallCount } from '../data/halls';
+import HallRow from './HallRow.astro';
+
+// 지도·비교함 스크립트에 넘기는 데이터 (99곳)
+const clientData = hallCards.map((h) => ({
+  slug: h.slug,
+  wishKey: h.wishKey,
+  href: h.href,
+  name: h.name,
+  sido: h.sido,
+  sigungu: h.sigungu,
+  district: h.district,
+  station: h.station ?? '',
+  type: h.type,
+  forms: h.forms,
+  lights: h.lights.map((l) => l.label),
+  tones: h.lightTones,
+  guests: h.guests ?? null,
+  capacity: h.capacity ?? '',
+  meal: h.meal ?? null,
+  rental: h.rental ?? null,
+  priceSource: h.priceSource ?? '',
+  priceAt: h.priceAt ?? '',
+  phone: h.phone ?? '',
+  lat: h.lat,
+  lng: h.lng,
+}));
+const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
+---
+<div class="hall-explorer" data-he data-view="split">
+  <div class="he-search" role="search">
+    <label class="he-search-box">
+      <svg class="he-search-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      <input type="search" data-he-search placeholder="웨딩홀 이름·지역·역으로 검색" title="예: 아펠가모, 강남, 밝은 홀, 야외" aria-label="웨딩홀 검색" autocomplete="off" />
+      <button type="button" class="he-search-clear" data-he-clear hidden aria-label="검색어 지우기">✕</button>
+    </label>
+  </div>
+
+  <div class="he-sticky" data-he-sticky>
+    <div class="he-filters-wrap">
+      <button type="button" class="he-fnav" data-he-fscroll="-1" aria-label="필터 왼쪽으로 밀기" hidden>‹</button>
+      <div class="he-filters" data-he-filters role="group" aria-label="웨딩홀 필터">
+        <button type="button" class="fchip is-on" data-fgroup="all" data-fval="all" aria-pressed="true">전체</button>
+        <span class="fsep" aria-hidden="true"></span>
+        <span class="flabel" aria-hidden="true">지역</span>
+        {sidoOptions.map((s) => <button type="button" class="fchip" data-fgroup="sido" data-fval={s} aria-pressed="false">{s}</button>)}
+        {sigunguOptions.map((sg) => (
+          <button type="button" class="fchip" data-fgroup="sigungu" data-fval={sg.value} data-sidos={sg.sidos.join(',')} aria-pressed="false">{sg.value}</button>
+        ))}
+        <span class="fsep" aria-hidden="true"></span>
+        <span class="flabel" aria-hidden="true">형태</span>
+        {formOptions.map((f) => <button type="button" class="fchip" data-fgroup="form" data-fval={f.value} aria-pressed="false">{f.label}</button>)}
+        <span class="fsep" aria-hidden="true"></span>
+        <span class="flabel" aria-hidden="true">분위기</span>
+        {lightOptions.map((l) => <button type="button" class="fchip" data-fgroup="light" data-fval={l.value} aria-pressed="false">{l.label}</button>)}
+        <span class="fsep" aria-hidden="true"></span>
+        <span class="flabel" aria-hidden="true">하객 수</span>
+        {guestBuckets.map((g) => <button type="button" class="fchip" data-fgroup="guests" data-fval={g.value} aria-pressed="false">{g.label}</button>)}
+        <span class="fsep" aria-hidden="true"></span>
+        <button type="button" class="fchip fchip-wish" data-fgroup="wish" data-fval="on" aria-pressed="false">♥ 찜한 곳</button>
+      </div>
+      <button type="button" class="he-fnav" data-he-fscroll="1" aria-label="필터 오른쪽으로 밀기" hidden>›</button>
+    </div>
+    <div class="he-bar">
+      <p class="he-count" aria-live="polite">총 <b data-he-count>{hallCount}</b>곳</p>
+      <div class="he-view" role="group" aria-label="보기 방식">
+        <button type="button" class="he-vbtn is-on" data-he-view-btn="list" aria-pressed="true">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16" /></svg>목록
+        </button>
+        <button type="button" class="he-vbtn" data-he-view-btn="map" aria-pressed="false">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.3 6-10.2A6 6 0 0 0 6 10.8C6 15.7 12 21 12 21Z" /><circle cx="12" cy="10.6" r="2.1" /></svg>지도
+        </button>
+        <button type="button" class="he-vbtn he-vbtn-split" data-he-view-btn="split" aria-pressed="false">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M12 4v16" /></svg>나란히
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="he-body">
+    <div class="he-list" data-he-list>
+      {hallCards.map((h) => <HallRow hall={h} />)}
+      <p class="he-empty" data-he-empty hidden>조건에 맞는 웨딩홀이 없어요. 검색어나 필터를 바꿔 보세요.</p>
+    </div>
+    <div class="he-map-wrap" data-he-map-wrap>
+      <div class="he-map" id="hall-map" data-he-map role="region" aria-label="웨딩홀 위치 지도"></div>
+      <p class="he-map-note">지도 위치는 참고용이에요 · 마커를 누르면 식장 정보와 상세 링크가 보여요.</p>
+    </div>
+  </div>
+
+  <div class="he-compare" data-he-compare hidden>
+    <p class="he-compare-txt">찜한 웨딩홀 <b data-he-wish-n>0</b>곳</p>
+    <button type="button" class="he-compare-btn" data-he-compare-open>비교하기</button>
+  </div>
+
+  <div class="he-sheet" data-he-sheet hidden>
+    <div class="he-sheet-dim" data-he-sheet-close></div>
+    <section class="he-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="he-sheet-title" tabindex="-1">
+      <header class="he-sheet-head">
+        <h2 id="he-sheet-title">웨딩홀 비교함</h2>
+        <button type="button" class="he-sheet-x" data-he-sheet-close aria-label="비교함 닫기">✕</button>
+      </header>
+      <div class="he-sheet-body" data-he-compare-body></div>
+      <p class="he-sheet-note">찜한 웨딩홀은 이 기기 브라우저에만 저장돼요. 식대·대관료는 공개 정가 기준이며 상담 시 달라질 수 있어요.</p>
+    </section>
+  </div>
+</div>
+
+<script is:inline type="application/json" id="he-data" set:html={dataJson}></script>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import { readWish } from '../scripts/wishStore';
+  import { readCart, writeCart } from '../scripts/cartStore';
+
+  interface HallInfo {
+    slug: string; wishKey: string; href: string; name: string; sido: string; sigungu: string; district: string; station: string;
+    type: string; forms: string[]; lights: string[]; tones: string[]; guests: number | null; capacity: string;
+    meal: number | null; rental: number | null; priceSource: string; priceAt: string; phone: string; lat: number; lng: number;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-he]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const dataEl = document.getElementById('he-data');
+    let info: HallInfo[] = [];
+    try { info = JSON.parse(dataEl?.textContent || '[]'); } catch { info = []; }
+
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-hall-card]')];
+    const countEl = root.querySelector<HTMLElement>('[data-he-count]')!;
+    const emptyEl = root.querySelector<HTMLElement>('[data-he-empty]')!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('.fchip')];
+    const viewBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-he-view-btn]')];
+    const mapEl = root.querySelector<HTMLElement>('[data-he-map]')!;
+    const sticky = root.querySelector<HTMLElement>('[data-he-sticky]')!;
+    const searchInput = root.querySelector<HTMLInputElement>('[data-he-search]')!;
+    const searchClear = root.querySelector<HTMLButtonElement>('[data-he-clear]')!;
+    const compareBar = root.querySelector<HTMLElement>('[data-he-compare]')!;
+    const wishN = root.querySelector<HTMLElement>('[data-he-wish-n]')!;
+    const sheet = root.querySelector<HTMLElement>('[data-he-sheet]')!;
+    const compareBody = root.querySelector<HTMLElement>('[data-he-compare-body]')!;
+    const compareOpen = root.querySelector<HTMLButtonElement>('[data-he-compare-open]')!;
+
+    const state = {
+      sido: new Set<string>(), sigungu: new Set<string>(), form: new Set<string>(), light: new Set<string>(),
+      guests: new Set<string>(), wish: false, q: '',
+    };
+    const filterScroll = root.querySelector<HTMLElement>('[data-he-filters]')!;
+    const filterNavs = [...root.querySelectorAll<HTMLButtonElement>('[data-he-fscroll]')];
+    const buckets: Record<string, { min: number; max: number }> = {
+      g100: { min: 0, max: 100 }, g200: { min: 100, max: 200 }, g300: { min: 200, max: 300 }, g300p: { min: 300, max: 99999 },
+    };
+    const norm = (t: string) => t.toLowerCase().replace(/\s+/g, '');
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+    const won = (n: number | null) => (n && n > 0 ? `${(n / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}만 원` : '');
+
+    let visibleSlugs = new Set<string>();
+    let map: L.Map | null = null;
+    const layers = new Map<string, L.CircleMarker>();
+
+    // ---- 필터 칩 ----
+    const activeFilterCount = () => state.sido.size + state.sigungu.size + state.form.size + state.light.size + state.guests.size + (state.wish ? 1 : 0);
+    function syncChips() {
+      const any = activeFilterCount() > 0;
+      for (const chip of chips) {
+        const g = chip.dataset.fgroup!;
+        const v = chip.dataset.fval!;
+        let on = false;
+        if (g === 'all') on = !any;
+        else if (g === 'wish') on = state.wish;
+        else on = (state as unknown as Record<string, Set<string>>)[g]?.has(v) ?? false;
+        chip.classList.toggle('is-on', on);
+        chip.setAttribute('aria-pressed', String(on));
+        if (g === 'sigungu') {
+          const sidos = (chip.dataset.sidos || '').split(',').filter(Boolean);
+          chip.hidden = state.sido.size > 0 && !sidos.some((s) => state.sido.has(s));
+        }
+      }
+      updateFilterNav();
+    }
+    const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function updateFilterNav() {
+      const max = filterScroll.scrollWidth - filterScroll.clientWidth;
+      const show = max > 2 && canHover();
+      for (const b of filterNavs) {
+        const dir = Number(b.dataset.heFscroll);
+        b.hidden = !show || (dir < 0 ? filterScroll.scrollLeft <= 2 : filterScroll.scrollLeft >= max - 2);
+      }
+    }
+    for (const b of filterNavs) {
+      b.addEventListener('click', () => filterScroll.scrollBy({ left: Number(b.dataset.heFscroll) * Math.max(240, filterScroll.clientWidth * 0.7), behavior: 'smooth' }));
+    }
+    filterScroll.addEventListener('scroll', updateFilterNav, { passive: true });
+    window.addEventListener('resize', updateFilterNav);
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        const g = chip.dataset.fgroup!;
+        const v = chip.dataset.fval!;
+        if (g === 'all') {
+          state.sido.clear(); state.sigungu.clear(); state.form.clear(); state.light.clear(); state.guests.clear(); state.wish = false;
+        } else if (g === 'wish') {
+          state.wish = !state.wish;
+        } else {
+          const set = (state as unknown as Record<string, Set<string>>)[g];
+          if (!set) return;
+          if (set.has(v)) set.delete(v); else set.add(v);
+          if (g === 'sido') {
+            for (const sg of [...state.sigungu]) {
+              const c = chips.find((x) => x.dataset.fgroup === 'sigungu' && x.dataset.fval === sg);
+              const sidos = (c?.dataset.sidos || '').split(',').filter(Boolean);
+              if (state.sido.size > 0 && !sidos.some((s) => state.sido.has(s))) state.sigungu.delete(sg);
+            }
+          } else if (g === 'sigungu' && state.sido.size > 0) {
+            const c = chips.find((x) => x.dataset.fgroup === 'sigungu' && x.dataset.fval === v);
+            const sidos = (c?.dataset.sidos || '').split(',').filter(Boolean);
+            if (sidos.length && !sidos.some((s) => state.sido.has(s))) state.sido.clear();
+          }
+        }
+        syncChips();
+        apply();
+      });
+    }
+
+    // ---- 검색 ----
+    searchInput.addEventListener('input', () => {
+      state.q = searchInput.value;
+      searchClear.hidden = state.q.trim() === '';
+      apply();
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = ''; state.q = ''; searchClear.hidden = true; apply(); searchInput.focus();
+    });
+
+    // ---- 목록 필터링 + 결과 수 ----
+    function matches(card: HTMLElement, wish: string[]): boolean {
+      const d = card.dataset;
+      if (state.sido.size && !state.sido.has(d.sido || '')) return false;
+      if (state.sigungu.size && !state.sigungu.has(d.sigungu || '')) return false;
+      if (state.form.size) {
+        const forms = (d.forms || '').split(',').filter(Boolean);
+        if (!forms.some((f) => state.form.has(f))) return false;
+      }
+      if (state.light.size) {
+        const lights = (d.lights || '').split(',').filter(Boolean);
+        if (!lights.some((l) => state.light.has(l))) return false;
+      }
+      if (state.guests.size) {
+        const g = Number(d.guests);
+        if (!d.guests || !Number.isFinite(g)) return false;
+        const ok = [...state.guests].some((id) => { const b = buckets[id]; return !!b && g >= b.min && g <= b.max; });
+        if (!ok) return false;
+      }
+      if (state.wish && !wish.includes('hall:' + (d.slug || ''))) return false;
+      const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+      if (words.length) {
+        const text = norm(d.search || '');
+        if (!words.every((w) => text.includes(w))) return false;
+      }
+      return true;
+    }
+
+    function apply() {
+      const wish = readWish();
+      visibleSlugs = new Set<string>();
+      let n = 0;
+      for (const card of cards) {
+        const ok = matches(card, wish);
+        card.hidden = !ok;
+        if (ok) { n++; visibleSlugs.add(card.dataset.slug || ''); }
+      }
+      countEl.textContent = String(n);
+      emptyEl.hidden = n > 0;
+      updateMap();
+      updateCompare(wish);
+    }
+
+    // ---- 지도 (Leaflet + OpenStreetMap) ----
+    const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
+    const mapShown = () => {
+      const v = root.dataset.view || 'list';
+      return v === 'map' || (v === 'split' && isDesktop());
+    };
+
+    function popupHtml(h: HallInfo) {
+      const meta = [h.station, h.district].filter(Boolean).join(' · ');
+      const tags = [h.type, h.lights.join(' / '), h.guests != null ? `보증 ${h.guests}명` : ''].filter(Boolean).join(' · ');
+      const price = h.guests != null
+        ? `${h.meal && h.meal > 0 ? `식대 ${won(h.meal)}~` : '식대 대관비 포함'}${h.rental === 0 ? ' · 대관료 무료' : h.rental ? ` · 대관 ${won(h.rental)}~` : ''}`
+        : '';
+      return `<div class="he-pop"><b>${esc(h.name)}</b>${meta ? `<span class="he-pop-meta">${esc(meta)}</span>` : ''}${tags ? `<span class="he-pop-tags">${esc(tags)}</span>` : ''}${price ? `<span class="he-pop-price">${esc(price)}</span>` : ''}<a class="he-pop-link" href="${esc(h.href)}">상세 정보 보기 →</a></div>`;
+    }
+
+    function ensureMap() {
+      if (map) return;
+      try {
+        map = L.map(mapEl, { center: [37.52, 127.02], zoom: 10, scrollWheelZoom: false });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자',
+        }).addTo(map);
+        map.on('focus', () => map?.scrollWheelZoom.enable());
+        map.on('blur', () => map?.scrollWheelZoom.disable());
+        for (const h of info) {
+          const marker = L.circleMarker([h.lat, h.lng], { radius: 8, weight: 2, color: '#ffffff', fillColor: '#b8456f', fillOpacity: 0.95 });
+          marker.bindPopup(popupHtml(h), { maxWidth: 250, minWidth: 190 });
+          layers.set(h.slug, marker);
+        }
+        paintMapLayers();
+      } catch {
+        mapEl.innerHTML = '<p class="he-map-err">지도를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>';
+      }
+    }
+
+    function paintMapLayers() {
+      if (!map) return;
+      for (const [slug, layer] of layers) {
+        if (visibleSlugs.has(slug)) { if (!map.hasLayer(layer)) layer.addTo(map); }
+        else if (map.hasLayer(layer)) layer.remove();
+      }
+    }
+
+    function fitMap() {
+      if (!map || !visibleSlugs.size) return;
+      const pts = info.filter((h) => visibleSlugs.has(h.slug)).map((h) => [h.lat, h.lng] as [number, number]);
+      if (!pts.length) return;
+      map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 14 });
+    }
+
+    let fitTimer = 0;
+    function updateMap() {
+      if (!map) return;
+      paintMapLayers();
+      if (!mapShown()) return;
+      clearTimeout(fitTimer);
+      fitTimer = window.setTimeout(() => { if (map && mapShown()) { map.invalidateSize(); fitMap(); } }, 120);
+    }
+
+    // ---- 보기 전환: 목록 / 지도 / (PC) 나란히 ----
+    function setView(v: string) {
+      root.dataset.view = v;
+      for (const b of viewBtns) {
+        const on = b.dataset.heViewBtn === v;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      }
+      if (mapShown()) {
+        ensureMap();
+        window.setTimeout(() => {
+          if (!map) return;
+          map.invalidateSize();
+          fitMap();
+        }, 60);
+      }
+    }
+    for (const b of viewBtns) b.addEventListener('click', () => setView(b.dataset.heViewBtn!));
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onMq = () => { if (!mq.matches && root.dataset.view === 'split') setView('list'); };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+
+    // ---- 비교함 (찜한 웨딩홀) ----
+    function updateCompare(wish: string[]) {
+      const selected = info.filter((h) => wish.includes(h.wishKey));
+      wishN.textContent = String(selected.length);
+      compareBar.hidden = selected.length === 0;
+      document.documentElement.classList.toggle('he-has-compare', selected.length > 0);
+      if (!sheet.hidden) renderCompare(selected);
+    }
+
+    function renderCompare(selected: HallInfo[]) {
+      if (!selected.length) {
+        compareBody.innerHTML = '<p class="cmp-empty">찜한 웨딩홀이 없어요. 목록에서 ♥를 눌러 담아 보세요.</p>';
+        return;
+      }
+      const hasCap = selected.some((h) => h.capacity);
+      const head = selected.map((h) => `<th scope="col"><a href="${esc(h.href)}">${esc(h.name)}</a></th>`).join('');
+      const row = (label: string, cells: string) => `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
+      const rows = [
+        row('지역', selected.map((h) => `<td>${esc([h.station, h.district].filter(Boolean).join(' · '))}</td>`).join('')),
+        row('형태', selected.map((h) => `<td>${esc(h.type || '상담 시 확인')}</td>`).join('')),
+        row('분위기', selected.map((h) => `<td>${esc(h.lights.join(' · ') || '상담 시 확인')}</td>`).join('')),
+        row('보증 인원', selected.map((h) => `<td>${h.guests != null ? `${h.guests}명` : '상담 시 확인'}</td>`).join('')),
+        ...(hasCap ? [row('수용 인원', selected.map((h) => `<td>${esc(h.capacity || '—')}</td>`).join(''))] : []),
+        row('식대 정가', selected.map((h) => `<td>${h.meal && h.meal > 0 ? `${esc(won(h.meal))}~` : '대관비 포함'}</td>`).join('')),
+        row('대관료 정가', selected.map((h) => `<td>${h.rental === 0 ? '무료' : h.rental ? `${esc(won(h.rental))}~` : '상담 시 확인'}</td>`).join('')),
+        row('상담 전화', selected.map((h) => `<td>${h.phone ? `<a href="tel:${esc(h.phone.replace(/[^0-9+]/g, ''))}">${esc(h.phone)}</a>` : '—'}</td>`).join('')),
+        row('상세', selected.map((h) => `<td><a class="cmp-link" href="${esc(h.href)}">보기 →</a></td>`).join('')),
+        row('예상 비용', selected.map((h) => {
+          const on = readCart().hall?.key === h.wishKey;
+          return `<td><button type="button" class="cmp-cart${on ? ' is-on' : ''}" data-cmp-cart="${esc(h.wishKey)}" data-name="${esc(h.name)}" aria-pressed="${on}">${on ? '✓ 담김 · 빼기' : '＋ 담기'}</button></td>`;
+        }).join('')),
+        row('찜', selected.map((h) => `<td><button type="button" class="cmp-remove" data-wish-btn data-wish-key="${esc(h.wishKey)}" data-name="${esc(h.name)}" aria-pressed="true" aria-label="${esc(h.name)} 찜 해제">♥ 빼기</button></td>`).join('')),
+      ].join('');
+      compareBody.innerHTML = `<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th class="cmp-corner" aria-label="비교 항목"></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    let lastFocus: HTMLElement | null = null;
+    function openSheet() {
+      lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      sheet.hidden = false;
+      document.documentElement.classList.add('he-sheet-open');
+      renderCompare(info.filter((h) => readWish().includes(h.wishKey)));
+      sheet.querySelector<HTMLElement>('.he-sheet-x')?.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      sheet.hidden = true;
+      document.documentElement.classList.remove('he-sheet-open');
+      lastFocus?.focus?.({ preventScroll: true });
+    }
+    compareOpen.addEventListener('click', openSheet);
+    for (const el of sheet.querySelectorAll('[data-he-sheet-close]')) el.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
+    compareBody.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-cmp-cart]');
+      if (!btn) return;
+      const key = btn.dataset.cmpCart!;
+      const name = btn.dataset.name!;
+      const cart = readCart();
+      if (cart.hall?.key === key) delete cart.hall;
+      else cart.hall = { key, name };
+      writeCart(cart);
+    });
+    window.addEventListener('lifenote-cart', () => {
+      if (!sheet.hidden) renderCompare(info.filter((h) => readWish().includes(h.wishKey)));
+    });
+
+    // ---- 찜 목록이 바뀌면(하트 클릭·다른 탭) 필터·비교함을 다시 그려요 ----
+    window.addEventListener('lifenote-wish', apply);
+    window.addEventListener('storage', (e) => { if (e.key === 'lifenote-wish-v1') apply(); });
+
+    // ---- 고정 필터 높이·그림자 ----
+    const setBarH = () => root.style.setProperty('--he-bar-h', `${Math.round(sticky.offsetHeight)}px`);
+    setBarH();
+    if ('ResizeObserver' in window) new ResizeObserver(setBarH).observe(sticky);
+    window.addEventListener('resize', setBarH);
+    updateFilterNav();
+    const onScroll = () => sticky.classList.toggle('is-stuck', sticky.getBoundingClientRect().top <= 1 && window.scrollY > 1);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    syncChips();
+    apply();
+    setView(mq.matches ? 'split' : 'list');
+  }
+</script>
+
+<style>
+  .hall-explorer { --he-bar-h: 96px; }
+  .he-search { margin: 0 0 10px; }
+  .he-search-box { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px; background: #fff; border: 1px solid var(--accent-soft); border-radius: 999px; box-shadow: var(--shadow-sm); }
+  .he-search-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .he-search-icon { flex: none; color: var(--accent); }
+  .he-search-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+  .he-search-box input::placeholder { color: var(--faint); }
+  .he-search-box input::-webkit-search-cancel-button { display: none; }
+  .he-search-clear { flex: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--paper); color: var(--muted); cursor: pointer; font-size: 12px; }
+  .he-sticky { position: sticky; top: 0; z-index: 30; margin: 0 -8px 14px; padding: 8px 8px 6px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 0 0 14px 14px; transition: box-shadow .15s ease; }
+  .he-sticky.is-stuck { box-shadow: 0 6px 18px rgba(184, 69, 111, 0.1); }
+  .he-filters-wrap { display: flex; align-items: center; gap: 4px; }
+  .he-filters { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 6px; scroll-padding-left: 8px; }
+  .he-filters::-webkit-scrollbar { display: none; }
+  .he-fnav { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--accent); box-shadow: var(--shadow-sm); font-size: 16px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0 0 3px; }
+  .fchip { flex: none; display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .fchip:hover { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); }
+  .fchip.is-on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .fchip-wish.is-on { background: var(--accent-2); border-color: var(--accent-2); }
+  .flabel { flex: none; padding: 0 2px 0 4px; font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: 0.02em; white-space: nowrap; }
+  .fsep { flex: none; width: 1px; height: 16px; margin: 0 2px; background: var(--line); }
+  .he-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px 2px; }
+  .he-count { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .he-count b { color: var(--accent); font-size: 16px; font-weight: 800; }
+  .he-view { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .he-vbtn { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .he-vbtn:hover { color: var(--accent); }
+  .he-vbtn.is-on { background: #fff; color: var(--accent); font-weight: 700; box-shadow: var(--shadow-sm); }
+  .he-body { position: relative; }
+  .he-list { display: flex; flex-direction: column; gap: 10px; }
+  .he-empty { margin: 0; padding: 34px 20px; text-align: center; border: 1px dashed var(--accent-soft); border-radius: 18px; background: #fff; color: var(--muted); font-size: 14px; }
+  .he-map-wrap { display: none; }
+  .he-map { position: relative; z-index: 0; isolation: isolate; width: 100%; height: min(64vh, 560px); min-height: 380px; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: linear-gradient(135deg, #fdeef4, #f4eefb); font-family: var(--sans); }
+  .he-map-note { margin: 8px 2px 0; font-size: 12px; color: var(--faint); }
+  .he-map-err { margin: 0; padding: 24px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  .hall-explorer[data-view='list'] .he-list { display: flex; }
+  .hall-explorer[data-view='list'] .he-map-wrap { display: none; }
+  .hall-explorer[data-view='map'] .he-list { display: none; }
+  .hall-explorer[data-view='map'] .he-map-wrap { display: block; }
+
+  @media (max-width: 1023px) {
+    .he-vbtn-split { display: none; }
+    .hall-explorer[data-view='split'] .he-list { display: flex; }
+    .hall-explorer[data-view='split'] .he-map-wrap { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .he-search-box { height: 56px; }
+    .he-search-box input { font-size: 16px; }
+    .hall-explorer[data-view='split'] .he-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr); gap: 24px; align-items: start; }
+    .hall-explorer[data-view='split'] .he-list { display: flex; }
+    .hall-explorer[data-view='split'] .he-map-wrap { display: block; position: sticky; top: calc(var(--he-bar-h) + 16px); }
+    .hall-explorer[data-view='split'] .he-map { height: calc(100vh - var(--he-bar-h) - 44px); min-height: 460px; max-height: 820px; }
+    .hall-explorer[data-view='map'] .he-map { height: 68vh; min-height: 520px; }
+    .he-list { gap: 12px; }
+  }
+
+  /* 비교함 바텀시트 */
+  .he-compare { position: fixed; left: 50%; bottom: calc(72px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 12px; width: min(680px, calc(100% - 24px)); padding: 9px 10px 9px 20px; background: #fff; border: 1px solid var(--accent-soft); border-radius: 999px; box-shadow: 0 10px 30px rgba(184, 69, 111, 0.24); }
+  @media (min-width: 1024px) { .he-compare { bottom: 24px; } }
+  .he-compare-txt { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .he-compare-txt b { color: var(--accent); font-weight: 800; }
+  .he-compare-btn { flex: none; height: 40px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .he-compare-btn:hover { filter: brightness(1.05); }
+
+  .he-sheet { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; }
+  .he-sheet-dim { position: absolute; inset: 0; background: rgba(40, 28, 44, 0.42); }
+  .he-sheet-panel { position: relative; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 760px; max-height: 84vh; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(60, 30, 60, 0.2); animation: he-sheet-up .2s ease-out; }
+  @keyframes he-sheet-up { from { transform: translateY(26px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .he-sheet-panel { animation: none; } }
+  @media (min-width: 760px) {
+    .he-sheet { align-items: center; }
+    .he-sheet-panel { border-radius: 24px; padding: 22px 24px 20px; }
+  }
+  .he-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .he-sheet-head h2 { margin: 0; font-family: var(--sans); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .he-sheet-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 14px; cursor: pointer; }
+  .he-sheet-body { overflow: auto; -webkit-overflow-scrolling: touch; }
+  .he-sheet-note { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.5; }
+  .cmp-empty { margin: 8px 0; padding: 28px 16px; text-align: center; border: 1px dashed var(--accent-soft); border-radius: 16px; color: var(--muted); font-size: 14px; }
+
+  :global(.cmp-wrap) { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; }
+  :global(.cmp-table) { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+  :global(.cmp-table th), :global(.cmp-table td) { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+  :global(.cmp-table tbody tr:last-child th), :global(.cmp-table tbody tr:last-child td) { border-bottom: 0; }
+  :global(.cmp-table thead th) { background: var(--paper); white-space: normal; min-width: 150px; max-width: 220px; font-weight: 700; }
+  :global(.cmp-table thead th a) { color: var(--ink); }
+  :global(.cmp-table thead th a:hover) { color: var(--accent); }
+  :global(.cmp-table tbody th) { position: sticky; left: 0; z-index: 1; width: 88px; min-width: 88px; background: #fff; color: var(--faint); font-weight: 600; font-size: 12px; }
+  :global(.cmp-table .cmp-corner) { position: sticky; left: 0; z-index: 2; min-width: 88px; width: 88px; background: var(--paper); }
+  :global(.cmp-link) { color: var(--accent); font-weight: 700; }
+  :global(.cmp-cart) { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  :global(.cmp-cart.is-on) { background: var(--accent); color: #fff; }
+  :global(.cmp-remove) { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--accent-soft); background: var(--accent-tint); color: var(--accent); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  /* 지도 팝업 */
+  :global(.he-pop) { display: flex; flex-direction: column; gap: 3px; font-family: var(--sans); line-height: 1.45; }
+  :global(.he-pop b) { font-size: 14px; font-weight: 800; color: var(--ink); }
+  :global(.he-pop-meta) { font-size: 12px; color: var(--accent); font-weight: 600; }
+  :global(.he-pop-tags), :global(.he-pop-price) { font-size: 11.5px; color: var(--muted); }
+  :global(.he-pop-link) { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  :global(.he-map .leaflet-container) { font-family: var(--sans); }
+  :global(.he-map .leaflet-control-zoom a) { color: var(--ink); }
+  :global(.he-map .leaflet-popup-content-wrapper) { border-radius: 14px; }
+  :global(.he-map .leaflet-popup-content) { margin: 12px 14px; }
+
+  :global(html.he-sheet-open) { overflow: hidden; }
+</style>

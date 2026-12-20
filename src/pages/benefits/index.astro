@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import BenefitCards from '../../components/BenefitCards.astro';
+import { benefits } from '../../data/benefits';
+const hasBenefits = benefits.length > 0;
+---
+<Base title="혜택 모음" description="웨딩홀·스드메·혼수·신혼여행 업체가 실제로 공개한 혜택을 한곳에서 모아 보세요.">
+  <div class="wrap">
+    <section class="section benefit-page">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">BENEFITS</span>
+          <h1 class="bp-title">혜택 모음</h1>
+          <p class="bp-sub">{hasBenefits ? '업체가 실제로 공개한 혜택만 모아 보여 드려요.' : '업체가 공개한 혜택을 모으고 있어요. 확인된 혜택만 이곳에 올라와요.'}</p>
+        </div>
+      </div>
+      <BenefitCards showEmpty />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .benefit-page { max-width: 820px; }
+  .bp-title { margin: 4px 0 0; font-family: var(--sans); font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+  .bp-sub { margin: 6px 0 0; color: var(--muted); }
+</style>

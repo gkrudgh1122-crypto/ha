@@ -25,6 +25,7 @@ const sections: { id: string; title: string; note?: string; empty: boolean; entr
   ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => (picks && g.id in picks ? [{ g, p: g.items[picks[g.id]], i: picks[g.id] }] : g.items.map((p, i) => ({ g, p, i })))) }]
   : groups.map((g) => ({ id: g.id, title: g.title, note: g.note, empty: g.items.length === 0, entries: g.items.map((p, i) => ({ g, p, i })) }));
 const cartKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart}:${gid}-${i + 1}`;
+const wishKey = (gid: string, i: number) => `${cart === 'group' ? gid : cart ?? 'list'}:${gid}-${i + 1}`;
 // 출처 시기 '2026-12' → '2026년 12월' 로 보여 줘요
 const fmtAt = (at: string) => { const m = /^(\d{4})-(\d{2})$/.exec(at); return m ? `${m[1]}년 ${Number(m[2])}월` : at; };
 // 홀 분위기 배지: '밝은 홀·야외' → 칩 두 개
@@ -41,11 +42,11 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   {search && !flat && (
     <div class="dir-search" role="search">
       <label class="dir-search-box">
-        <svg class="dir-search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <svg class="dir-search-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
         <input type="search" data-dir-search placeholder={search.placeholder} aria-label={search.label} autocomplete="off" />
         <button type="button" class="dir-search-clear" data-dir-search-clear hidden aria-label="검색어 지우기">✕</button>
       </label>
-      <p class="dir-search-count" data-dir-search-count aria-live="polite" hidden></p>
+      <p class="dir-search-count" data-dir-search-count aria-live="polite"></p>
     </div>
   )}
   {priceNote && <p class="price-note">{priceNote}</p>}
@@ -54,71 +55,66 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       {sec.title && <h2>{sec.title}</h2>}
       {sec.note && <p class="dir-note">{sec.note}</p>}
       {sec.empty && <p class="empty">업체 정보를 준비하고 있어요.</p>}
-      <div class="dir-grid">
+      <div class="dir-list">
         {sec.entries.map(({ g, p, i }) => (
-          <div class={detailBase ? 'dir-card is-hall' : 'dir-card'} data-snap={p.snapType} data-search-text={[p.name, p.area, p.type, p.light, p.desc, g.title, ...(p.halls ?? [])].filter(Boolean).join(' ').toLowerCase()}>
-            <div class="dir-top">
-              {p.type && <span class="dir-type">{p.type}</span>}
-              {p.area && <span class="dir-area">{p.area}</span>}
-            </div>
-            {detailBase
-              ? <strong><a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a></strong>
-              : <strong>{p.name}</strong>}
-            {(detailBase || lights(p.light).length > 0) && (
-              <div class="light-chips" aria-label="홀 분위기">
-                {lights(p.light).length > 0
-                  ? lights(p.light).map((t) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)
-                  : <span class="light-chip lc-none">홀 분위기 상담 시 확인</span>}
+          <article class={detailBase ? 'dir-card dir-row is-hall' : 'dir-card dir-row'} data-snap={p.snapType} data-search-text={[p.name, p.area, p.type, p.light, p.desc, g.title, ...(p.halls ?? [])].filter(Boolean).join(' ').toLowerCase()}>
+            <span class="dr-thumb" aria-hidden="true">
+              {p.image ? <img src={url(p.image)} alt="" loading="lazy" /> : <span class="dr-ph">{p.name.trim().slice(0, 1)}</span>}
+            </span>
+            <div class="dr-main">
+              <div class="dr-head">
+                <strong class="dr-name">
+                  {detailBase ? <a class="dir-name" href={url(`${detailBase}${g.id}-${i + 1}/`)}>{p.name}</a> : p.name}
+                </strong>
+                {!flat && (
+                  <button type="button" class="dr-heart" data-wish-btn data-wish-key={wishKey(g.id, i)} data-name={p.name} aria-pressed="false" aria-label={`${p.name} 찜하기`}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4.8 15.8 4.8 10.4A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.9c0 5.4-7.2 9.9-7.2 9.9Z" /></svg>
+                  </button>
+                )}
               </div>
-            )}
-            {(p.desc || detailBase) && <p class="dir-desc">{p.desc}</p>}
-            {(g.rated || detailBase) && (() => {
-              // 확인된 정보만 보여 줘요. 없는 칸은 "확인 중" 대신 아예 숨겨요
-              const hp = p.hallPrice;
-              const rows: [string, string][] = [];
-              if (hp) rows.push(['대관비', hp.rental === 0 ? '무료' : `정가 ${won(hp.rental)}~`]);
-              if (hp?.meal) rows.push(['식대', `정가 ${won(hp.meal)}~`]);
-              else if (hp) rows.push(['식대', '대관비에 포함']);
-              if (hp && hp.minGuests !== undefined) rows.push(['최소 보증', hp.minGuests === 0 ? '없음' : `${hp.minGuests}명`]);
-              if (detailBase && rows.length === 0 && !p.meal) rows.push(['대관비', '상담 시 확인'], ['식대', '상담 시 확인'], ['최소 보증', '상담 시 확인']);
-              return (p.meal || rows.length > 0) && (
-                <>
-                  <dl class="dir-facts">
-                    {p.meal && (
-                      <div><dt>식사</dt><dd><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</dd></div>
-                    )}
-                    {rows.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
-                  </dl>
-                  {!hp && !p.meal && detailBase && <p class="dir-src">출처: 식장 상담으로 확인해 주세요</p>}
-                  {(hp || p.meal) && (
-                    <p class="dir-src" title={[hp && `출처: ${hp.source} · ${fmtAt(hp.at)}`, p.meal && `식사 평점 출처: ${p.meal.source}`].filter(Boolean).join(' / ')}>
-                      {hp && <>출처: {hp.source} · {fmtAt(hp.at)}</>}
-                      {hp && p.meal && ' / '}
-                      {p.meal && <>식사 평점 출처: {p.meal.source}</>}
-                    </p>
+              <p class="dr-ind">
+                {p.type && <span class="dr-type">{p.type}</span>}
+                {p.area && <span class="dr-area">{p.area}</span>}
+                {lights(p.light).map((t) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}
+              </p>
+              {p.desc && <p class="dr-desc">{p.desc}</p>}
+              {(p.meal || p.hallPrice) && (
+                <dl class="dir-facts">
+                  {p.meal && (
+                    <div><dt>식사</dt><dd><span class="stars" aria-hidden="true">{'★'.repeat(Math.round(p.meal.score))}{'☆'.repeat(5 - Math.round(p.meal.score))}</span> <b>{p.meal.score.toFixed(1)}</b> / 5.0</dd></div>
                   )}
-                </>
-              );
-            })()}
-            <div class="dir-bottom">
-            {cart && (
-              <button type="button" class="cart-btn" data-cart-key={cartKey(g.id, i)} data-cart-name={p.name}>
-                <span class="cart-off">＋ 예상 비용에 담기</span><span class="cart-on">✓ 담겼어요 · 빼기</span>
-              </button>
-            )}
-            <div class="dir-links">
-              {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>상담 예약 {p.phone}</a>}
-              {!p.phone && instaOf(p) && <a class="dir-tel dir-insta-main" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={18} /><span>인스타 DM 상담 @{instaOf(p)}</span></a>}
-              {p.phone && instaOf(p) && <a class="dir-insta" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>인스타 →</span></a>}
-              {detailBase
-                ? <a class="dir-detail" href={p.site ?? mapLink(p.name)} target="_blank" rel="noopener noreferrer">상세 정보 보기 →</a>
-                : <>
-                    {p.site && !p.site.includes('instagram.com') && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">공식 사이트 →</a>}
-                    {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">지도 →</a>}
-                  </>}
+                  {p.hallPrice && <div><dt>대관비</dt><dd>{p.hallPrice.rental === 0 ? '무료' : `정가 ${won(p.hallPrice.rental)}~`}</dd></div>}
+                  {p.hallPrice?.meal ? <div><dt>식대</dt><dd>{`정가 ${won(p.hallPrice.meal)}~`}</dd></div> : p.hallPrice ? <div><dt>식대</dt><dd>대관비에 포함</dd></div> : null}
+                  {p.hallPrice?.minGuests !== undefined && <div><dt>최소 보증</dt><dd>{p.hallPrice.minGuests === 0 ? '없음' : `${p.hallPrice.minGuests}명`}</dd></div>}
+                </dl>
+              )}
+              {(p.hallPrice || p.meal) && (
+                <p class="dir-src" title={[p.hallPrice && `출처: ${p.hallPrice.source} · ${fmtAt(p.hallPrice.at)}`, p.meal && `식사 평점 출처: ${p.meal.source}`].filter(Boolean).join(' / ')}>
+                  {p.hallPrice && <>출처: {p.hallPrice.source} · {fmtAt(p.hallPrice.at)}</>}
+                  {p.hallPrice && p.meal && ' / '}
+                  {p.meal && <>식사 평점 출처: {p.meal.source}</>}
+                </p>
+              )}
+              <div class="dr-actions">
+                {cart && (
+                  <button type="button" class="cart-btn" data-cart-key={cartKey(g.id, i)} data-cart-name={p.name}>
+                    <span class="cart-off">＋ 예상 비용에 담기</span><span class="cart-on">✓ 담겼어요 · 빼기</span>
+                  </button>
+                )}
+                <div class="dir-links">
+                  {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>상담 예약 {p.phone}</a>}
+                  {!p.phone && instaOf(p) && <a class="dir-tel dir-insta-main" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={18} /><span>인스타 DM 상담 @{instaOf(p)}</span></a>}
+                  {p.phone && instaOf(p) && <a class="dir-insta" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>인스타 →</span></a>}
+                  {detailBase
+                    ? <a class="dir-detail" href={url(`${detailBase}${g.id}-${i + 1}/`)}>상세 정보 보기 →</a>
+                    : <>
+                        {p.site && !p.site.includes('instagram.com') && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">공식 사이트 →</a>}
+                        {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">지도 →</a>}
+                      </>}
+                </div>
+              </div>
             </div>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
@@ -144,7 +140,11 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   const paint = () => {
     const cart = readCart();
     const keys = Object.values(cart).map((v) => v.key);
-    btns.forEach((b) => b.classList.toggle('is-on', keys.includes(b.dataset.cartKey!)));
+    btns.forEach((b) => {
+      const on = keys.includes(b.dataset.cartKey!);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   };
   btns.forEach((b) => b.addEventListener('click', () => {
     const key = b.dataset.cartKey!; const name = b.dataset.cartName!;
@@ -159,6 +159,7 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
     writeCart(cart); paint();
   }));
   paint();
+  window.addEventListener('lifenote-cart', paint);
 
   // 목록 검색: 업체 이름·지역·분류·분위기·설명에 검색어가 모두 들어간 카드만 보여요
   const searchInput = document.querySelector<HTMLInputElement>('[data-dir-search]');
@@ -177,34 +178,29 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
         c.classList.toggle('is-search-hidden', !ok);
         if (ok && !c.hidden) n++;
       });
-      groups.forEach((g) => g.classList.toggle('is-search-hidden', words.length > 0 && !g.querySelector('.dir-card:not(.is-search-hidden):not([hidden])')));
+      groups.forEach((g) => g.classList.toggle('is-search-hidden', !g.querySelector('.dir-card:not(.is-search-hidden):not([hidden])')));
       clear.hidden = words.length === 0;
-      count.hidden = words.length === 0;
-      count.textContent = n ? `검색 결과 ${n}곳` : '검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.';
+      count.textContent = words.length ? (n ? `검색 결과 ${n}곳` : '검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.') : `총 ${n}곳`;
     };
     searchInput.addEventListener('input', run);
     clear.addEventListener('click', () => { searchInput.value = ''; run(); searchInput.focus(); });
+    run();
+    // 스냅 분류 같은 다른 필터가 바뀌면 결과 수도 다시 세어요
+    document.addEventListener('lifenote-dir-filter', run);
   }
 </script>
 
 <style>
-  .cart-btn { margin-top: 8px; width: 100%; padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-  .cart-btn:hover { border-color: var(--ink); }
-  .cart-btn .cart-on { display: none; }
-  .cart-btn.is-on { background: var(--wedding); color: #fff; }
-  .cart-btn.is-on .cart-on { display: inline; }
-  .cart-btn.is-on .cart-off { display: none; }
-  .cart-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 31; margin: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
-  .cart-toast[hidden] { display: none; }
+  .directory { --dir-radius: 18px; }
   .dir-search { margin: 0 0 16px; }
-  .dir-search-box { display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #fff; border: 1px solid var(--accent-soft); border-radius: 999px; box-shadow: var(--shadow-sm); }
+  .dir-search-box { display: flex; align-items: center; gap: 12px; padding: 0 18px; height: 50px; background: #fff; border: 1px solid var(--accent-soft); border-radius: 999px; box-shadow: var(--shadow-sm); }
   .dir-search-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .dir-search-icon { flex: none; color: var(--muted); }
   .dir-search-box input { flex: 1; min-width: 0; padding: 14px 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: inherit; }
   .dir-search-box input::-webkit-search-cancel-button { display: none; }
   .dir-search-clear { border: 0; background: transparent; color: var(--muted); width: 28px; height: 28px; cursor: pointer; font-size: 13px; }
-  .dir-search-clear[hidden], .dir-search-count[hidden] { display: none; }
-  .dir-search-count { margin: 10px 2px 0; font-size: 14px; font-weight: 500; color: var(--gold); }
+  .dir-search-count { margin: 10px 2px 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .dir-search-count b { color: var(--gold); }
   .is-search-hidden { display: none !important; }
   .region-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .region-nav a { padding: 9px 16px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; }
@@ -213,101 +209,75 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-flat { padding-top: 0; }
   .dir-group h2 { margin: 0 0 6px; font-family: var(--sans); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; padding-bottom: 12px; border-bottom: 1px solid var(--accent-soft); }
   .dir-note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
-  .dir-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
-  .dir-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm); }
-  .dir-card.is-hall { position: relative; border: 1px solid var(--line); border-top: 3px solid var(--accent-soft); border-radius: var(--radius); padding: 22px 22px 20px; background: #fff; }
-  .dir-card.is-hall::before { content: none; }
-  .dir-card.is-hall:hover { border-color: var(--accent-soft); border-top-color: var(--accent); box-shadow: var(--shadow); }
-  .is-hall .dir-type { color: var(--gold); font-weight: 500; }
-  .is-hall .dir-area { padding: 2px 0; }
-  .is-hall strong { font-size: 22px; }
-  .is-hall .dir-name:hover { color: var(--accent); text-decoration: none; }
+
+  /* 한 줄에 하나씩: 왼쪽 둥근 썸네일 · 가운데 정보 · 오른쪽 하트 */
+  .dir-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .dir-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--dir-radius); box-shadow: var(--shadow-sm); transition: border-color .15s ease, box-shadow .15s ease; }
+  .dir-row:hover { border-color: var(--accent-soft); box-shadow: var(--shadow); }
+  .dr-thumb { flex: none; width: 64px; height: 64px; border-radius: 15px; overflow: hidden; background: linear-gradient(135deg, #fde7f1 0%, #f1e7fb 100%); display: flex; align-items: center; justify-content: center; }
+  .dr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .dr-ph { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .dr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .dr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .dr-name { flex: 1; min-width: 0; font-family: var(--sans); font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); }
+  .dr-name a { color: inherit; text-decoration: none; }
+  .dr-name a:hover { color: var(--accent); }
+  .dr-heart { flex: none; width: 38px; height: 38px; margin: -4px -2px 0 0; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease, transform .1s ease; }
+  .dr-heart:hover { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); }
+  .dr-heart:active { transform: scale(.94); }
+  .dr-heart[aria-pressed='true'] { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-tint); }
+  .dr-heart[aria-pressed='true'] svg { fill: currentColor; }
+  .dr-ind { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12px; font-weight: 500; color: var(--faint); }
+  .dr-type { color: var(--gold); font-weight: 600; }
+  .dr-desc { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .dr-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
   .light-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; font-size: 12.5px; font-weight: 500; border-radius: 999px; }
-  .light-chip::before { font-size: 12px; }
+  .light-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; font-size: 12px; font-weight: 500; border-radius: 999px; }
+  .light-chip::before { font-size: 11px; }
   .lc-bright { background: #fff7fa; color: #a3527a; border: 1px solid var(--accent-soft); }
   .lc-bright::before { content: '☀'; }
   .lc-dark { background: #3a3044; color: #fbeff6; border: 1px solid #3a3044; }
   .lc-dark::before { content: '✦'; color: var(--accent-soft); }
   .lc-out { background: #fbf7ff; color: #7c55b8; border: 1px solid var(--lilac-soft); }
   .lc-out::before { content: '❀'; }
-  .is-hall .dir-facts { margin-top: 8px; padding: 12px 0; gap: 7px; background: transparent; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .is-hall .dir-facts dt { width: 62px; font-size: 13px; color: var(--faint); }
-  .is-hall .dir-facts dd { font-weight: 500; color: var(--ink); }
-  .is-hall .dir-tel { background: var(--ink); }
-  .is-hall .cart-btn { border-radius: 999px; }
-  .dir-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
-  .dir-bottom .dir-links { margin-top: 0; }
-  .is-hall .dir-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(1.55em * 2); }
-  .is-hall .light-chips { min-height: 28px; flex-wrap: nowrap; gap: 5px; overflow: hidden; }
-  .is-hall .light-chip { padding: 3px 8px; font-size: 12px; white-space: nowrap; }
-  .is-hall strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; min-height: calc(1.35em * 2); }
-  .is-hall .dir-facts { min-height: 108px; box-sizing: border-box; }
-  .is-hall .dir-src { min-height: 1.45em; }
   .lc-none { background: #fff; color: var(--faint); border: 1px dashed var(--line); font-weight: 400; }
-  .is-hall .dir-src { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dir-card.has-photo { padding-top: 0; overflow: hidden; }
-  .dir-photo { position: relative; display: block; margin: 0 -18px 6px; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(135deg, #f6ece6, #efe3f0); }
-  .dir-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .dir-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; color: var(--wedding); }
-  .dir-ph b { font-size: 18px; }
-  .dir-ph small { font-size: 12px; color: var(--muted); }
-  .dir-badge { position: absolute; left: 8px; top: 8px; padding: 2px 7px; border-radius: 5px; background: rgba(255,255,255,.9); color: var(--accent); font-size: 10px; font-weight: 500; letter-spacing: -.1px; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-  .dir-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 10px; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0)); color: #fff; display: flex; flex-direction: column; gap: 2px; }
-  .dir-cap b { font-size: 17px; line-height: 1.3; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
-  .dir-cap small { font-size: 12.5px; opacity: .92; }
-  .dir-top { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; }
-  .dir-type { color: var(--gold); }
-  .dir-area { color: var(--faint); }
-  .dir-card strong { font-family: var(--sans); font-size: 21px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); }
-  @media (max-width: 640px) { .dir-card strong { font-size: 20px; } }
-  .dir-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
-  .dir-facts { margin: 4px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .dir-facts { margin: 4px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
   .dir-facts div { display: flex; gap: 10px; }
-  .dir-facts dt { width: 32px; color: var(--faint); }
+  .dir-facts dt { width: 60px; color: var(--faint); }
   .dir-facts dd { margin: 0; font-weight: 500; }
   .dir-src { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--faint); }
   .stars { color: #d98aa8; letter-spacing: 1px; }
   .tbd { color: var(--faint); font-weight: 400; }
   .dir-name { color: inherit; text-decoration: none; }
-  .dir-name:hover { color: var(--gold); }
-  .dir-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 500; }
+  .dir-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13.5px; font-weight: 500; }
   .dir-detail { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold-soft); }
-  .dir-tel { flex-basis: 100%; color: #fff; background: var(--accent); padding: 11px 12px; text-align: center; letter-spacing: 0.02em; font-weight: 600; border-radius: 999px; }
+  .dir-tel { flex-basis: 100%; color: #fff; background: var(--accent); padding: 10px 12px; text-align: center; letter-spacing: 0.02em; font-weight: 600; border-radius: 999px; }
   .dir-map { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
-  .dir-insta { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--accent-soft); color: var(--accent); font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+  .dir-insta { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--accent-soft); color: var(--accent); font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
   .dir-insta :global(svg), .dir-insta-main :global(svg) { flex: none; }
   .dir-insta:hover { color: var(--accent); border-color: var(--accent); background: linear-gradient(135deg, #fbdbe8, #ece1fa); }
   .dir-tel.dir-insta-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(120deg, var(--accent) 0%, var(--accent-3) 55%, var(--accent-2) 100%); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 14px rgba(184, 69, 111, .24); text-decoration: none; }
   .dir-tel.dir-insta-main:hover { color: #fff; filter: brightness(1.06); }
-  /* PC는 한 줄에 3개, 모바일은 2개 */
+  .cart-btn { width: 100%; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .cart-btn:hover { border-color: var(--ink); }
+  .cart-btn .cart-on { display: none; }
+  .cart-btn.is-on { background: var(--wedding); border-color: var(--wedding); color: #fff; }
+  .cart-btn.is-on .cart-on { display: inline; }
+  .cart-btn.is-on .cart-off { display: none; }
+  .cart-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 31; margin: 0; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; max-width: calc(100% - 32px); }
+  @media (max-width: 899px) { .cart-toast { bottom: calc(126px + env(safe-area-inset-bottom)); } }
   @media (max-width: 640px) {
-    .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
-    .dir-card, .dir-card.is-hall { padding: 14px 12px 12px; gap: 6px; }
-    .dir-photo { margin: 0 -12px 4px; }
-    .dir-top { gap: 2px 6px; font-size: 11px; letter-spacing: 0; }
-    .dir-card strong, .is-hall strong { font-size: 16px; line-height: 1.3; }
-    .dir-card p { font-size: 12.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .is-hall .dir-desc { -webkit-line-clamp: 2; min-height: calc(1.5em * 2); }
-    .dir-facts { font-size: 12.5px; gap: 4px; }
-    .dir-facts div { gap: 6px; }
-    .dir-facts dt, .is-hall .dir-facts dt { width: 42px; flex: none; font-size: 11px; }
-    .dir-facts dd, .is-hall .dir-facts dd { font-size: 12px; white-space: nowrap; letter-spacing: -0.02em; }
-    .is-hall .dir-facts { min-height: 0; padding: 9px 0; gap: 6px; }
-    .light-chips, .is-hall .light-chips { min-height: 0; flex-wrap: wrap; gap: 4px; }
-    .light-chip, .is-hall .light-chip { padding: 2px 7px; font-size: 11px; }
-    .dir-src, .is-hall .dir-src { font-size: 10px; }
-    .dir-links { gap: 4px 10px; font-size: 12.5px; padding-top: 4px; }
-    .dir-tel { padding: 9px 6px; font-size: 12px; letter-spacing: 0; line-height: 1.3; word-break: keep-all; }
-    .dir-tel.dir-insta-main { gap: 5px; }
-    .dir-tel.dir-insta-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .dir-insta { padding: 5px 10px; gap: 5px; font-size: 12px; }
-    .dir-insta :global(svg), .dir-insta-main :global(svg) { width: 14px; height: 14px; }
-    .cart-btn { margin-top: 4px; padding: 8px 4px; font-size: 12px; white-space: nowrap; }
-    .dir-cap { padding: 22px 8px 8px; }
-    .dir-cap b { font-size: 14px; }
-    .dir-cap small, .dir-badge { font-size: 10.5px; }
-    .dir-ph b { font-size: 15px; }
-    .dir-ph small { font-size: 11px; }
+    .dir-group { padding-top: 40px; }
+    .dir-group h2 { font-size: 22px; }
+    .dir-row { padding: 11px; gap: 10px; }
+    .dr-thumb { width: 58px; height: 58px; border-radius: 14px; }
+    .dr-name { font-size: 15px; }
+    .dr-desc { font-size: 12.5px; -webkit-line-clamp: 2; }
+  }
+  @media (min-width: 1024px) {
+    .dir-row { padding: 14px; gap: 14px; border-radius: 20px; }
+    .dr-thumb { width: 76px; height: 76px; border-radius: 17px; }
+    .dr-ph { font-size: 26px; }
+    .dr-name { font-size: 17px; }
   }
 </style>

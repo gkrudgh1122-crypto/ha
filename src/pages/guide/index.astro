@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { publishedPosts } from '../../data/posts';
+import { categories } from '../../data/site';
+
+const posts = await publishedPosts();
+const groups = (['wedding', 'home', 'honeymoon'] as const).map((key) => ({
+  key,
+  label: categories[key].label,
+  desc: categories[key].desc,
+  list: posts.filter((p) => p.data.category === key),
+}));
+---
+<Base title="결혼 준비 가이드" description="웨딩홀·스드메·혼수 가전·가구·신혼여행까지, 결혼 준비에 필요한 가이드 글을 한곳에서 모았어요.">
+  <div class="wrap">
+    <section class="section guide-page">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">GUIDE</span>
+          <h1 class="gp-title">결혼 준비 가이드</h1>
+          <p class="gp-sub">웨딩홀·스드메·혼수·신혼여행까지, 결혼 준비에 필요한 글을 한곳에서 볼 수 있어요.</p>
+        </div>
+      </div>
+      <nav class="tabs gp-tabs" aria-label="가이드 분류">
+        {groups.map((g) => (
+          <a class="tab" href={`#g-${g.key}`}>{g.label} <small>{g.list.length}</small></a>
+        ))}
+      </nav>
+      {groups.map((g) => (
+        <section class="gp-group" id={`g-${g.key}`}>
+          <h2>{g.label} <small>{g.list.length}편</small></h2>
+          <p class="gp-desc">{g.desc}</p>
+          <div class="grid">{g.list.map((p) => <PostCard post={p} />)}</div>
+        </section>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .gp-title { margin: 4px 0 0; font-family: var(--sans); font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+  .gp-sub { margin: 6px 0 0; color: var(--muted); }
+  .gp-tabs small { margin-left: 4px; font-size: 12px; color: var(--faint); font-weight: 500; }
+  .gp-group { padding-top: 34px; scroll-margin-top: 12px; }
+  .gp-group h2 { margin: 0 0 4px; font-family: var(--sans); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .gp-group h2 small { font-size: 13px; color: var(--faint); font-weight: 500; }
+  .gp-desc { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .guide-page .grid { margin-top: 14px; }
+  @media (max-width: 720px) {
+    .gp-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .gp-tabs::-webkit-scrollbar { display: none; }
+    .gp-tabs .tab { flex: none; }
+  }
+</style>

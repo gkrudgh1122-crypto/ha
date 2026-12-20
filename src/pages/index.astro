@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
 import FlightBanner from '../components/FlightBanner.astro';
 import AdSlot from '../components/AdSlot.astro';
-import Directory from '../components/Directory.astro';
+import HallRow from '../components/HallRow.astro';
+import { hallCards } from '../data/halls';
+import { benefits } from '../data/benefits';
 import { allHalls, hallGroups, sdmGroups, suitGroups, ringGroups, hanbokGroups } from '../data/directory';
 import { categories, weddingSubs, url, heroImage } from '../data/site';
 import { publishedPosts } from '../data/posts';
@@ -33,6 +35,9 @@ const featuredHalls = hallGroups.filter((g) => featuredIds.includes(g.id) && g.i
 // 지역마다 확인된 정보(정가·보증인원·홀 분위기)가 가장 많은 식장을 첫 화면에 보여 줘요
 const infoScore = (p: (typeof hallGroups)[number]['items'][number]) => (p.hallPrice ? 2 : 0) + (p.hallPrice?.minGuests ? 1 : 0) + (p.light ? 1 : 0) + (p.meal ? 1 : 0);
 const hallPicks = Object.fromEntries(featuredHalls.map((g) => [g.id, g.items.reduce((best, p, i) => (infoScore(p) > infoScore(g.items[best]) ? i : best), 0)]));
+const featuredCards = featuredHalls
+  .map((g) => hallCards.find((h) => h.slug === `${g.id}-${hallPicks[g.id] + 1}`))
+  .filter((h): h is (typeof hallCards)[number] => Boolean(h));
 const hallCount = allHalls().length;
 // 신뢰 표시: 실제 데이터 개수와 가장 최근 글 날짜로 계산해요
 const vendorCount = [sdmGroups, suitGroups, ringGroups, hanbokGroups].flat().reduce((n, g) => n + g.items.length, 0);
@@ -85,6 +90,12 @@ const sections = [
       })}
     </div>
     <AdSlot />
+    {benefits.length > 0 && (
+      <a class="benefit-banner" href={url('benefits/')}>
+        <span><strong>혜택 모음</strong> · 업체가 공개한 혜택을 모아 보았어요</span>
+        <em>혜택 보기 →</em>
+      </a>
+    )}
 
     {sections.map((s) => {
       const c = categories[s.key];
@@ -115,8 +126,8 @@ const sections = [
                 <h3>웨딩홀 {hallCount}곳 · 마음에 들면 바로 담아 보세요</h3>
                 <a class="more" href={url('wedding/hall/')}>웨딩홀 전체 보기 →</a>
               </div>
-              <p class="home-halls-note">"예상 비용에 담기"를 누르면 오른쪽 위 <b>결혼준비하기</b>에서 식장·스드메·예복·반지 비용을 한 번에 계산해 줘요.</p>
-              <Directory groups={featuredHalls} priceNote="" detailBase="wedding/hall/" cart="hall" flat picks={hallPicks} />
+              <p class="home-halls-note">마음에 들면 오른쪽 ♥를 눌러 찜하고 비교해 보세요. 상세 페이지에서 <b>예상 비용에 담기</b>를 누르면 오른쪽 위 <b>결혼준비하기</b>에서 식장·스드메·예복·반지 비용을 한 번에 계산해 줘요.</p>
+              <div class="home-halls-list">{featuredCards.map((h) => <HallRow hall={h} />)}</div>
               <h3 class="home-halls-sub">결혼 준비 가이드</h3>
             </div>
           )}
@@ -138,6 +149,11 @@ const sections = [
   .home-halls h3 { margin: 0; font-size: 19px; }
   .home-halls-note { margin: 6px 0 12px; color: var(--muted); font-size: 14px; }
   .home-halls-sub { margin-top: 28px !important; margin-bottom: 12px !important; }
+  .home-halls-list { display: flex; flex-direction: column; gap: 10px; }
+  @media (min-width: 1024px) { .home-halls-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  .benefit-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 24px 0 0; padding: 16px 20px; border-radius: var(--radius); background: linear-gradient(120deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--line); color: var(--ink); font-size: 15px; }
+  .benefit-banner strong { color: var(--accent); }
+  .benefit-banner em { font-style: normal; font-weight: 700; color: var(--accent); white-space: nowrap; }
   .tab-dday { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); font-weight: 700; }
   .tab-dday:hover { background: var(--accent); color: #fff; }
   .dday-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: -8px 0 24px; padding: 16px 20px; border-radius: var(--radius); background: linear-gradient(120deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--line); color: var(--ink); font-size: 15px; }
