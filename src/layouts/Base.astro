@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
-import { site, categories, url, heroImage } from '../data/site';
+import { getCollection } from 'astro:content';
+import { site, categories, url, heroImage, weddingSubs } from '../data/site';
+import { sdmParts } from '../data/directory';
+import { homeGroups } from '../data/homeItems';
 
 interface Props {
   title?: string;
@@ -13,6 +16,24 @@ const { title, description = site.description, image, current, noindex } = Astro
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} - 결혼 준비 가이드`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url(image ?? heroImage), Astro.site);
+
+// 왼쪽 메뉴창: 종류별로 묶어서 보여 줘요
+const here = Astro.url.pathname;
+const isHere = (path: string) => here === url(path);
+const tripPosts = (await getCollection('posts')).filter((p) => p.data.region);
+const tripRegions = ['유럽', '호주', '미국', '동남아', '태평양', '인도양', '중동', '중남미'].filter((r) => tripPosts.some((p) => p.data.region === r));
+const weddingLinks = Object.entries(weddingSubs).map(([k, label]) => ({ k, label, path: `wedding/${k}/` }));
+// 뒤로가기: 이전 페이지가 없으면 한 단계 위 목록으로
+const isHome = here === url();
+const upPath = (() => {
+  const parts = here.replace(/\/$/, '').split('/');
+  parts.pop();
+  const up = parts.join('/') + '/';
+  if (up === url('wedding/') ) return url('wedding/hall/');
+  if (up === url('posts/') || up === url('products/')) return url();
+  return up.startsWith(url()) ? up : url();
+})();
+const openGroup = here.includes('/home/') || here.includes('/products/') ? 'home' : here.includes('honeymoon') ? 'honeymoon' : here.includes('/wedding/') ? 'wedding' : '';
 ---
 <!doctype html>
 <html lang="ko">
@@ -49,6 +70,10 @@ const ogImage = new URL(url(image ?? heroImage), Astro.site);
   <body>
     <header class="site-header">
       <div class="wrap">
+        <button type="button" class="menu-btn" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="side-menu">
+          <span></span><span></span><span></span>
+        </button>
+        {!isHome && <a class="back-btn" href={upPath} data-back aria-label="뒤로 가기">←<span> 뒤로</span></a>}
         <a class="logo" href={url()}>라이프<span>노트</span></a>
         <nav class="nav" aria-label="카테고리">
           {Object.entries(categories).map(([key, c]) => (
@@ -101,6 +126,72 @@ const ogImage = new URL(url(image ?? heroImage), Astro.site);
         document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) close(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } });
         pop.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+      })();
+    </script>
+    <div class="side-dim" data-side-close hidden></div>
+    <aside class="side-menu" id="side-menu" aria-label="전체 메뉴" hidden>
+      <div class="side-head">
+        <a class="logo" href={url()}>라이프<span>노트</span></a>
+        <button type="button" class="side-x" data-side-close aria-label="메뉴 닫기">✕</button>
+      </div>
+      <nav class="side-nav">
+        <a class="side-top" href={url()} aria-current={here === url() ? 'page' : undefined}>홈</a>
+        <details open={openGroup === 'wedding' || openGroup === ''}>
+          <summary>결혼 준비</summary>
+          <ul>
+            {weddingLinks.map((w) => (
+              <li>
+                <a href={url(w.path)} aria-current={isHere(w.path) ? 'page' : undefined}>{w.label}</a>
+                {w.k === 'sdm' && (
+                  <ul class="side-sub">
+                    {sdmParts.map((s) => <li><a href={url(`wedding/sdm/${s.id}/`)} aria-current={isHere(`wedding/sdm/${s.id}/`) ? 'page' : undefined}>{s.label}</a></li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+            <li><a href={url('wedding/dday/')} aria-current={isHere('wedding/dday/') ? 'page' : undefined}>D-day 일정표</a></li>
+          </ul>
+        </details>
+        <details open={openGroup === 'home'}>
+          <summary>혼수 가전·가구</summary>
+          <ul>
+            <li><a href={url('home/')} aria-current={isHere('home/') ? 'page' : undefined}>전체 보기</a></li>
+            {homeGroups.map((g) => <li><a href={url(`home/${g.id}/`)} aria-current={isHere(`home/${g.id}/`) ? 'page' : undefined}>{g.label}</a></li>)}
+          </ul>
+        </details>
+        <details open={openGroup === 'honeymoon'}>
+          <summary>신혼여행</summary>
+          <ul>
+            <li><a href={url('honeymoon/')} aria-current={isHere('honeymoon/') ? 'page' : undefined}>전체 보기</a></li>
+            {tripRegions.map((r) => <li><a href={url(`honeymoon/#hc-${r}`)}>{r}</a></li>)}
+          </ul>
+        </details>
+        <a class="side-top side-plan" href={url('plan/')} aria-current={isHere('plan/') ? 'page' : undefined}>결혼준비하기 · 담은 목록</a>
+      </nav>
+    </aside>
+    <script is:inline>
+      (() => {
+        const back = document.querySelector('[data-back]');
+        if (back) back.addEventListener('click', (e) => {
+          let sameSite = false;
+          try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
+          if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
+        });
+        const btn = document.querySelector('.menu-btn');
+        const menu = document.getElementById('side-menu');
+        const dim = document.querySelector('.side-dim');
+        if (!btn || !menu) return;
+        const setOpen = (open) => {
+          menu.hidden = !open; dim.hidden = !open;
+          document.documentElement.classList.toggle('side-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          if (open) { const cur = menu.querySelector('[aria-current="page"]') || menu.querySelector('a'); cur && cur.focus({ preventScroll: true }); cur && cur.scrollIntoView({ block: 'center' }); }
+          else btn.focus();
+        };
+        btn.addEventListener('click', () => setOpen(true));
+        document.querySelectorAll('[data-side-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+        menu.addEventListener('click', (e) => { if (e.target.closest('a')) { menu.hidden = true; dim.hidden = true; document.documentElement.classList.remove('side-open'); btn.setAttribute('aria-expanded', 'false'); } });
       })();
     </script>
     <main>

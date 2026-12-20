@@ -36,8 +36,8 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
             : <>식장 상담을 통해 알 수 있습니다. <small>연도·시즌마다 달라요</small></>}</td></tr>
           <tr><th>상담 예약</th><td>{p.phone
             ? <a class="v-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>{p.phone}</a>
-            : <a href={mapLink(p.name)} target="_blank" rel="noopener">네이버 지도에서 전화번호 확인 →</a>}</td></tr>
-          {ig && <tr><th>인스타그램</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>@{ig}</span></a></td></tr>}
+            : <a href={mapLink(p.name)} target="_blank" rel="noopener">지도에서 전화번호 확인 →</a>}</td></tr>
+          {ig && <tr><th>인스타</th><td><a class="v-insta" href={`https://www.instagram.com/${ig}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>@{ig}</span></a></td></tr>}
           <tr><th>홀 분위기</th><td>{lights.length ? <span class="light-chips">{lights.map((t: string) => <span class={`light-chip lc-${lightTone(t)}`}>{t}</span>)}</span> : <span class="tbd">{TBD}</span>}</td></tr>
           <tr>
             <th>식사 평점</th>
@@ -69,7 +69,7 @@ const desc = `${p.name}${p.area ? ` (${p.area})` : ''} 결혼식장 정보: 홀 
 
       <p class="v-links">
         {p.site && <a class="btn btn-trip-line" href={p.site} target="_blank" rel="noopener noreferrer">공식 홈페이지 보기 →</a>}
-        <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도에서 위치·후기 보기 →</a>
+        <a class="btn btn-trip-line" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">지도에서 위치·후기 보기 →</a>
         <a href={url('wedding/hall/')}>← 결혼식장 목록으로</a>
       </p>
     </div>

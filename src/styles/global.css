@@ -248,12 +248,45 @@ img { max-width: 100%; display: block; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* 글 카드도 한 줄에 3개 — 모바일에서는 작게 */
+/* 글 카드: PC는 한 줄에 3개, 모바일은 2개 */
 @media (max-width: 640px) {
-  .grid { gap: 8px; }
-  .post-card .thumb { height: 84px; padding: 6px; }
-  .post-card .body { padding: 8px 8px 10px; }
-  .post-card h3 { font-size: 12.5px; line-height: 1.4; margin-bottom: 3px; }
-  .post-card p { font-size: 10.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .post-card .thumb { height: 110px; padding: 8px; }
+  .post-card .body { padding: 10px 12px 14px; }
+  .post-card h3 { font-size: 14.5px; line-height: 1.4; margin-bottom: 4px; }
+  .post-card p { font-size: 12px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-card .tag { font-size: 10.5px; padding: 3px 8px; }
 }
-@media (max-width: 640px) { .post-card .tag { font-size: 9.5px; padding: 2px 6px; } }
+
+/* 왼쪽 메뉴창 */
+.menu-btn { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 40px; height: 40px; padding: 0 10px; margin-right: -14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+.menu-btn span { display: block; height: 2px; border-radius: 2px; background: var(--ink); }
+.menu-btn:hover { border-color: var(--accent-soft); background: var(--accent-tint); }
+.side-dim { position: fixed; inset: 0; z-index: 90; background: rgba(40, 28, 44, .38); }
+.side-menu { position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; width: min(300px, 84vw); overflow-y: auto; background: #fff; box-shadow: 8px 0 32px rgba(60, 30, 60, .16); padding: 0 0 28px; animation: side-in .2s ease-out; }
+@keyframes side-in { from { transform: translateX(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .side-menu { animation: none; } }
+html.side-open { overflow: hidden; }
+.side-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: #fff; border-bottom: 1px solid var(--line); }
+.side-x { width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 16px; cursor: pointer; }
+.side-nav { padding: 10px 10px 0; }
+.side-nav a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); font-size: 15px; text-decoration: none; }
+.side-nav a:hover { background: var(--accent-tint); color: var(--accent); }
+.side-nav a[aria-current='page'] { background: var(--accent-tint); color: var(--accent); font-weight: 700; }
+.side-top { font-weight: 700; }
+.side-plan { margin-top: 8px; color: var(--accent) !important; }
+.side-nav details { border-top: 1px solid var(--line); padding: 4px 0; }
+.side-nav details:first-of-type { margin-top: 6px; }
+.side-nav summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; font-weight: 700; font-size: 15px; color: var(--ink); cursor: pointer; border-radius: 10px; }
+.side-nav summary::-webkit-details-marker { display: none; }
+.side-nav summary::after { content: '+'; color: var(--accent); font-size: 18px; font-weight: 500; }
+.side-nav details[open] summary::after { content: '–'; }
+.side-nav summary:hover { background: var(--paper); }
+.side-nav ul { list-style: none; margin: 0 0 6px; padding: 0 0 0 8px; }
+.side-nav .side-sub { padding-left: 14px; margin: 0; border-left: 2px solid var(--accent-tint); margin-left: 12px; }
+.side-nav .side-sub a { font-size: 14px; color: var(--muted); padding: 7px 12px; }
+
+/* 뒤로가기 버튼 (모든 페이지 헤더) */
+.back-btn { display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 0 14px 0 12px; margin-right: -14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.back-btn:hover { border-color: var(--accent-soft); background: var(--accent-tint); color: var(--accent); }
+@media (max-width: 720px) { .back-btn { padding: 0 12px; } .back-btn span { display: none; } }

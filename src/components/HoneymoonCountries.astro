@@ -57,11 +57,11 @@ const rest = posts.filter((p) => !p.data.region);
   .hc-flight { font-size: 13px; color: var(--faint); }
   .hc-go { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--trip); }
   @media (max-width: 640px) {
-    .hc-grid { gap: 8px; }
-    .hc-body { padding: 8px 8px 10px; gap: 2px; }
-    .hc-body strong { font-size: 13px; }
-    .hc-places, .hc-go { font-size: 11px; }
-    .hc-flight { font-size: 10px; }
-    .hc-img { font-size: 13px; }
+    .hc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .hc-body { padding: 10px 12px 12px; gap: 3px; }
+    .hc-body strong { font-size: 15px; }
+    .hc-places, .hc-go { font-size: 12.5px; }
+    .hc-flight { font-size: 11.5px; }
+    .hc-img { font-size: 15px; }
   }
 </style>

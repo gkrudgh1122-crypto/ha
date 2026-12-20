@@ -108,13 +108,13 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
             )}
             <div class="dir-links">
               {p.phone && <a class="dir-tel" href={`tel:${p.phone.replace(/[^0-9+]/g, '')}`}>상담 예약 {p.phone}</a>}
-              {!p.phone && instaOf(p) && <a class="dir-tel dir-insta-main" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={18} /><span>인스타그램 DM 상담 @{instaOf(p)}</span></a>}
-              {p.phone && instaOf(p) && <a class="dir-insta" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>인스타그램 →</span></a>}
+              {!p.phone && instaOf(p) && <a class="dir-tel dir-insta-main" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={18} /><span>인스타 DM 상담 @{instaOf(p)}</span></a>}
+              {p.phone && instaOf(p) && <a class="dir-insta" href={`https://www.instagram.com/${instaOf(p)}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={16} /><span>인스타 →</span></a>}
               {detailBase
                 ? <a class="dir-detail" href={p.site ?? mapLink(p.name)} target="_blank" rel="noopener noreferrer">상세 정보 보기 →</a>
                 : <>
                     {p.site && !p.site.includes('instagram.com') && <a class="dir-map" href={p.site} target="_blank" rel="noopener noreferrer">공식 사이트 →</a>}
-                    {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">네이버 지도 →</a>}
+                    {!p.online && <a class="dir-map" href={mapLink(p.name)} target="_blank" rel="noopener noreferrer">지도 →</a>}
                   </>}
             </div>
             </div>
@@ -280,34 +280,34 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-insta:hover { color: var(--accent); border-color: var(--accent); background: linear-gradient(135deg, #fbdbe8, #ece1fa); }
   .dir-tel.dir-insta-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(120deg, var(--accent) 0%, var(--accent-3) 55%, var(--accent-2) 100%); color: #fff; border: 1px solid transparent; box-shadow: 0 4px 14px rgba(184, 69, 111, .24); text-decoration: none; }
   .dir-tel.dir-insta-main:hover { color: #fff; filter: brightness(1.06); }
-  /* 한 줄에 3개: 모바일에서는 카드 안을 작게 */
+  /* PC는 한 줄에 3개, 모바일은 2개 */
   @media (max-width: 640px) {
-    .dir-grid { gap: 8px; margin-top: 14px; }
-    .dir-card, .dir-card.is-hall { padding: 10px 8px 10px; gap: 5px; }
-    .dir-photo { margin: 0 -8px 4px; }
-    .dir-top { gap: 2px 6px; font-size: 10px; letter-spacing: 0; }
-    .dir-card strong, .is-hall strong { font-size: 13.5px; line-height: 1.3; }
-    .dir-card p { font-size: 11px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .is-hall .dir-desc { -webkit-line-clamp: 2; }
-    .is-hall .dir-desc { min-height: calc(1.45em * 2); }
-    .dir-facts { font-size: 11px; gap: 3px; }
-    .dir-facts div { flex-direction: column; gap: 0; }
-    .dir-facts dt, .is-hall .dir-facts dt { width: auto; font-size: 10px; }
-    .is-hall .dir-facts { min-height: 0; padding: 7px 0; gap: 5px; }
-    .light-chips, .is-hall .light-chips { min-height: 0; flex-wrap: wrap; gap: 3px; }
-    .light-chip, .is-hall .light-chip { padding: 1px 6px; font-size: 10px; }
-    .dir-src, .is-hall .dir-src { font-size: 9px; }
-    .dir-links { gap: 4px 8px; font-size: 11px; padding-top: 4px; }
-    .dir-tel { padding: 7px 4px; font-size: 10.5px; letter-spacing: 0; line-height: 1.3; word-break: keep-all; }
-    .dir-tel.dir-insta-main { gap: 4px; }
+    .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .dir-card, .dir-card.is-hall { padding: 14px 12px 12px; gap: 6px; }
+    .dir-photo { margin: 0 -12px 4px; }
+    .dir-top { gap: 2px 6px; font-size: 11px; letter-spacing: 0; }
+    .dir-card strong, .is-hall strong { font-size: 16px; line-height: 1.3; }
+    .dir-card p { font-size: 12.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .is-hall .dir-desc { -webkit-line-clamp: 2; min-height: calc(1.5em * 2); }
+    .dir-facts { font-size: 12.5px; gap: 4px; }
+    .dir-facts div { gap: 6px; }
+    .dir-facts dt, .is-hall .dir-facts dt { width: 42px; flex: none; font-size: 11px; }
+    .dir-facts dd, .is-hall .dir-facts dd { font-size: 12px; white-space: nowrap; letter-spacing: -0.02em; }
+    .is-hall .dir-facts { min-height: 0; padding: 9px 0; gap: 6px; }
+    .light-chips, .is-hall .light-chips { min-height: 0; flex-wrap: wrap; gap: 4px; }
+    .light-chip, .is-hall .light-chip { padding: 2px 7px; font-size: 11px; }
+    .dir-src, .is-hall .dir-src { font-size: 10px; }
+    .dir-links { gap: 4px 10px; font-size: 12.5px; padding-top: 4px; }
+    .dir-tel { padding: 9px 6px; font-size: 12px; letter-spacing: 0; line-height: 1.3; word-break: keep-all; }
+    .dir-tel.dir-insta-main { gap: 5px; }
     .dir-tel.dir-insta-main span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .dir-insta { padding: 4px 8px; gap: 4px; font-size: 11px; }
-    .dir-insta :global(svg), .dir-insta-main :global(svg) { width: 13px; height: 13px; }
-    .cart-btn { margin-top: 4px; padding: 7px 2px; font-size: 10px; white-space: nowrap; letter-spacing: -0.03em; }
-    .dir-cap { padding: 18px 6px 6px; }
-    .dir-cap b { font-size: 12px; }
-    .dir-cap small, .dir-badge { font-size: 9px; }
-    .dir-ph b { font-size: 13px; }
-    .dir-ph small { font-size: 10px; }
+    .dir-insta { padding: 5px 10px; gap: 5px; font-size: 12px; }
+    .dir-insta :global(svg), .dir-insta-main :global(svg) { width: 14px; height: 14px; }
+    .cart-btn { margin-top: 4px; padding: 8px 4px; font-size: 12px; white-space: nowrap; }
+    .dir-cap { padding: 22px 8px 8px; }
+    .dir-cap b { font-size: 14px; }
+    .dir-cap small, .dir-badge { font-size: 10.5px; }
+    .dir-ph b { font-size: 15px; }
+    .dir-ph small { font-size: 11px; }
   }
 </style>
