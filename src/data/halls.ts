@@ -1,6 +1,6 @@
 // 결혼식장 목록 카드·지도·필터에 쓰는 데이터를 directory.ts 의 원본에서 만들어요.
 // 없는 정보(사진·수용 인원·가까운 역 등)는 지어내지 않고, 공개 자료에 확인된 값만 넣어요.
-import { allHalls, type Place } from './directory';
+import { allHalls, mapLink, instaOf, type Place } from './directory';
 import { hallCoords } from './hallCoords';
 import { hallLogoOf } from './hallLogos';
 import { url } from './site';
@@ -32,6 +32,7 @@ export interface HallCard {
   priceAt?: string;
   phone?: string;
   insta?: string;
+  mapUrl: string;
   desc?: string;
   // 공식 홈페이지에서 확인한 대표 마크 (없으면 글씨 없는 웨딩홀 심볼)
   logo: string;
@@ -193,7 +194,8 @@ export const hallCards: HallCard[] = allHalls().map(({ slug, group, place }) => 
     priceSource: hp?.source,
     priceAt: hp?.at,
     phone: p.phone,
-    insta: p.insta,
+    insta: instaOf(p),
+    mapUrl: mapLink(p.name),
     desc: p.desc,
     logo: logo.src,
     logoDark: Boolean(logo.dark),
