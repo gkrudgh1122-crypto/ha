@@ -2,6 +2,7 @@
 // 없는 정보(사진·수용 인원·가까운 역 등)는 지어내지 않고, 공개 자료에 확인된 값만 넣어요.
 import { allHalls, type Place } from './directory';
 import { hallCoords } from './hallCoords';
+import { hallLogoOf } from './hallLogos';
 import { url } from './site';
 
 export type LightTone = 'bright' | 'dark' | 'out';
@@ -32,6 +33,9 @@ export interface HallCard {
   phone?: string;
   insta?: string;
   desc?: string;
+  // 공식 홈페이지에서 확인한 대표 마크 (없으면 글씨 없는 웨딩홀 심볼)
+  logo: string;
+  logoDark: boolean;
   lat: number;
   lng: number;
   search: string;
@@ -149,6 +153,7 @@ export const hallCards: HallCard[] = allHalls().map(({ slug, group, place }) => 
   const coord = hallCoords[slug] ?? [37.5665, 126.978];
   const station = STATION[slug];
   const forms = formsOf(p.type ?? '');
+  const logo = hallLogoOf(slug);
   const hp = p.hallPrice;
   const searchText = [
     p.name,
@@ -190,6 +195,8 @@ export const hallCards: HallCard[] = allHalls().map(({ slug, group, place }) => 
     phone: p.phone,
     insta: p.insta,
     desc: p.desc,
+    logo: logo.src,
+    logoDark: Boolean(logo.dark),
     lat: coord[0],
     lng: coord[1],
     search: searchText.replace(/\s+/g, ' ').trim(),

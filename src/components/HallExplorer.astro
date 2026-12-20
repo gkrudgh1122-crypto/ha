@@ -1,5 +1,6 @@
 ---
 import { hallCards, sidoOptions, sigunguOptions, formOptions, lightOptions, guestBuckets, hallCount } from '../data/halls';
+import { url } from '../data/site';
 import HallRow from './HallRow.astro';
 
 // 지도·비교함 스크립트에 넘기는 데이터 (99곳)
@@ -23,6 +24,8 @@ const clientData = hallCards.map((h) => ({
   priceSource: h.priceSource ?? '',
   priceAt: h.priceAt ?? '',
   phone: h.phone ?? '',
+  logo: url(h.logo),
+  logoDark: h.logoDark,
   lat: h.lat,
   lng: h.lng,
 }));
@@ -118,7 +121,7 @@ const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
   interface HallInfo {
     slug: string; wishKey: string; href: string; name: string; sido: string; sigungu: string; district: string; station: string;
     type: string; forms: string[]; lights: string[]; tones: string[]; guests: number | null; capacity: string;
-    meal: number | null; rental: number | null; priceSource: string; priceAt: string; phone: string; lat: number; lng: number;
+    meal: number | null; rental: number | null; priceSource: string; priceAt: string; phone: string; logo: string; logoDark: boolean; lat: number; lng: number;
   }
 
   const root = document.querySelector<HTMLElement>('[data-he]');
@@ -290,7 +293,8 @@ const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
       const price = h.guests != null
         ? `${h.meal && h.meal > 0 ? `식대 ${won(h.meal)}~` : '식대 대관비 포함'}${h.rental === 0 ? ' · 대관료 무료' : h.rental ? ` · 대관 ${won(h.rental)}~` : ''}`
         : '';
-      return `<div class="he-pop"><b>${esc(h.name)}</b>${meta ? `<span class="he-pop-meta">${esc(meta)}</span>` : ''}${tags ? `<span class="he-pop-tags">${esc(tags)}</span>` : ''}${price ? `<span class="he-pop-price">${esc(price)}</span>` : ''}<a class="he-pop-link" href="${esc(h.href)}">상세 정보 보기 →</a></div>`;
+      const logo = h.logo ? `<span class="he-pop-logo${h.logoDark ? ' is-dark' : ''}"><img src="${esc(h.logo)}" alt="" loading="lazy" /></span>` : '';
+      return `<div class="he-pop"><div class="he-pop-head">${logo}<b>${esc(h.name)}</b></div>${meta ? `<span class="he-pop-meta">${esc(meta)}</span>` : ''}${tags ? `<span class="he-pop-tags">${esc(tags)}</span>` : ''}${price ? `<span class="he-pop-price">${esc(price)}</span>` : ''}<a class="he-pop-link" href="${esc(h.href)}">상세 정보 보기 →</a></div>`;
     }
 
     function ensureMap() {
@@ -375,7 +379,7 @@ const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
         return;
       }
       const hasCap = selected.some((h) => h.capacity);
-      const head = selected.map((h) => `<th scope="col"><a href="${esc(h.href)}">${esc(h.name)}</a></th>`).join('');
+      const head = selected.map((h) => `<th scope="col"><span class="cmp-logo${h.logoDark ? ' is-dark' : ''}"><img src="${esc(h.logo)}" alt="" loading="lazy" /></span><a href="${esc(h.href)}">${esc(h.name)}</a></th>`).join('');
       const row = (label: string, cells: string) => `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
       const rows = [
         row('지역', selected.map((h) => `<td>${esc([h.station, h.district].filter(Boolean).join(' · '))}</td>`).join('')),
@@ -534,6 +538,9 @@ const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
   :global(.cmp-table tbody tr:last-child th), :global(.cmp-table tbody tr:last-child td) { border-bottom: 0; }
   :global(.cmp-table thead th) { background: var(--paper); white-space: normal; min-width: 150px; max-width: 220px; font-weight: 700; }
   :global(.cmp-table thead th a) { color: var(--ink); }
+  :global(.cmp-logo) { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 7px; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+  :global(.cmp-logo.is-dark) { padding: 7px; border-color: transparent; background: linear-gradient(135deg, #b8456f 0%, #7c55b8 100%); }
+  :global(.cmp-logo img) { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
   :global(.cmp-table thead th a:hover) { color: var(--accent); }
   :global(.cmp-table tbody th) { position: sticky; left: 0; z-index: 1; width: 88px; min-width: 88px; background: #fff; color: var(--faint); font-weight: 600; font-size: 12px; }
   :global(.cmp-table .cmp-corner) { position: sticky; left: 0; z-index: 2; min-width: 88px; width: 88px; background: var(--paper); }
@@ -544,6 +551,10 @@ const dataJson = JSON.stringify(clientData).replace(/</g, '\\u003c');
 
   /* 지도 팝업 */
   :global(.he-pop) { display: flex; flex-direction: column; gap: 3px; font-family: var(--sans); line-height: 1.45; }
+  :global(.he-pop-head) { display: flex; align-items: center; gap: 8px; }
+  :global(.he-pop-logo) { flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: #fff; overflow: hidden; }
+  :global(.he-pop-logo.is-dark) { border-color: transparent; background: linear-gradient(135deg, #b8456f 0%, #7c55b8 100%); }
+  :global(.he-pop-logo img) { width: 100%; height: 100%; object-fit: contain; display: block; }
   :global(.he-pop b) { font-size: 14px; font-weight: 800; color: var(--ink); }
   :global(.he-pop-meta) { font-size: 12px; color: var(--accent); font-weight: 600; }
   :global(.he-pop-tags), :global(.he-pop-price) { font-size: 11.5px; color: var(--muted); }
