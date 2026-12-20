@@ -120,7 +120,7 @@ img { max-width: 100%; display: block; }
 .tab { height: 42px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: #fff; display: inline-flex; align-items: center; font-weight: 500; font-size: 15px; color: var(--muted); transition: background .15s ease, border-color .15s ease, color .15s ease; }
 .tab:hover { border-color: var(--accent-soft); color: var(--accent); background: var(--accent-tint); }
 .tab[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .empty { background: #fff; border: 1px dashed var(--accent-soft); border-radius: var(--radius); padding: 32px; text-align: center; color: var(--faint); }
 
 /* post card */
@@ -247,3 +247,13 @@ img { max-width: 100%; display: block; }
 .img-wait { padding: 8px; font-size: 13px; color: var(--faint); text-align: center; line-height: 1.4; word-break: keep-all; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 글 카드도 한 줄에 3개 — 모바일에서는 작게 */
+@media (max-width: 640px) {
+  .grid { gap: 8px; }
+  .post-card .thumb { height: 84px; padding: 6px; }
+  .post-card .body { padding: 8px 8px 10px; }
+  .post-card h3 { font-size: 12.5px; line-height: 1.4; margin-bottom: 3px; }
+  .post-card p { font-size: 10.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 640px) { .post-card .tag { font-size: 9.5px; padding: 2px 6px; } }
