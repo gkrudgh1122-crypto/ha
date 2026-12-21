@@ -12,6 +12,7 @@ const logo_chapel = 'images/halls/logos/hall-chapel.png';
 const logo_jwmarriott = 'images/halls/logos/hall-jwmarriott.png';
 const logo_apelgamo = 'images/halls/logos/hall-apelgamo.png';
 const logo_lavueforet = 'images/halls/logos/hall-lavueforet.png';
+const logo_suwon1 = 'images/halls/logos/suwon-1.png';
 
 export const hallLogoFallback = 'images/halls/logos/_fallback.svg';
 
@@ -63,7 +64,7 @@ export const hallLogos: Record<string, HallLogo> = {
   'seoul-45': { src: 'images/halls/logos/seoul-45.png' },
   'seoul-46': { src: 'images/halls/logos/seoul-46.png' },
   'seoul-47': { src: 'images/halls/logos/seoul-47.png' },
-  'suwon-1': { src: 'images/halls/logos/suwon-1.png' },
+  'suwon-1': { src: logo_suwon1 },
   'suwon-2': { src: 'images/halls/logos/suwon-2.png' },
   'suwon-3': { src: 'images/halls/logos/suwon-3.png' },
   'suwon-4': { src: logo_lavueforet },
@@ -80,22 +81,39 @@ export const hallLogos: Record<string, HallLogo> = {
   'suwon-15': { src: 'images/halls/logos/suwon-15.png' },
   'suwon-16': { src: 'images/halls/logos/suwon-16.png' },
   'suwon-17': { src: 'images/halls/logos/suwon-17.png' },
+  'suwon-18': { src: 'images/halls/logos/suwon-18.png' },
+  'suwon-19': { src: 'images/halls/logos/suwon-19.png' },
+  'suwon-20': { src: logo_suwon1 },
   'seongnam-1': { src: 'images/halls/logos/seongnam-1.png' },
   'seongnam-2': { src: 'images/halls/logos/seongnam-2.png' },
   'seongnam-3': { src: 'images/halls/logos/seongnam-3.png' },
   'seongnam-4': { src: 'images/halls/logos/seongnam-4.png' },
+  'seongnam-5': { src: 'images/halls/logos/seongnam-5.png' },
+  'seongnam-6': { src: 'images/halls/logos/seongnam-6.png' },
+  'seongnam-7': { src: 'images/halls/logos/seongnam-7.png' },
+  'seongnam-8': { src: 'images/halls/logos/seongnam-8.png' },
+  'seongnam-9': { src: 'images/halls/logos/seongnam-9.png' },
+  'seongnam-10': { src: 'images/halls/logos/seongnam-10.png' },
   'goyang-1': { src: 'images/halls/logos/goyang-1.png' },
   'goyang-2': { src: 'images/halls/logos/goyang-2.png', dark: true },
   'goyang-3': { src: 'images/halls/logos/goyang-3.png' },
+  'goyang-4': { src: 'images/halls/logos/goyang-4.png' },
+  'goyang-5': { src: 'images/halls/logos/goyang-5.png' },
+  'goyang-6': { src: 'images/halls/logos/goyang-6.png' },
+  'goyang-7': { src: 'images/halls/logos/goyang-7.png' },
   'yongin-1': { src: 'images/halls/logos/yongin-1.png' },
   'yongin-2': { src: 'images/halls/logos/yongin-2.png', dark: true },
   'yongin-3': { src: 'images/halls/logos/yongin-3.png' },
   'yongin-4': { src: 'images/halls/logos/yongin-4.png' },
+  'yongin-5': { src: 'images/halls/logos/yongin-5.png' },
   'anyang-1': { src: 'images/halls/logos/anyang-1.png' },
   'anyang-2': { src: 'images/halls/logos/anyang-2.png' },
+  'anyang-3': { src: 'images/halls/logos/anyang-3.png', dark: true },
+  'anyang-4': { src: 'images/halls/logos/anyang-4.png' },
   'bucheon-1': { src: 'images/halls/logos/bucheon-1.png' },
   'bucheon-2': { src: 'images/halls/logos/bucheon-2.png' },
   'bucheon-3': { src: 'images/halls/logos/bucheon-3.png' },
+  'bucheon-4': { src: 'images/halls/logos/bucheon-4.png' },
   'outdoor-1': { src: 'images/halls/logos/outdoor-1.png' },
   'outdoor-2': { src: 'images/halls/logos/outdoor-2.png' },
   'outdoor-3': { src: 'images/halls/logos/outdoor-3.png' },
@@ -114,6 +132,11 @@ export const hallLogos: Record<string, HallLogo> = {
   'incheon-13': { src: 'images/halls/logos/incheon-13.png' },
   'incheon-14': { src: 'images/halls/logos/incheon-14.png' },
   'incheon-15': { src: 'images/halls/logos/incheon-15.png' },
+  'incheon-16': { src: 'images/halls/logos/incheon-16.png' },
+  'incheon-17': { src: 'images/halls/logos/incheon-17.png', dark: true },
+  'incheon-18': { src: 'images/halls/logos/incheon-18.png' },
+  'incheon-19': { src: 'images/halls/logos/incheon-19.png' },
+  'incheon-20': { src: 'images/halls/logos/incheon-20.png' },
 };
 
 export const hallLogoOf = (slug: string): HallLogo => hallLogos[slug] ?? { src: hallLogoFallback };
