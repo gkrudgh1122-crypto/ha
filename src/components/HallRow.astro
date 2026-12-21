@@ -45,6 +45,7 @@ const meta = [h.station, h.district].filter(Boolean).join(' · ');
       <span aria-hidden="true"> · </span>
       {h.rental !== undefined ? (h.rental === 0 ? '대관료 무료' : `대관 ${won(h.rental)}~`) : '대관 상담 시 확인'}
     </p>
+    <p class="hr-note">식장 비용은 연도·시즌마다 달라요. 보증 인원도 다를 수 있습니다.</p>
   </div>
   <button type="button" class="hr-heart" data-wish-btn data-wish-key={h.wishKey} data-name={h.name} aria-pressed="false" aria-label={`${h.name} 찜하기`}>
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S4.8 15.8 4.8 10.4A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.2 2.9c0 5.4-7.2 9.9-7.2 9.9Z"/></svg>
@@ -91,6 +92,7 @@ const meta = [h.station, h.district].filter(Boolean).join(' · ');
   .hr-heart[aria-pressed='true'] { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-tint); }
   .hr-heart[aria-pressed='true'] svg { fill: currentColor; }
   /* 전화·인스타·지도 버튼 (카드 전체 링크보다 위에 있어요) */
+  .hr-note { margin: 3px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
   .hr-actions { position: relative; z-index: 2; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 84px 60px; gap: 6px; margin-top: 2px; }
   .hr-act { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   .hr-tel { min-width: 0; overflow: hidden; text-overflow: ellipsis; background: var(--accent); color: #fff; }
