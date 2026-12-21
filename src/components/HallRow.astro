@@ -54,6 +54,7 @@ const meta = [h.station, h.district].filter(Boolean).join(' · ');
       ? <a class="hr-act hr-tel" href={`tel:${h.phone.replace(/[^0-9+]/g, '')}`}>상담 예약 {h.phone}</a>
       : <a class="hr-act hr-tel is-soft" href={h.mapUrl} target="_blank" rel="noopener noreferrer">지도에서 전화번호 확인</a>}
     {h.insta && <a class="hr-act hr-insta" href={`https://www.instagram.com/${h.insta}/`} target="_blank" rel="noopener noreferrer"><InstagramIcon size={14} /><span>인스타</span></a>}
+    {!h.insta && <span class="hr-act-empty" aria-hidden="true"></span>}
     <a class="hr-act hr-map" href={h.mapUrl} target="_blank" rel="noopener noreferrer">지도</a>
   </div>
 </article>
@@ -90,9 +91,10 @@ const meta = [h.station, h.district].filter(Boolean).join(' · ');
   .hr-heart[aria-pressed='true'] { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-tint); }
   .hr-heart[aria-pressed='true'] svg { fill: currentColor; }
   /* 전화·인스타·지도 버튼 (카드 전체 링크보다 위에 있어요) */
-  .hr-actions { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 2px; }
+  .hr-actions { position: relative; z-index: 2; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 84px 60px; gap: 6px; margin-top: 2px; }
   .hr-act { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .hr-tel { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; background: var(--accent); color: #fff; }
+  .hr-tel { min-width: 0; overflow: hidden; text-overflow: ellipsis; background: var(--accent); color: #fff; }
+  .hr-act-empty { min-height: 36px; }
   .hr-tel:hover { color: #fff; filter: brightness(1.06); }
   .hr-tel.is-soft { background: var(--paper); color: var(--accent); border: 1px solid var(--accent-soft); }
   .hr-insta { background: linear-gradient(135deg, var(--accent-tint), var(--lilac-tint)); border: 1px solid var(--accent-soft); color: var(--accent); }
