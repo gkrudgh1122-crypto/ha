@@ -13,6 +13,7 @@ const logo_jwmarriott = 'images/halls/logos/hall-jwmarriott.png';
 const logo_apelgamo = 'images/halls/logos/hall-apelgamo.png';
 const logo_lavueforet = 'images/halls/logos/hall-lavueforet.png';
 const logo_suwon1 = 'images/halls/logos/suwon-1.png';
+const logo_lottehotels = 'images/halls/logos/hall-lottehotels.png';
 
 export const hallLogoFallback = 'images/halls/logos/_fallback.svg';
 
@@ -64,6 +65,32 @@ export const hallLogos: Record<string, HallLogo> = {
   'seoul-45': { src: 'images/halls/logos/seoul-45.png' },
   'seoul-46': { src: 'images/halls/logos/seoul-46.png' },
   'seoul-47': { src: 'images/halls/logos/seoul-47.png' },
+  'seoul-48': { src: 'images/halls/logos/seoul-48.png' },
+  'seoul-49': { src: 'images/halls/logos/seoul-49.png' },
+  'seoul-50': { src: 'images/halls/logos/seoul-50.png' },
+  'seoul-51': { src: 'images/halls/logos/seoul-51.png', dark: true },
+  'seoul-52': { src: 'images/halls/logos/seoul-52.png' },
+  'seoul-53': { src: 'images/halls/logos/seoul-53.png', dark: true },
+  'seoul-54': { src: 'images/halls/logos/seoul-54.png', dark: true },
+  'seoul-55': { src: 'images/halls/logos/seoul-55.png', dark: true },
+  'seoul-56': { src: 'images/halls/logos/seoul-56.png' },
+  'seoul-57': { src: 'images/halls/logos/seoul-57.png' },
+  'seoul-58': { src: 'images/halls/logos/seoul-58.png', dark: true },
+  'seoul-59': { src: 'images/halls/logos/seoul-59.png', dark: true },
+  'seoul-60': { src: 'images/halls/logos/seoul-60.png' },
+  'seoul-61': { src: 'images/halls/logos/seoul-61.png' },
+  'seoul-62': { src: 'images/halls/logos/seoul-62.png' },
+  'seoul-63': { src: 'images/halls/logos/seoul-63.png', dark: true },
+  'seoul-64': { src: 'images/halls/logos/seoul-64.png', dark: true },
+  'seoul-65': { src: 'images/halls/logos/seoul-65.png' },
+  'seoul-66': { src: 'images/halls/logos/seoul-66.png' },
+  'seoul-67': { src: logo_lottehotels },
+  'seoul-68': { src: logo_lottehotels },
+  'seoul-69': { src: 'images/halls/logos/seoul-69.png', dark: true },
+  'seoul-70': { src: 'images/halls/logos/seoul-70.png' },
+  'seoul-71': { src: 'images/halls/logos/seoul-71.png' },
+  'seoul-72': { src: 'images/halls/logos/seoul-72.png' },
+  'seoul-73': { src: 'images/halls/logos/seoul-73.png' },
   'suwon-1': { src: logo_suwon1 },
   'suwon-2': { src: 'images/halls/logos/suwon-2.png' },
   'suwon-3': { src: 'images/halls/logos/suwon-3.png' },
