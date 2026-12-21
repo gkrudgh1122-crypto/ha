@@ -15,6 +15,7 @@ const logo_lavueforet = 'images/halls/logos/hall-lavueforet.png';
 const logo_suwon1 = 'images/halls/logos/suwon-1.png';
 const logo_lottehotels = 'images/halls/logos/hall-lottehotels.png';
 const logo_onzedroom = 'images/halls/logos/hall-onzedroom.png';
+const logo_seoul69 = 'images/halls/logos/seoul-69.png';
 
 export const hallLogoFallback = 'images/halls/logos/_fallback.svg';
 
@@ -87,7 +88,7 @@ export const hallLogos: Record<string, HallLogo> = {
   'seoul-66': { src: 'images/halls/logos/seoul-66.png' },
   'seoul-67': { src: logo_lottehotels },
   'seoul-68': { src: logo_lottehotels },
-  'seoul-69': { src: 'images/halls/logos/seoul-69.png', dark: true },
+  'seoul-69': { src: logo_seoul69, dark: true },
   'seoul-70': { src: 'images/halls/logos/seoul-70.png' },
   'seoul-71': { src: 'images/halls/logos/seoul-71.png' },
   'seoul-72': { src: 'images/halls/logos/seoul-72.png' },
@@ -117,6 +118,28 @@ export const hallLogos: Record<string, HallLogo> = {
   'seoul-96': { src: 'images/halls/logos/seoul-96.png' },
   'seoul-97': { src: 'images/halls/logos/seoul-97.png' },
   'seoul-98': { src: 'images/halls/logos/seoul-98.png' },
+  'seoul-99': { src: 'images/halls/logos/seoul-99.png' },
+  'seoul-100': { src: 'images/halls/logos/seoul-100.png' },
+  'seoul-101': { src: 'images/halls/logos/seoul-101.png' },
+  'seoul-102': { src: 'images/halls/logos/seoul-102.png' },
+  'seoul-103': { src: 'images/halls/logos/seoul-103.png' },
+  'seoul-104': { src: 'images/halls/logos/seoul-104.png' },
+  'seoul-105': { src: 'images/halls/logos/seoul-105.png' },
+  'seoul-106': { src: 'images/halls/logos/seoul-106.png' },
+  'seoul-108': { src: 'images/halls/logos/seoul-108.png' },
+  'seoul-109': { src: 'images/halls/logos/seoul-109.png' },
+  'seoul-110': { src: 'images/halls/logos/seoul-110.png', dark: true },
+  'seoul-111': { src: 'images/halls/logos/seoul-111.png' },
+  'seoul-112': { src: 'images/halls/logos/seoul-112.png', dark: true },
+  'seoul-113': { src: 'images/halls/logos/seoul-113.png', dark: true },
+  'seoul-115': { src: 'images/halls/logos/seoul-115.png' },
+  'seoul-116': { src: 'images/halls/logos/seoul-116.png', dark: true },
+  'seoul-117': { src: 'images/halls/logos/seoul-117.png' },
+  'seoul-119': { src: 'images/halls/logos/seoul-119.png', dark: true },
+  'seoul-120': { src: logo_seoul69, dark: true },
+  'seoul-121': { src: 'images/halls/logos/seoul-121.png', dark: true },
+  'seoul-122': { src: 'images/halls/logos/seoul-122.png' },
+  'seoul-123': { src: 'images/halls/logos/seoul-123.png' },
   'suwon-1': { src: logo_suwon1 },
   'suwon-2': { src: 'images/halls/logos/suwon-2.png' },
   'suwon-3': { src: 'images/halls/logos/suwon-3.png' },
