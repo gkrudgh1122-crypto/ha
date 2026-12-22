@@ -18,8 +18,10 @@ interface Props {
   picks?: Record<string, number>;
   // 실시간 검색창의 안내 문구·라벨. 비우면 검색창을 숨겨요
   search?: { placeholder: string; label: string };
+  // 업체 공식 로고 (키: '{그룹id}-{번호}', 예: 'studio-1'). 없으면 사진·첫 글자 심볼을 써요
+  logos?: Record<string, { src: string; dark?: boolean }>;
 }
-const { groups, priceNote, detailBase, hideNav, cart, flat, picks, search } = Astro.props;
+const { groups, priceNote, detailBase, hideNav, cart, flat, picks, search, logos } = Astro.props;
 type Entry = { g: Group; p: Group['items'][number]; i: number };
 const sections: { id: string; title: string; note?: string; empty: boolean; entries: Entry[] }[] = flat
   ? [{ id: 'featured', title: '', empty: false, entries: groups.flatMap((g) => (picks && g.id in picks ? [{ g, p: g.items[picks[g.id]], i: picks[g.id] }] : g.items.map((p, i) => ({ g, p, i })))) }]
@@ -58,9 +60,15 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
       <div class="dir-list">
         {sec.entries.map(({ g, p, i }) => (
           <article class={detailBase ? 'dir-card dir-row is-hall' : 'dir-card dir-row'} data-snap={p.snapType} data-search-text={[p.name, p.area, p.type, p.light, p.desc, g.title, ...(p.halls ?? [])].filter(Boolean).join(' ').toLowerCase()}>
-            <span class="dr-thumb" aria-hidden="true">
-              {p.image ? <img src={url(p.image)} alt="" loading="lazy" /> : <span class="dr-ph">{p.name.trim().slice(0, 1)}</span>}
-            </span>
+            {logos?.[`${g.id}-${i + 1}`] ? (
+              <span class={`dr-thumb dr-logo${logos[`${g.id}-${i + 1}`].dark ? ' is-dark' : ''}`} aria-hidden="true">
+                <img src={url(logos[`${g.id}-${i + 1}`].src)} alt="" loading="lazy" decoding="async" />
+              </span>
+            ) : (
+              <span class="dr-thumb" aria-hidden="true">
+                {p.image ? <img src={url(p.image)} alt="" loading="lazy" /> : <span class="dr-ph">{p.name.trim().slice(0, 1)}</span>}
+              </span>
+            )}
             <div class="dr-main">
               <div class="dr-head">
                 <strong class="dr-name">
@@ -216,6 +224,9 @@ const won = (n: number) => `${(n / 10000).toLocaleString('ko-KR', { maximumFract
   .dir-row:hover { border-color: var(--accent-soft); box-shadow: var(--shadow); }
   .dr-thumb { flex: none; width: 64px; height: 64px; border-radius: 15px; overflow: hidden; background: linear-gradient(135deg, #fde7f1 0%, #f1e7fb 100%); display: flex; align-items: center; justify-content: center; }
   .dr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .dr-logo { padding: 8px; background: #fff; border: 1px solid var(--line); box-sizing: border-box; }
+  .dr-logo img { object-fit: contain; }
+  .dr-logo.is-dark { border-color: transparent; background: linear-gradient(135deg, #b8456f 0%, #7c55b8 100%); }
   .dr-ph { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1; }
   .dr-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .dr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }

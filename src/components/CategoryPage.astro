@@ -4,6 +4,7 @@ import PostCard from './PostCard.astro';
 import FlightBanner from './FlightBanner.astro';
 import AdSlot from './AdSlot.astro';
 import Directory from './Directory.astro';
+import { sdmLogos } from '../data/sdmLogos';
 import HallExplorer from './HallExplorer.astro';
 import { hallGroups, sdmGroups, sdmParts, giftGroups, suitGroups, ringGroups, hanbokGroups, hallCost, sdmCost, suitCost, ringCost, snapTypes } from '../data/directory';
 import CostBox from './CostBox.astro';
@@ -110,7 +111,7 @@ const dirSearch = sub === 'hall'
           <div class="cost-plain">하객 수 × 1개당 가격으로 계산해요. 품목별 실제 판매가는 답례품 페이지에서 볼 수 있어요. <a href={url('wedding/gift/')}>답례품 보기 →</a></div>
         </>
       )}
-      {dir && sub !== 'hall' && <Directory groups={dir.groups} priceNote={dir.note} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} search={dirSearch} />}
+      {dir && sub !== 'hall' && <Directory groups={dir.groups} priceNote={dir.note} hideNav={sub === 'sdm'} cart={sub === 'sdm' ? 'group' : sub} search={dirSearch} logos={sub === 'sdm' ? sdmLogos : undefined} />}
       {sub === 'hall' && (
         <div class="hall-alert hall-alert-after">
           <strong>식장 비용은 연도·시즌마다 달라요. 정확한 금액은 꼭 상담으로 확인하세요!</strong>
