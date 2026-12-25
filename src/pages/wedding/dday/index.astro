@@ -202,7 +202,7 @@ const data = { periods: ddayPeriods };
   const eventFor = (t: Task, wd: Date) => {
     const d = addDays(wd, t.days);
     const nd = addDays(d, 1);
-    const summary = `[라이프노트] ${t.label} · ${t.title}`;
+    const summary = `[웨딩체크] ${t.label} · ${t.title}`;
     const description = `${t.when}(${t.label}) 할 일: ${t.desc}`;
     return [
       'BEGIN:VEVENT',
@@ -223,10 +223,10 @@ const data = { periods: ddayPeriods };
   const calendarFor = (list: Task[], wd: Date) => [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Lifenote//Dday Planner//KO',
+    'PRODID:-//WeddingCheck//Dday Planner//KO',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:라이프노트 결혼 준비 일정',
+    'X-WR-CALNAME:웨딩체크 결혼 준비 일정',
     ...list.map((t) => eventFor(t, wd)),
     'END:VCALENDAR',
     '',

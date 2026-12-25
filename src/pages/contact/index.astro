@@ -7,12 +7,16 @@ const email = site.contactEmail;
   <div class="wrap">
     <div class="page prose">
       <h1>문의하기</h1>
-      <p>사이트 내용 수정 요청, 제휴 문의 등은 아래 이메일로 보내 주세요.</p>
-      <p><strong>이메일:</strong> {email ? <a href={`mailto:${email}`}>{email}</a> : '[문의 이메일]'}</p>
+      {email ? (
+        <p>사이트 내용 수정 요청, 제휴 문의 등은 아래 이메일로 보내 주세요.</p>
+      ) : (
+        <p>사이트 내용 수정 요청, 제휴 문의 등을 안내하는 페이지예요.</p>
+      )}
+      {email && <p><strong>이메일:</strong> <a href={`mailto:${email}`}>{email}</a></p>}
 
       <h2 id="partnership">제휴 문의</h2>
-      <p>웨딩홀·스드메·혼수·신혼여행 업체의 정보 수정, 입점·제휴 제안, 제휴 링크 관련 문의도 같은 이메일로 받고 있어요.</p>
-      <p><strong>이메일:</strong> {email ? <a href={`mailto:${email}`}>{email}</a> : '[문의 이메일]'}</p>
+      <p>웨딩홀·스드메·혼수·신혼여행 업체의 정보 수정, 입점·제휴 제안, 제휴 링크 관련 문의도 받고 있어요.</p>
+      {email && <p><strong>이메일:</strong> <a href={`mailto:${email}`}>{email}</a></p>}
     </div>
   </div>
 </Base>

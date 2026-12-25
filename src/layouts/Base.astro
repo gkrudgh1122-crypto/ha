@@ -75,7 +75,7 @@ const openGroup = here.includes('/home/') || here.includes('/products/') ? 'home
           <span></span><span></span><span></span>
         </button>
         {!isHome && <a class="back-btn" href={upPath} data-back aria-label="뒤로 가기">←<span> 뒤로</span></a>}
-        <a class="logo" href={url()}>라이프<span>노트</span></a>
+        <a class="logo" href={url()}>웨딩<span>체크</span></a>
         <nav class="nav" aria-label="카테고리">
           {Object.entries(categories).map(([key, c]) => (
             <a href={url(c.path)} aria-current={current === key ? 'page' : undefined}>{c.label}</a>
@@ -133,7 +133,7 @@ const openGroup = here.includes('/home/') || here.includes('/products/') ? 'home
     <div class="side-dim" data-side-close hidden></div>
     <aside class="side-menu" id="side-menu" aria-label="전체 메뉴" hidden>
       <div class="side-head">
-        <a class="logo" href={url()}>라이프<span>노트</span></a>
+        <a class="logo" href={url()}>웨딩<span>체크</span></a>
         <button type="button" class="side-x" data-side-close aria-label="메뉴 닫기">✕</button>
       </div>
       <nav class="side-nav">
@@ -205,7 +205,7 @@ const openGroup = here.includes('/home/') || here.includes('/products/') ? 'home
       <div class="wrap">
         <div class="sf-top">
           <div class="sf-brand">
-            <a class="logo" href={url()}>라이프<span>노트</span></a>
+            <a class="logo" href={url()}>웨딩<span>체크</span></a>
             <p class="sf-desc">웨딩홀·스드메·혼수·신혼여행까지, 결혼 준비 정보를 한곳에 모았어요.</p>
           </div>
           <nav class="sf-links" aria-label="사이트 정보">
@@ -217,14 +217,6 @@ const openGroup = here.includes('/home/') || here.includes('/products/') ? 'home
             {benefits.length > 0 && <a href={url('benefits/')}>혜택 모음</a>}
           </nav>
         </div>
-        <dl class="sf-biz" aria-label="사업자 정보">
-          <div><dt>상호명</dt><dd>(추후 입력)</dd></div>
-          <div><dt>대표자</dt><dd>(추후 입력)</dd></div>
-          <div><dt>사업자등록번호</dt><dd>(추후 입력)</dd></div>
-          <div><dt>통신판매업신고번호</dt><dd>(추후 입력)</dd></div>
-          <div><dt>주소</dt><dd>(추후 입력)</dd></div>
-          <div><dt>이메일</dt><dd>(추후 입력)</dd></div>
-        </dl>
         <p class="disclosure">이 사이트는 쿠팡 파트너스, 오늘의집, 아고다 제휴 링크를 포함하며 구매·예약 시 일정 수수료를 받을 수 있습니다.</p>
       </div>
     </footer>
